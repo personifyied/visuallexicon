@@ -126,6 +126,10 @@ export function matchSlopTerms(terms, rawInput, domainId = 'all', limit = 8) {
 }
 
 export function getIntentGroupForTerm(term) {
+  if (term?.intent) {
+    const explicit = INTENT_HUBS.find((h) => h.id === term.intent);
+    if (explicit) return explicit;
+  }
   const triggerText = `${(term.slopTriggers || []).join(' ')} ${term.replaces || ''}`.toLowerCase();
   for (const hub of INTENT_HUBS) {
     if (hub.triggers.some((tr) => triggerText.includes(tr))) {

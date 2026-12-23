@@ -130,7 +130,7 @@ export default function FloatingPromptTray({
               className="flex h-8 items-center gap-1.5 rounded-md bg-[#D94826] px-3 text-xs font-bold text-white transition-colors hover:bg-[#B9381B]"
             >
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? 'Copied!' : 'Copy Prompt'}
+              {copied ? 'Copied!' : `Copy · ${TRAY_MODES.find((m) => m.id === mode)?.label}`}
             </button>
           </div>
         </div>

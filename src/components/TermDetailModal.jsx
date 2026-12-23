@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Copy, Check, Plus, Link2 } from 'lucide-react';
 import { CATEGORY_MAP } from '../data/categories';
-import BeforeAfterSlider from './BeforeAfterSlider';
+import BeforeAfterSlider, { MOTION_DEMO_IDS } from './BeforeAfterSlider';
 import TermVisualDemo from './TermVisualDemo';
 
 const SNIPPET_TABS = [
@@ -123,6 +123,8 @@ export default function TermDetailModal({
         {/* Body */}
         <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
           <BeforeAfterSlider
+            demoKey={term.id}
+            isMotion={MOTION_DEMO_IDS.has(term.id)}
             beforeContent={<TermVisualDemo term={term} variant="before" />}
             afterContent={<TermVisualDemo term={term} variant="after" />}
           />

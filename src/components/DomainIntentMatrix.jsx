@@ -8,6 +8,7 @@ export default function DomainIntentMatrix({
   selectedTermIds,
   onOpenTerm,
   onToggleTray,
+  hasTray = false,
 }) {
   const [selectedCell, setSelectedCell] = useState(null);
 
@@ -30,15 +31,30 @@ export default function DomainIntentMatrix({
     return matrix.get(`${selectedCell.intentId}::${selectedCell.catId}`) || [];
   }, [selectedCell, matrix]);
 
+  const handleSelectCell = (intentId, catId) => {
+    const isSame = selectedCell?.intentId === intentId && selectedCell?.catId === catId;
+    if (isSame) {
+      setSelectedCell(null);
+      return;
+    }
+    setSelectedCell({ intentId, catId });
+    setTimeout(() => {
+      document.getElementById('matrix-results-section')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }, 60);
+  };
+
   const activeIntent = selectedCell ? INTENT_HUBS.find((h) => h.id === selectedCell.intentId) : null;
   const activeCat = selectedCell ? CATEGORIES.find((c) => c.id === selectedCell.catId) : null;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 pb-32 sm:px-6 lg:px-8">
+    <div className={`mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8 ${hasTray ? 'pb-36' : 'pb-16'}`}>
       <div className="space-y-1 border-b border-[#141311]/12 pb-4">
         <h2 className="font-serif text-3xl text-[#141311]">Domain × Intent Matrix</h2>
         <p className="text-xs text-[#5C5850]">
-          Click any cell to inspect the exact visual fixes for that combination, ranked by curated usage.
+          Click any cell to jump straight to the exact visual fixes for that combination.
         </p>
       </div>
 
@@ -76,9 +92,7 @@ export default function DomainIntentMatrix({
                       <button
                         type="button"
                         disabled={items.length === 0}
-                        onClick={() =>
-                          setSelectedCell(isActive ? null : { intentId: intent.id, catId: cat.id })
-                        }
+                        onClick={() => handleSelectCell(intent.id, cat.id)}
                         className={`flex h-full min-h-[78px] w-full flex-col items-start justify-between rounded-lg border p-2.5 text-left transition-colors ${
                           items.length === 0
                             ? 'cursor-default border-transparent bg-[#ECE7DC]/35 opacity-40'
@@ -116,7 +130,7 @@ export default function DomainIntentMatrix({
       </div>
 
       {selectedCell && activeItems.length > 0 && (
-        <div className="space-y-4 pt-2">
+        <div id="matrix-results-section" className="scroll-mt-24 space-y-4 pt-2">
           <div className="flex items-center justify-between border-b border-[#141311]/12 pb-2">
             <h3 className="text-sm font-bold text-[#141311]">
               <span style={{ color: activeCat?.color }}>{activeCat?.label}</span>

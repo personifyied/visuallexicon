@@ -1,9 +1,21 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { X, SlidersHorizontal, Copy, Check, Plus, Wand2, AlertTriangle, ScanSearch } from 'lucide-react';
+import {
+  X,
+  SlidersHorizontal,
+  Copy,
+  Check,
+  Plus,
+  Wand2,
+  AlertTriangle,
+  ScanSearch,
+  ArrowLeft,
+} from 'lucide-react';
 import { CATEGORIES, CATEGORY_MAP, SLOP_PRESETS } from '../data/categories';
 import { matchSlopTerms, findTermConflicts } from '../utils/slopMatcher';
 import { compilePrompt } from '../utils/promptCompiler';
 import ReverseLookupPanel from './ReverseLookupPanel';
+import BeforeAfterSlider, { MOTION_DEMO_IDS } from './BeforeAfterSlider';
+import TermVisualDemo from './TermVisualDemo';
 
 const OUTPUT_MODES = [
   { id: 'imageGen', label: 'Image Gen' },
@@ -28,26 +40,32 @@ export default function SlopConverterDrawer({
   const [domain, setDomain] = useState(initialDomain || 'all');
   const [checkedIds, setCheckedIds] = useState([]);
   const [outputMode, setOutputMode] = useState('imageGen');
+  const [previewTerm, setPreviewTerm] = useState(null);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState('');
 
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (previewTerm) setPreviewTerm(null);
+        else onClose();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, previewTerm]);
 
   useEffect(() => {
     if (isOpen && initialTab) setActiveTab(initialTab);
+    if (!isOpen) setPreviewTerm(null);
   }, [isOpen, initialTab]);
 
   useEffect(() => {
     if (isOpen && initialPhrase) {
       setPhrase(initialPhrase);
       setCheckedIds([]);
+      setPreviewTerm(null);
     }
   }, [isOpen, initialPhrase]);
 
@@ -117,7 +135,10 @@ export default function SlopConverterDrawer({
           <div className="inline-flex rounded-lg border border-[#141311]/12 bg-[#ECE7DC] p-1">
             <button
               type="button"
-              onClick={() => setActiveTab('slop')}
+              onClick={() => {
+                setActiveTab('slop');
+                setPreviewTerm(null);
+              }}
               className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-bold transition-colors ${
                 activeTab === 'slop'
                   ? 'bg-[#D94826] text-white'
@@ -129,7 +150,10 @@ export default function SlopConverterDrawer({
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('reverse')}
+              onClick={() => {
+                setActiveTab('reverse');
+                setPreviewTerm(null);
+              }}
               className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-bold transition-colors ${
                 activeTab === 'reverse'
                   ? 'bg-[#141311] text-[#FAF8F4]'
@@ -151,16 +175,70 @@ export default function SlopConverterDrawer({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">
-          {activeTab === 'reverse' ? (
+        {/* Inline In-Drawer Term Preview (fixes z-index / hidden modal behind drawer bug!) */}
+        <div className="flex-1 overflow-y-auto px-5 py-5 pb-10 sm:px-6">
+          {previewTerm ? (
+            <div className="space-y-4">
+              <button
+                type="button"
+                onClick={() => setPreviewTerm(null)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#141311]/15 bg-[#FAF8F4] px-3 py-1.5 text-xs font-semibold text-[#141311] hover:bg-[#ECE7DC]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back to suggestions
+              </button>
+
+              <div className="space-y-1">
+                <div className="font-serif text-lg italic text-[#D94826]">
+                  &ldquo;{previewTerm.replaces.replace(/\.$/, '')}&rdquo; &rarr;
+                </div>
+                <h3 className="font-display text-2xl font-bold text-[#141311]">
+                  {previewTerm.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-[#4A463F]">
+                  {previewTerm.summary}
+                </p>
+              </div>
+
+              <BeforeAfterSlider
+                demoKey={previewTerm.id}
+                isMotion={MOTION_DEMO_IDS.has(previewTerm.id)}
+                heightClass="h-56 sm:h-64"
+                beforeContent={<TermVisualDemo term={previewTerm} variant="before" />}
+                afterContent={<TermVisualDemo term={previewTerm} variant="after" />}
+              />
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => toggleCheck(previewTerm.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition-colors ${
+                    checkedIds.includes(previewTerm.id)
+                      ? 'bg-[#141311] text-[#FAF8F4]'
+                      : 'bg-[#D94826] text-white hover:bg-[#B9381B]'
+                  }`}
+                >
+                  {checkedIds.includes(previewTerm.id) ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" /> Selected in Converter
+                    </>
+                  ) : (
+                    <>
+                      <Plus className="h-3.5 w-3.5" /> Select This Upgrade
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          ) : activeTab === 'reverse' ? (
             <ReverseLookupPanel
               terms={terms}
               selectedTermIds={selectedTermIds}
               onToggleTray={onToggleTray}
-              onOpenTerm={onOpenTerm}
+              onOpenTerm={(t) => setPreviewTerm(t)}
             />
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-6 pb-4">
               <div className="space-y-3">
                 <label htmlFor="slop-phrase-input" className="block text-xs font-semibold text-[#322F2B]">
                   1. What vague phrase are you trying to replace?
@@ -305,9 +383,9 @@ export default function SlopConverterDrawer({
                           </button>
                           <button
                             type="button"
-                            onClick={() => onOpenTerm(term)}
+                            onClick={() => setPreviewTerm(term)}
                             aria-label={`Preview ${term.title}`}
-                            className="absolute top-3 right-3 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold text-[#5C5850] hover:bg-[#ECE7DC] hover:text-[#141311]"
+                            className="absolute top-3 right-3 shrink-0 rounded border border-[#141311]/12 bg-[#ECE7DC]/70 px-1.5 py-0.5 text-[10px] font-semibold text-[#322F2B] hover:border-[#141311] hover:bg-[#141311] hover:text-white"
                           >
                             Preview
                           </button>
@@ -321,8 +399,9 @@ export default function SlopConverterDrawer({
           )}
         </div>
 
-        {activeTab === 'slop' && (
-          <div className="space-y-3 border-t border-[#141311]/12 bg-[#FAF8F4] px-5 py-4 sm:px-6">
+        {/* Compact Single-Line Before + Cohesive After Footer */}
+        {activeTab === 'slop' && !previewTerm && (
+          <div className="space-y-2.5 border-t border-[#141311]/12 bg-[#FAF8F4] px-5 py-3.5 sm:px-6">
             {conflicts.length > 0 && (
               <div className="space-y-1.5">
                 {conflicts.map((conflict) => (
@@ -371,27 +450,16 @@ export default function SlopConverterDrawer({
               )}
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-5">
-              <div className="flex flex-col rounded-lg border border-rose-700/20 bg-rose-50 p-3 sm:col-span-2">
-                <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold text-rose-800">
-                  <span>Before / Slop</span>
-                  <span className="font-mono opacity-75">vague</span>
-                </div>
-                <div className="flex-1 text-xs leading-relaxed text-rose-900/75 line-through decoration-rose-500/60">
+            {/* Compact 1-line Before bar stacked cleanly above After output */}
+            <div className="overflow-hidden rounded-lg border border-[#141311]/15">
+              <div className="flex items-center gap-2 border-b border-[#141311]/10 bg-rose-50 px-3 py-1.5 text-[11px] text-rose-900">
+                <span className="shrink-0 font-bold text-rose-700">Before:</span>
+                <span className="truncate line-through decoration-rose-500/60">
                   &ldquo;{phrase.trim() || 'make it better'}&rdquo;
-                </div>
+                </span>
               </div>
-
-              <div className="flex flex-col rounded-lg border border-[#141311]/15 bg-[#141311] p-3 text-[#F5F2EB] sm:col-span-3">
-                <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold text-emerald-300">
-                  <span>After / Upgraded</span>
-                  <span className="font-mono opacity-80">
-                    {OUTPUT_MODES.find((m) => m.id === outputMode)?.label}
-                  </span>
-                </div>
-                <div className="max-h-28 overflow-y-auto whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-[#F5F2EB]">
-                  {upgradedPrompt || 'Check 2–4 upgrade cards above to generate the rewritten prompt.'}
-                </div>
+              <div className="max-h-24 overflow-y-auto whitespace-pre-wrap bg-[#141311] p-3 font-mono text-[11px] leading-relaxed text-[#F5F2EB]">
+                {upgradedPrompt || 'Select 2–4 upgrade cards above to rewrite your prompt.'}
               </div>
             </div>
 
@@ -399,7 +467,7 @@ export default function SlopConverterDrawer({
               type="button"
               disabled={!upgradedPrompt}
               onClick={handleCopy}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D94826] py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#B9381B] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D94826] py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#B9381B] disabled:cursor-not-allowed disabled:bg-[#ECE7DC] disabled:text-[#6E685E]"
             >
               {copied ? (
                 <>
@@ -409,7 +477,7 @@ export default function SlopConverterDrawer({
               ) : (
                 <>
                   <Copy className="h-4 w-4" />
-                  Copy Upgraded Prompt
+                  Copy · {OUTPUT_MODES.find((m) => m.id === outputMode)?.label}
                 </>
               )}
             </button>

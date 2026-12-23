@@ -26,7 +26,7 @@ export default function AZIndexView({ terms, selectedTermIds, onOpenTerm, onTogg
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 pb-32 sm:px-6 lg:px-8">
-      <div className="sticky top-[104px] z-20 mb-8 flex flex-wrap items-center gap-1 rounded-lg border border-[#141311]/12 bg-[#FAF8F4]/95 p-2 backdrop-blur-md sm:top-[64px]">
+      <div className="sticky top-[56px] z-20 mb-8 flex flex-wrap items-center gap-1 rounded-lg border border-[#141311]/12 bg-[#FAF8F4]/95 p-2 backdrop-blur-md">
         {ALPHABET.map((letter) => {
           const hasItems = grouped.has(letter);
           const isActive = activeLetter === letter;
