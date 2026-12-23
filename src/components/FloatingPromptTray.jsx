@@ -18,6 +18,7 @@ export default function FloatingPromptTray({
   const [mode, setMode] = useState('imageGen');
   const [expanded, setExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState('');
 
   const compiled = useMemo(() => compilePrompt(selectedTerms, mode), [selectedTerms, mode]);
 
@@ -26,10 +27,12 @@ export default function FloatingPromptTray({
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(compiled);
+      setCopyError('');
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback ignored
+      setCopyError('Clipboard blocked — select text to copy.');
+      setTimeout(() => setCopyError(''), 3000);
     }
   };
 
@@ -81,28 +84,30 @@ export default function FloatingPromptTray({
             {selectedTerms.map((term) => {
               const cat = CATEGORY_MAP[term.categories[0]];
               return (
-                <span
+                <div
                   key={term.id}
-                  onClick={() => onOpenTerm(term)}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:border-white/25"
+                  className="inline-flex shrink-0 items-center rounded-full border border-white/10 bg-white/[0.05] text-[11px] font-medium text-slate-200 transition-colors hover:border-white/25"
                 >
-                  <span
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: cat?.color }}
-                  />
-                  {term.title}
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onRemoveTerm(term.id);
-                    }}
-                    className="text-slate-400 hover:text-white"
+                    onClick={() => onOpenTerm(term)}
+                    className="inline-flex items-center gap-1.5 rounded-l-full py-1 pl-2.5 pr-1.5 text-left hover:text-white"
+                  >
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: cat?.color }}
+                    />
+                    {term.title}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveTerm(term.id)}
+                    className="rounded-r-full py-1 pl-0.5 pr-2 text-slate-400 hover:text-white"
                     aria-label={`Remove ${term.title}`}
                   >
                     <X className="h-3 w-3" />
                   </button>
-                </span>
+                </div>
               );
             })}
           </div>
@@ -129,13 +134,18 @@ export default function FloatingPromptTray({
             <button
               type="button"
               onClick={handleCopy}
-              className="flex h-8 items-center gap-1.5 rounded-lg bg-sky-400 px-3 text-xs font-bold text-[#0B0D11] transition hover:bg-sky-300"
+              className="flex h-8 items-center gap-1.5 rounded-lg bg-sky-400 px-3 text-xs font-bold text-[#0B0D11] transition-colors hover:bg-sky-300"
             >
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               {copied ? 'Copied!' : 'Copy Prompt'}
             </button>
           </div>
         </div>
+        {copyError && (
+          <div role="alert" className="border-t border-amber-400/25 bg-amber-500/10 px-4 py-1.5 text-[11px] text-amber-200">
+            {copyError}
+          </div>
+        )}
       </div>
     </div>
   );

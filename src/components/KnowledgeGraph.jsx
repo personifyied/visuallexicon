@@ -865,26 +865,24 @@ export default function KnowledgeGraph({
         </div>
       )}
 
-      {/* Hover Tooltip for Intent Hub */}
-      {hoveredNode && hoveredNode.nodeType === 'intent' && (
-        <div className="pointer-events-auto absolute top-4 left-4 z-20 max-w-xs rounded-2xl border border-violet-400/30 bg-[#131720]/95 p-3.5 shadow-2xl backdrop-blur-xl">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-violet-300">
-            <Sparkles className="h-3.5 w-3.5" />
-            {hoveredNode.label}
+      {/* Pinned action bar for expanded Intent Hubs (never vanishes on hover move) */}
+      {(() => {
+        const activeIntent = INTENT_HUBS.find((h) => expandedHubIds.has(h.id));
+        if (!activeIntent) return null;
+        return (
+          <div className="pointer-events-auto absolute top-4 left-4 z-20 flex flex-wrap items-center gap-2 rounded-xl border border-white/12 bg-[#131720]/95 px-3 py-2 shadow-xl backdrop-blur-xl">
+            <span className="text-xs font-semibold text-white">{activeIntent.shortLabel} expanded</span>
+            <button
+              type="button"
+              onClick={() => onOpenSlopWithPhrase(activeIntent.label)}
+              className="inline-flex items-center gap-1 rounded-lg bg-sky-400 px-2.5 py-1 text-[11px] font-bold text-[#0B0D11] transition-colors hover:bg-sky-300"
+            >
+              <Sparkles className="h-3 w-3" />
+              Open in Slop Converter
+            </button>
           </div>
-          <p className="mt-1 text-[11px] text-slate-300">
-            Click node to {hoveredNode.isExpanded ? 'collapse' : 'bloom'} its {hoveredNode.count} mapped fixes.
-          </p>
-          <button
-            type="button"
-            onClick={() => onOpenSlopWithPhrase(hoveredNode.rawLabel)}
-            className="mt-2 inline-flex items-center gap-1 rounded-lg border border-violet-400/35 bg-violet-500/15 px-2.5 py-1 text-[10px] font-semibold text-violet-200 hover:bg-violet-500/25 transition"
-          >
-            <Sparkles className="h-3 w-3" />
-            Open in Slop Converter
-          </button>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

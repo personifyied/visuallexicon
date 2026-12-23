@@ -149,7 +149,7 @@ export default function SplitPaneExplorer({
                 aria-label="Sort terms"
                 className="rounded-lg border border-white/[0.08] bg-[#131720] px-2 py-1 text-[11px] font-medium text-slate-300 outline-none focus:border-sky-400/50"
               >
-                <option value="popular">Popular</option>
+                <option value="popular">Curated Rank</option>
                 <option value="used">Most Used</option>
                 <option value="overlap">Cross-Domain</option>
                 <option value="az">A–Z</option>
@@ -321,10 +321,10 @@ export default function SplitPaneExplorer({
                   })}
                   <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10.5px] font-mono text-slate-300">
                     <TrendingUp className="h-3 w-3 text-sky-400" />
-                    Popularity {activeTerm.popularity || 75}/100
+                    Curated rank {activeTerm.popularity || 75}
                   </span>
                 </div>
-                <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   {activeTerm.title}
                 </h2>
                 <p className="max-w-2xl text-sm leading-relaxed text-slate-300">

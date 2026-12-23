@@ -20,6 +20,7 @@ export default function TermDetailModal({
 }) {
   const [activeTab, setActiveTab] = useState('imageGen');
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState('');
 
   useEffect(() => {
     setCopied(false);
@@ -40,23 +41,32 @@ export default function TermDetailModal({
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(snippet);
+      setCopyError('');
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback ignored
+      setCopyError('Clipboard unavailable — select and copy manually.');
+      setTimeout(() => setCopyError(''), 3000);
     }
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
       {/* Blurred Glass Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/75 backdrop-blur-md"
+      <button
+        type="button"
+        aria-label="Close modal backdrop"
+        className="absolute inset-0 bg-black/75 backdrop-blur-md cursor-default"
         onClick={onClose}
       />
 
       {/* Modal Container */}
-      <div className="animate-modal-in relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#131720] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.9)]">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="term-detail-modal-title"
+        className="animate-modal-in relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#131720] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.9)]"
+      >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] px-6 py-4">
           <div className="space-y-1.5">
@@ -83,7 +93,7 @@ export default function TermDetailModal({
                 </span>
               )}
             </div>
-            <h2 className="text-xl font-bold tracking-tight text-white">{term.title}</h2>
+            <h2 id="term-detail-modal-title" className="font-display text-xl font-bold tracking-tight text-white">{term.title}</h2>
           </div>
 
           <div className="flex items-center gap-2">
@@ -163,6 +173,9 @@ export default function TermDetailModal({
             <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-xs leading-relaxed text-slate-200">
               {snippet}
             </pre>
+            {copyError && (
+              <p role="alert" className="text-[11px] text-amber-300">{copyError}</p>
+            )}
           </div>
 
           {/* Related Terms */}

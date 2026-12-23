@@ -33,14 +33,66 @@ const VIEW_MODES = [
 ];
 
 export default function App() {
-  const [viewMode, setViewMode] = useState('explorer');
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [sortMode, setSortMode] = useState('popular');
+  const readInitialParams = () => {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      const validViews = new Set(VIEW_MODES.map((m) => m.id));
+      const v = p.get('view');
+      const cat = p.get('cat');
+      const sort = p.get('sort');
+      const termId = p.get('term');
+      return {
+        view: v && validViews.has(v) ? v : 'explorer',
+        cat: cat || 'all',
+        sort: sort || 'popular',
+        term: termId ? termsData.find((t) => t.id === termId) || null : null,
+      };
+    } catch {
+      return { view: 'explorer', cat: 'all', sort: 'popular', term: null };
+    }
+  };
+
+  const initial = useMemo(() => readInitialParams(), []);
+  const [viewMode, setViewMode] = useState(initial.view);
+  const [activeCategory, setActiveCategory] = useState(initial.cat);
+  const [sortMode, setSortMode] = useState(initial.sort);
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeTerm, setActiveTerm] = useState(null);
+  const [activeTerm, setActiveTerm] = useState(initial.term);
   const [slopOpen, setSlopOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState('slop');
   const [slopInitialPhrase, setSlopInitialPhrase] = useState('looks flat');
+
+  // Sync view, category, sort, and open term to URL for Back/Forward and shareable links
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      params.set('view', viewMode);
+      if (activeCategory !== 'all') params.set('cat', activeCategory);
+      else params.delete('cat');
+      if (sortMode !== 'popular') params.set('sort', sortMode);
+      else params.delete('sort');
+      if (activeTerm?.id) params.set('term', activeTerm.id);
+      else params.delete('term');
+      const next = `${window.location.pathname}?${params.toString()}`;
+      if (next !== `${window.location.pathname}${window.location.search}`) {
+        window.history.replaceState(null, '', next);
+      }
+    } catch {
+      // ignore history errors
+    }
+  }, [viewMode, activeCategory, sortMode, activeTerm]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = readInitialParams();
+      setViewMode(next.view);
+      setActiveCategory(next.cat);
+      setSortMode(next.sort);
+      setActiveTerm(next.term);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const [selectedTermIds, setSelectedTermIds] = useState(() => {
     try {
@@ -167,12 +219,12 @@ export default function App() {
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           {/* Brand */}
           <div className="flex shrink-0 items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-sky-400/35 bg-gradient-to-br from-sky-500/25 to-violet-500/20 shadow-[0_0_20px_rgba(56,189,248,0.22)]">
-              <span className="h-2.5 w-2.5 rounded-full bg-sky-300 shadow-[0_0_10px_#38BDF8]" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-sky-400/40 bg-[#131720]">
+              <span className="h-2.5 w-2.5 rounded-sm bg-sky-400 rotate-45" />
             </div>
             <div className="leading-tight">
               <div className="flex items-center gap-2">
-                <h1 className="text-sm font-bold tracking-tight text-white">Lexicon</h1>
+                <h1 className="font-display text-sm font-bold tracking-tight text-white">Lexicon</h1>
                 <span className="hidden rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-400 sm:inline">
                   {termsData.length} terms
                 </span>
@@ -210,14 +262,15 @@ export default function App() {
 
           {/* Search + Action Drawers */}
           <div className="order-2 flex items-center gap-2 sm:order-3">
-            <div className="relative hidden xl:block">
+            <div className="relative">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
               <input
-                type="text"
+                type="search"
+                aria-label="Search visual terms or vague phrases"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search term or vague phrase..."
-                className="w-52 rounded-xl border border-white/[0.08] bg-[#131720] py-1.5 pl-8 pr-7 text-xs text-slate-200 placeholder-slate-500 outline-none transition focus:border-sky-400/50 focus:ring-2 focus:ring-sky-500/15"
+                placeholder="Search terms..."
+                className="w-36 rounded-xl border border-white/[0.08] bg-[#131720] py-1.5 pl-8 pr-7 text-xs text-slate-200 placeholder-slate-500 outline-none transition-colors focus:border-sky-400/50 focus:ring-2 focus:ring-sky-500/15 sm:w-48"
               />
               {searchQuery && (
                 <button
@@ -237,9 +290,9 @@ export default function App() {
                 setDrawerTab('reverse');
                 setSlopOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-200 transition hover:border-sky-400/60 hover:bg-sky-500/20"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#131720] px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white"
             >
-              <ScanSearch className="h-3.5 w-3.5" />
+              <ScanSearch className="h-3.5 w-3.5 text-sky-400" />
               <span className="hidden sm:inline">Reverse Lookup</span>
             </button>
 
@@ -250,10 +303,10 @@ export default function App() {
                 setDrawerTab('slop');
                 setSlopOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-violet-400/45 bg-gradient-to-r from-violet-600/80 to-fuchsia-600/80 px-3 py-1.5 text-xs font-bold text-white shadow-[0_0_24px_-6px_rgba(167,139,250,0.85)] transition hover:from-violet-500 hover:to-fuchsia-500"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-400 px-3 py-1.5 text-xs font-bold text-[#0B0D11] transition-colors hover:bg-sky-300"
             >
               <Wand2 className="h-3.5 w-3.5" />
-              <span>Slop Converter</span>
+              <span className="hidden xs:inline sm:inline">Slop Converter</span>
             </button>
           </div>
         </div>

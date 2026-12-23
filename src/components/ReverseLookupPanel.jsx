@@ -187,7 +187,7 @@ export default function ReverseLookupPanel({
       {/* Tier 1 Input */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <label htmlFor="reverse-lookup-input" className="text-xs font-semibold text-slate-300">
             Describe what you see (Zero API, instant)
           </label>
           <button
@@ -207,6 +207,7 @@ export default function ReverseLookupPanel({
         <div className="relative">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-sky-400" />
           <input
+            id="reverse-lookup-input"
             type="text"
             value={query}
             onChange={(e) => {
@@ -263,6 +264,8 @@ export default function ReverseLookupPanel({
           </div>
 
           <input
+            id="vision-api-key-input"
+            aria-label="Optional Gemini Vision API key"
             type="password"
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}

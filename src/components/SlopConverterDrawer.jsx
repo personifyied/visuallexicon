@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { X, Sparkles, Copy, Check, Plus, Wand2, AlertTriangle, ScanSearch } from 'lucide-react';
+import { X, SlidersHorizontal, Copy, Check, Plus, Wand2, AlertTriangle, ScanSearch } from 'lucide-react';
 import { CATEGORIES, CATEGORY_MAP, SLOP_PRESETS } from '../data/categories';
 import { matchSlopTerms, findTermConflicts } from '../utils/slopMatcher';
 import { compilePrompt } from '../utils/promptCompiler';
@@ -29,6 +29,16 @@ export default function SlopConverterDrawer({
   const [checkedIds, setCheckedIds] = useState([]);
   const [outputMode, setOutputMode] = useState('imageGen');
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (isOpen && initialTab) setActiveTab(initialTab);
@@ -79,32 +89,41 @@ export default function SlopConverterDrawer({
     if (!upgradedPrompt) return;
     try {
       await navigator.clipboard.writeText(upgradedPrompt);
+      setCopyError('');
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback ignored
+      setCopyError('Clipboard unavailable — select text in the box above to copy.');
+      setTimeout(() => setCopyError(''), 3000);
     }
   };
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/65 backdrop-blur-sm transition-opacity"
+      <button
+        type="button"
+        aria-label="Close drawer backdrop"
+        className="absolute inset-0 bg-black/65 backdrop-blur-sm cursor-default"
         onClick={onClose}
       />
 
       {/* Drawer Panel */}
-      <aside className="animate-drawer-in relative z-10 flex h-full w-full max-w-3xl flex-col border-l border-white/10 bg-[#0E1118] shadow-2xl">
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Slop Converter and Reverse Lookup"
+        className="animate-drawer-in relative z-10 flex h-full w-full max-w-3xl flex-col border-l border-white/10 bg-[#0E1118] shadow-2xl"
+      >
         {/* Header with Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5 sm:px-6">
           <div className="inline-flex rounded-xl border border-white/10 bg-[#131720] p-1">
             <button
               type="button"
               onClick={() => setActiveTab('slop')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
                 activeTab === 'slop'
-                  ? 'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-sm'
+                  ? 'bg-sky-400 text-[#0B0D11]'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -114,9 +133,9 @@ export default function SlopConverterDrawer({
             <button
               type="button"
               onClick={() => setActiveTab('reverse')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
                 activeTab === 'reverse'
-                  ? 'bg-sky-400 text-[#0B0D11] shadow-sm'
+                  ? 'bg-sky-400 text-[#0B0D11]'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -148,17 +167,18 @@ export default function SlopConverterDrawer({
             <div className="space-y-6">
               {/* Step 1: Input vague phrase */}
               <div className="space-y-3">
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <label htmlFor="slop-phrase-input" className="block text-xs font-semibold text-slate-300">
                   1. What vague phrase are you trying to replace?
                 </label>
                 <div className="relative">
-                  <Sparkles className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-violet-400" />
+                  <SlidersHorizontal className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-sky-400" />
                   <input
+                    id="slop-phrase-input"
                     type="text"
                     value={phrase}
                     onChange={(e) => setPhrase(e.target.value)}
                     placeholder='e.g., "make it better", "looks flat", "feels stiff"...'
-                    className="w-full rounded-xl border border-white/12 bg-[#131720] py-3 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/20"
+                    className="w-full rounded-xl border border-white/12 bg-[#131720] py-3 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-sky-400/60 focus:ring-2 focus:ring-sky-500/20"
                   />
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -257,19 +277,23 @@ export default function SlopConverterDrawer({
                       return (
                         <div
                           key={term.id}
-                          onClick={() => toggleCheck(term.id)}
-                          className={`group relative flex cursor-pointer flex-col rounded-xl border p-3.5 transition ${
+                          className={`group relative flex flex-col rounded-xl border transition-colors ${
                             hasConflict
                               ? 'border-amber-400/55 bg-amber-500/10'
                               : isChecked
-                              ? 'border-sky-400/60 bg-sky-500/10 shadow-[0_0_20px_-8px_rgba(56,189,248,0.6)]'
+                              ? 'border-sky-400/60 bg-sky-500/10'
                               : 'border-white/[0.08] bg-[#131720] hover:border-white/20'
                           }`}
                         >
-                          <div className="flex items-start justify-between gap-2">
+                          <button
+                            type="button"
+                            aria-pressed={isChecked}
+                            onClick={() => toggleCheck(term.id)}
+                            className="flex flex-1 flex-col rounded-xl p-3.5 pr-16 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+                          >
                             <div className="flex items-center gap-2">
                               <span
-                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition ${
+                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                                   isChecked
                                     ? 'border-sky-400 bg-sky-400 text-[#0B0D11]'
                                     : 'border-white/20 bg-black/40'
@@ -279,34 +303,32 @@ export default function SlopConverterDrawer({
                               </span>
                               <span className="text-xs font-bold text-white">{term.title}</span>
                             </div>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onOpenTerm(term);
-                              }}
-                              className="shrink-0 rounded px-1.5 py-0.5 text-[10px] text-slate-400 hover:bg-white/10 hover:text-sky-300"
-                            >
-                              Preview
-                            </button>
-                          </div>
-                          <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-slate-400">
-                            {term.summary}
-                          </p>
-                          <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                            <span
-                              className="h-1.5 w-1.5 rounded-full"
-                              style={{ backgroundColor: primaryCat?.color }}
-                            />
-                            <span className="text-[10px] text-slate-500">
-                              {term.categories.map((c) => CATEGORY_MAP[c]?.shortLabel).join(' • ')}
-                            </span>
-                            {hasConflict && (
-                              <span className="ml-auto inline-flex items-center gap-1 rounded bg-amber-500/20 px-1.5 py-0.5 text-[9.5px] font-semibold text-amber-200">
-                                <AlertTriangle className="h-2.5 w-2.5" /> Clash
+                            <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-slate-400">
+                              {term.summary}
+                            </p>
+                            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{ backgroundColor: primaryCat?.color }}
+                              />
+                              <span className="text-[10px] text-slate-500">
+                                {term.categories.map((c) => CATEGORY_MAP[c]?.shortLabel).join(' • ')}
                               </span>
-                            )}
-                          </div>
+                              {hasConflict && (
+                                <span className="ml-auto inline-flex items-center gap-1 rounded bg-amber-500/20 px-1.5 py-0.5 text-[9.5px] font-semibold text-amber-200">
+                                  <AlertTriangle className="h-2.5 w-2.5" /> Clash
+                                </span>
+                              )}
+                            </div>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onOpenTerm(term)}
+                            aria-label={`Preview ${term.title}`}
+                            className="absolute top-3 right-3 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium text-slate-400 hover:bg-white/10 hover:text-sky-300"
+                          >
+                            Preview
+                          </button>
                         </div>
                       );
                     })}
@@ -400,7 +422,7 @@ export default function SlopConverterDrawer({
               type="button"
               disabled={!upgradedPrompt}
               onClick={handleCopy}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-400 py-2.5 text-xs font-bold text-[#0B0D11] transition hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-400 py-2.5 text-xs font-bold text-[#0B0D11] transition-colors hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {copied ? (
                 <>
@@ -414,6 +436,9 @@ export default function SlopConverterDrawer({
                 </>
               )}
             </button>
+            {copyError && (
+              <p role="alert" className="text-center text-[11px] text-amber-300">{copyError}</p>
+            )}
           </div>
         )}
       </aside>

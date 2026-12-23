@@ -10,6 +10,7 @@ export default {
         borderSubtle: 'rgba(255,255,255,0.08)',
       },
       fontFamily: {
+        display: ['Space Grotesk', 'system-ui', 'sans-serif'],
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
