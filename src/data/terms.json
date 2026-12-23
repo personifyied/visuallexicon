@@ -1,0 +1,4993 @@
+[
+  {
+    "id": "bento-grid",
+    "title": "Bento Grid",
+    "categories": [
+      "web-design",
+      "app-design"
+    ],
+    "slopTriggers": [
+      "make a cool grid layout",
+      "make it modern",
+      "modern",
+      "sleek",
+      "cluttered",
+      "organize the page",
+      "better",
+      "cleaner"
+    ],
+    "replaces": "Make a cool grid layout.",
+    "relatedTerms": [
+      "whitespace",
+      "dark-mode-elevation",
+      "swiss-grid",
+      "visual-hierarchy"
+    ],
+    "summary": "Modular, rounded rectangular cards of varying sizes arranged tightly like a Japanese lunchbox.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "modern bento grid dashboard composition, asymmetric rounded rectangular cards, tight uniform spacing, dark slate surfaces with subtle 1px glowing borders",
+      "webCss": "CSS Bento grid layout with asymmetric rounded cards (border-radius: 20px), subtle 1px solid rgba(255,255,255,0.08) borders, and tight 16px gaps using grid-template-columns and span classes.",
+      "godot": "Use a GridContainer or custom Control layout inside a MarginContainer with PanelContainer cards styled via StyleBoxFlat (corner_radius_all = 16, border_width = 1, separation = 16)."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "boxes of different sizes in a tight grid",
+      "lunchbox card layout",
+      "rounded dashboard tiles",
+      "apple style feature grid"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered",
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 97
+  },
+  {
+    "id": "asymmetrical-layout",
+    "title": "Asymmetrical Layout",
+    "categories": [
+      "web-design",
+      "graphics"
+    ],
+    "slopTriggers": [
+      "make it look less boring",
+      "make it modern",
+      "modern",
+      "boring",
+      "looks flat",
+      "editorial",
+      "dynamic"
+    ],
+    "replaces": "Make it look less boring.",
+    "relatedTerms": [
+      "editorial-layout",
+      "rule-of-thirds",
+      "split-screen-layout",
+      "hero-section"
+    ],
+    "summary": "Deliberately unequal column widths or offset imagery to create dynamic visual tension.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "asymmetrical editorial 2-column layout (40/60 split) with offset hero imagery, intentional negative space, dynamic visual tension",
+      "webCss": "Asymmetrical editorial 2-column layout using grid-template-columns: 2fr 3fr (40/60 split) with offset hero imagery and staggered vertical alignment.",
+      "godot": "Split screen using an HBoxContainer where the left Control has size_flags_stretch_ratio = 2.0 and the right visual pane uses 3.0 with offset anchor margins."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "uneven left and right columns",
+      "off-center offset images",
+      "40 60 split page",
+      "editorial tension"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "popularity": 78
+  },
+  {
+    "id": "hero-section",
+    "title": "Hero Section",
+    "categories": [
+      "web-design"
+    ],
+    "slopTriggers": [
+      "make a strong top of the page",
+      "make it pop",
+      "pop",
+      "stand out",
+      "landing page",
+      "above the fold"
+    ],
+    "replaces": "Make a strong top of the page.",
+    "relatedTerms": [
+      "visual-hierarchy",
+      "whitespace",
+      "kinetic-typography",
+      "color-palette-restraint"
+    ],
+    "summary": "Full-width opening screen combining a bold headline, concise subtext, primary visual, and one clear CTA.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "full-width SaaS landing page hero section, bold oversized display headline, concise subcopy, single glowing primary CTA button, dramatic product visual centerpiece",
+      "webCss": "Full-width hero section (min-height: 90vh) with bold H1 headline, value proposition subcopy, single high-contrast primary action button, and supporting visual asset.",
+      "godot": "Full-rect Control title screen featuring an oversized Label title, concise subtitle Label, centered hero TextureRect, and a single styled primary Button."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "big headline at top of site",
+      "full screen opening banner",
+      "one main button above the fold"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "popularity": 95
+  },
+  {
+    "id": "whitespace",
+    "title": "Whitespace (Negative Space)",
+    "categories": [
+      "web-design",
+      "graphics",
+      "app-design"
+    ],
+    "slopTriggers": [
+      "it feels cramped",
+      "cluttered",
+      "make it better",
+      "better",
+      "cleaner",
+      "clean",
+      "breathe",
+      "too busy",
+      "premium"
+    ],
+    "replaces": "It feels cramped / cluttered.",
+    "relatedTerms": [
+      "swiss-grid",
+      "visual-hierarchy",
+      "editorial-layout",
+      "progressive-disclosure"
+    ],
+    "summary": "Generous empty breathing room around elements so the focal point stands out.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "minimalist luxury composition with expansive negative space, clean empty margins isolating a single crisp focal subject",
+      "webCss": "Generous whitespace padding (80px+ vertical section margins, 32px internal card padding) surrounding key focal elements to emphasize hierarchy and reduce visual noise.",
+      "godot": "Wrap HUD and menu sections in MarginContainer nodes with generous theme_override_constants (margin_left/right = 48, margin_top/bottom = 36) to prevent visual crowding."
+    },
+    "conflictsWith": [
+      {
+        "id": "mega-menu",
+        "reason": "Minimalist negative-space restraint can feel crowded when paired with a dense full-width mega menu."
+      }
+    ],
+    "visualCues": [
+      "lots of empty space around text",
+      "minimalist breathing room",
+      "clean uncluttered margins"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 91
+  },
+  {
+    "id": "z-pattern-f-pattern",
+    "title": "Z-Pattern / F-Pattern",
+    "categories": [
+      "web-design",
+      "graphics"
+    ],
+    "slopTriggers": [
+      "make it easier to read",
+      "easier to read",
+      "scan",
+      "layout flow",
+      "better",
+      "cleaner",
+      "organize"
+    ],
+    "replaces": "Make it easier to read.",
+    "relatedTerms": [
+      "visual-hierarchy",
+      "hero-section",
+      "whitespace",
+      "editorial-layout"
+    ],
+    "summary": "Arranging headlines, images, and CTAs along natural human eye-scanning paths.",
+    "visualType": "svg-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "structured editorial layout diagram following natural F-pattern eye-scanning hierarchy, top-left brand anchor, aligned headings, balanced visual weight",
+      "webCss": "F-pattern visual flow aligning logo, top-level headings, left-anchored scan points, and a terminating primary CTA along natural reading paths.",
+      "godot": "Align primary HUD metrics along the top horizontal bar (Z-scan) with status labels left-aligned vertically so players parse state instantly."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "eyes scan left to right then down",
+      "structured reading path layout"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "popularity": 75
+  },
+  {
+    "id": "sticky-header",
+    "title": "Sticky / Fixed Header",
+    "categories": [
+      "web-design",
+      "app-design"
+    ],
+    "slopTriggers": [
+      "keep the menu accessible",
+      "navigation",
+      "header",
+      "scroll",
+      "usability"
+    ],
+    "replaces": "Keep the menu accessible.",
+    "relatedTerms": [
+      "glassmorphism",
+      "mega-menu",
+      "bottom-tab-bar",
+      "backdrop-blur-reveal"
+    ],
+    "summary": "Navigation bar pinned to the top edge while scrolling.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "sleek translucent sticky top navigation bar pinned over dark scrolling web content with crisp 1px bottom border",
+      "webCss": "Sticky header navigation with position: sticky; top: 0; z-index: 40; backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08).",
+      "godot": "Place top navigation inside a CanvasLayer with anchors_preset = PRESET_TOP_WIDE so the HUD header stays pinned above scrolling world geometry."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "menu bar stays pinned at top while scrolling",
+      "fixed translucent navbar"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 81
+  },
+  {
+    "id": "glassmorphism",
+    "title": "Glassmorphism",
+    "categories": [
+      "web-design",
+      "app-design",
+      "visuals"
+    ],
+    "slopTriggers": [
+      "make it sleek and translucent",
+      "make it modern",
+      "modern",
+      "sleek",
+      "premium",
+      "glass",
+      "frosted"
+    ],
+    "replaces": "Make it sleek and translucent.",
+    "relatedTerms": [
+      "backdrop-blur-reveal",
+      "dark-mode-elevation",
+      "sticky-header",
+      "bento-grid"
+    ],
+    "summary": "Frosted-glass panels using semi-transparent fills, background blur (backdrop-filter: blur), and crisp 1px translucent borders.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "frosted glassmorphic UI cards floating over vibrant neon bokeh gradients, translucent acrylic blur, crisp glowing 1px specular border highlights",
+      "webCss": "Glassmorphic card layer with backdrop-filter: blur(16px); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 8px 32px rgba(0,0,0,0.35).",
+      "godot": "Apply a CanvasItem ShaderMaterial using hint_screen_texture with a Gaussian blur pass, tinted rgba(19, 23, 32, 0.55) and a 1px translucent StyleBoxFlat border."
+    },
+    "conflictsWith": [
+      {
+        "id": "neubrutalism",
+        "reason": "Neubrutalism uses stark flat fills and thick black borders, which clashes with Glassmorphism's soft blurred translucency."
+      }
+    ],
+    "visualCues": [
+      "frosted glass blurry cards",
+      "see-through translucent panel",
+      "blur behind card with thin white border"
+    ],
+    "affects": [
+      "Lighting",
+      "Edges",
+      "Texture"
+    ],
+    "looksLike": [
+      "Blurry",
+      "Layered",
+      "Glowing"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 98
+  },
+  {
+    "id": "neubrutalism",
+    "title": "Neubrutalism",
+    "categories": [
+      "web-design",
+      "graphics"
+    ],
+    "slopTriggers": [
+      "make it bold and playful",
+      "looks flat",
+      "boring",
+      "bold",
+      "playful",
+      "stand out",
+      "pop",
+      "retro"
+    ],
+    "replaces": "Make it bold and playful.",
+    "relatedTerms": [
+      "color-palette-restraint",
+      "halftone-pattern",
+      "flat-vs-skeuomorphism",
+      "duotone"
+    ],
+    "summary": "High-contrast flat colors, thick solid black borders, and sharp unblurred offset drop shadows.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "neubrutalist graphic UI card design, bold flat saturated colors, thick 2px solid black ink borders, sharp hard-edged offset drop shadows, playful high contrast",
+      "webCss": "Neubrutalist UI style with 2px solid #000 borders, high-contrast flat pastel/acid fills, and hard unblurred offset shadows (box-shadow: 4px 4px 0px #000).",
+      "godot": "Configure StyleBoxFlat with border_width_all = 3, black border_color, shadow_size = 0, and shadow_offset = Vector2(5, 5) with opaque black shadow_color."
+    },
+    "conflictsWith": [
+      {
+        "id": "glassmorphism",
+        "reason": "Neubrutalism uses stark flat fills and thick black borders, which clashes with Glassmorphism's soft blurred translucency."
+      },
+      {
+        "id": "dark-mode-elevation",
+        "reason": "Neubrutalism relies on hard offset shadows and loud flat colors, contrasting with subtle dark-mode luminance elevation."
+      },
+      {
+        "id": "flat-vs-skeuomorphism",
+        "reason": "Soft tactile skeuomorphic bevels clash with flat thick-bordered Neubrutalist geometry."
+      }
+    ],
+    "visualCues": [
+      "thick black outlines on cards",
+      "hard unblurred drop shadow",
+      "bright flat cartoon ui buttons"
+    ],
+    "affects": [
+      "Edges",
+      "Color",
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "popularity": 90
+  },
+  {
+    "id": "swiss-grid",
+    "title": "Swiss Grid",
+    "categories": [
+      "web-design",
+      "graphics"
+    ],
+    "slopTriggers": [
+      "make it look clean and professional",
+      "make it better",
+      "better",
+      "cleaner",
+      "clean",
+      "professional",
+      "cluttered",
+      "organize"
+    ],
+    "replaces": "Make it look clean and professional.",
+    "relatedTerms": [
+      "whitespace",
+      "visual-hierarchy",
+      "kerning-tracking",
+      "bento-grid"
+    ],
+    "summary": "Strict mathematical column alignment, clean sans-serif type, and objective left-aligned hierarchy.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "Swiss International Typographic Style poster layout, strict mathematical 12-column grid, razor-sharp left-aligned sans-serif typography, clean geometric hierarchy",
+      "webCss": "Swiss typographic grid with strict 12-column mathematical layout (repeat(12, minmax(0, 1fr))), left-aligned sans-serif type, and stark objective hierarchy.",
+      "godot": "Anchor interface elements to a strict 8px baseline grid using a 12-column GridContainer or fixed snap increments for razor-clean mathematical alignment."
+    },
+    "conflictsWith": [
+      {
+        "id": "scanlines-crt-bloom",
+        "reason": "Retro CRT scanline distortion and bloom undercut the razor-clean precision of a Swiss Grid."
+      }
+    ],
+    "visualCues": [
+      "strict aligned columns",
+      "clean mathematical poster grid",
+      "left aligned sans serif layout"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "popularity": 84
+  },
+  {
+    "id": "split-screen-layout",
+    "title": "Split-Screen Layout",
+    "categories": [
+      "web-design"
+    ],
+    "slopTriggers": [
+      "show two things side by side",
+      "looks flat",
+      "boring",
+      "compare",
+      "dual",
+      "contrast"
+    ],
+    "replaces": "Show two things side by side.",
+    "relatedTerms": [
+      "asymmetrical-layout",
+      "hero-section",
+      "visual-hierarchy"
+    ],
+    "summary": "Dividing the viewport down the middle (50/50) to pair bold copy with a tall visual or two equal choices.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "dramatic 50/50 split-screen composition contrasting clean typographic dark pane on left with vibrant full-bleed photography on right",
+      "webCss": "50/50 split-screen layout (grid-template-columns: 1fr 1fr; min-height: 100vh) pairing bold typographic copy on the left pane with full-height imagery on the right.",
+      "godot": "Use an HSplitContainer with two equal Control panes for side-by-side comparison, local co-op viewports (SubViewportContainer), or split menu panels."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "page split down the middle 50 50",
+      "side by side text and tall photo"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "popularity": 79
+  },
+  {
+    "id": "mega-menu",
+    "title": "Mega Menu",
+    "categories": [
+      "web-design"
+    ],
+    "slopTriggers": [
+      "fix the crowded nav bar",
+      "cluttered",
+      "navigation",
+      "too many links",
+      "organize"
+    ],
+    "replaces": "Fix the crowded nav bar.",
+    "relatedTerms": [
+      "sticky-header",
+      "progressive-disclosure",
+      "visual-hierarchy"
+    ],
+    "summary": "Expandable navigation overlays organized into clean visual clusters or icon grids.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "clean dark-mode multi-column mega menu dropdown interface organized into crisp categorical icon clusters with subtle dividers",
+      "webCss": "Full-width multi-column mega menu dropdown organizing categorical links with paired mini icons, uppercase section headers, and crisp hover surfaces.",
+      "godot": "Toggle a wide PanelContainer anchored below the top bar containing categorized VBoxContainer columns with Icon + Label Button entries."
+    },
+    "conflictsWith": [
+      {
+        "id": "whitespace",
+        "reason": "Minimalist negative-space restraint can feel crowded when paired with a dense full-width mega menu."
+      }
+    ],
+    "visualCues": [
+      "huge dropdown menu with icon columns",
+      "multi-column navigation overlay"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "popularity": 72
+  },
+  {
+    "id": "dark-mode-elevation",
+    "title": "Dark Mode Elevation",
+    "categories": [
+      "web-design",
+      "app-design"
+    ],
+    "slopTriggers": [
+      "the dark theme looks muddy",
+      "looks flat",
+      "make it better",
+      "better",
+      "cleaner",
+      "dark mode",
+      "flat",
+      "depth"
+    ],
+    "replaces": "The dark theme looks muddy.",
+    "relatedTerms": [
+      "glassmorphism",
+      "bento-grid",
+      "ambient-occlusion",
+      "color-palette-restraint"
+    ],
+    "summary": "Using progressively lighter shades of dark gray (instead of drop shadows) to show which cards sit closer to the user.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "layered dark mode UI cards demonstrating surface elevation hierarchy, deep obsidian base, lighter slate cards, crisp 1px edge highlights",
+      "webCss": "Dark mode elevation palette utilizing base #0B0D11, card elevation #131720, and popover elevation #1E2534 paired with 1px rgba(255,255,255,0.08) borders.",
+      "godot": "Define three tiered StyleBoxFlat resources with ascending luminance (#0B0D11 background, #131720 panel, #1E2534 popup) instead of heavy dark drop shadows."
+    },
+    "conflictsWith": [
+      {
+        "id": "neubrutalism",
+        "reason": "Neubrutalism relies on hard offset shadows and loud flat colors, contrasting with subtle dark-mode luminance elevation."
+      }
+    ],
+    "visualCues": [
+      "lighter gray cards stacked on darker black background",
+      "layered dark ui without heavy shadows"
+    ],
+    "affects": [
+      "Color",
+      "Lighting"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 94
+  },
+  {
+    "id": "editorial-layout",
+    "title": "Editorial Layout",
+    "categories": [
+      "web-design",
+      "graphics"
+    ],
+    "slopTriggers": [
+      "make it feel like a high-end article",
+      "make it pop",
+      "pop",
+      "stand out",
+      "premium",
+      "magazine",
+      "luxury"
+    ],
+    "replaces": "Make it feel like a high-end article.",
+    "relatedTerms": [
+      "asymmetrical-layout",
+      "whitespace",
+      "leading",
+      "visual-hierarchy"
+    ],
+    "summary": "Magazine-style pacing mixing oversized serif headlines, multi-column text, pull quotes, and full-bleed photos.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "high-end editorial magazine spread layout, oversized expressive serif headline, crisp multi-column text pacing, offset pull quote, full-bleed photography",
+      "webCss": "Editorial magazine-style layout featuring oversized serif display typography, balanced multi-column text (max-width: 65ch), offset pull quotes, and full-bleed imagery.",
+      "godot": "Combine a RichTextLabel with custom display FontVariation headers, indented quote BBCode blocks, and wide full-bleed TextureRect dividers."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "magazine style article",
+      "huge serif headline with pull quotes",
+      "full bleed photos"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "popularity": 82
+  },
+  {
+    "id": "skeleton-screen",
+    "title": "Skeleton Screen",
+    "categories": [
+      "web-design",
+      "app-design",
+      "animations"
+    ],
+    "slopTriggers": [
+      "make loading feel faster",
+      "feels stiff",
+      "stiff",
+      "loading",
+      "smooth",
+      "polish",
+      "spinner"
+    ],
+    "replaces": "Make loading feel faster.",
+    "relatedTerms": [
+      "shimmer-effect",
+      "empty-state",
+      "dark-mode-elevation"
+    ],
+    "summary": "Soft pulsing gray wireframe blocks shown while real content loads, preventing jarring layout shifts.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "dark mode UI card wireframe skeleton loading state, soft rounded placeholder bars with diagonal luminous shimmer gradient",
+      "webCss": "Pulsing skeleton loader blocks matching final content dimensions with an animated linear-gradient shimmer sweep preventing Cumulative Layout Shift (CLS).",
+      "godot": "Display matching ColorRect placeholder bars styled with a ShaderMaterial translating a smooth diagonal highlight band across UV.x until async resource load finishes."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "pulsing gray placeholder boxes while loading",
+      "wireframe shimmer bars before text appears"
+    ],
+    "affects": [
+      "Motion / Feel",
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered",
+      "Glowing"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 86
+  },
+  {
+    "id": "bottom-sheet",
+    "title": "Bottom Sheet",
+    "categories": [
+      "app-design"
+    ],
+    "slopTriggers": [
+      "use a better popup",
+      "make it modern",
+      "modern",
+      "sleek",
+      "mobile",
+      "clunky",
+      "modal",
+      "drawer"
+    ],
+    "replaces": "Use a better popup.",
+    "relatedTerms": [
+      "thumb-zone",
+      "spring-physics",
+      "backdrop-blur-reveal",
+      "safe-area-insets"
+    ],
+    "summary": "Drawer that slides up smoothly from the bottom edge with a grab handle, ideal for one-thumb mobile actions.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "sleek iOS dark-mode draggable bottom sheet drawer rising over dimmed app screen, rounded top corners, centered pill grab handle",
+      "webCss": "Draggable bottom sheet drawer anchored bottom-0 with border-radius: 24px 24px 0 0, centered 36x4px drag handle pill, and damped spring translateY reveal.",
+      "godot": "Animate a bottom-anchored PanelContainer's offset_top using a Tween with TRANS_SPRING and EASE_OUT, topped with a centered pill handle Control."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "popup drawer slides up from bottom edge",
+      "rounded panel with little grab handle bar"
+    ],
+    "affects": [
+      "Layout",
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Mobile App"
+    ],
+    "popularity": 85
+  },
+  {
+    "id": "fab",
+    "title": "Floating Action Button (FAB)",
+    "categories": [
+      "app-design"
+    ],
+    "slopTriggers": [
+      "highlight the main button",
+      "make it pop",
+      "pop",
+      "stand out",
+      "mobile",
+      "primary action"
+    ],
+    "replaces": "Highlight the main button.",
+    "relatedTerms": [
+      "thumb-zone",
+      "haptic-affordance",
+      "magnetic-cursor",
+      "bottom-tab-bar"
+    ],
+    "summary": "Single prominent circular button hovering in the bottom corner for the screen's main action.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "prominent circular glowing floating action button hovering bottom-right of a dark mobile interface with crisp elevation shadow",
+      "webCss": "Circular Floating Action Button pinned bottom-right (position: fixed; right: 20px; bottom: 24px; width: 56px; height: 56px; border-radius: 9999px) with accent fill and elevation glow.",
+      "godot": "Anchor a circular Button (StyleBoxFlat corner_radius_all = 999) inside a CanvasLayer at bottom-right with a soft drop shadow and scale press tween."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "round floating plus button in bottom corner",
+      "circular hovering primary button"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered",
+      "Glowing"
+    ],
+    "contexts": [
+      "Mobile App"
+    ],
+    "popularity": 84
+  },
+  {
+    "id": "safe-area-insets",
+    "title": "Safe Area Insets",
+    "categories": [
+      "app-design"
+    ],
+    "slopTriggers": [
+      "stop ui from getting cut off",
+      "make it modern",
+      "modern",
+      "better",
+      "mobile",
+      "notch",
+      "cut off"
+    ],
+    "replaces": "Stop UI from getting cut off.",
+    "relatedTerms": [
+      "thumb-zone",
+      "bottom-tab-bar",
+      "sticky-header"
+    ],
+    "summary": "Padding that respects phone notches, Dynamic Islands, and bottom home-indicator bars.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "mobile UI wireframe overlay illustrating safe area inset margins around top notch Dynamic Island and bottom home indicator bar",
+      "webCss": "Mobile layout respecting hardware cutouts with padding-top: env(safe-area-inset-top) and padding-bottom: env(safe-area-inset-bottom) alongside viewport-fit=cover.",
+      "godot": "Query DisplayServer.get_display_safe_area() on mobile targets and apply dynamic margins to the root UI MarginContainer."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "padding avoids phone notch and home bar",
+      "content not cut off by dynamic island"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Mobile App"
+    ],
+    "popularity": 79
+  },
+  {
+    "id": "thumb-zone",
+    "title": "Thumb Zone",
+    "categories": [
+      "app-design"
+    ],
+    "slopTriggers": [
+      "make it easier to hold and tap",
+      "make it better",
+      "better",
+      "cleaner",
+      "mobile",
+      "clunky",
+      "ergonomic"
+    ],
+    "replaces": "Make it easier to hold and tap.",
+    "relatedTerms": [
+      "bottom-tab-bar",
+      "bottom-sheet",
+      "fab",
+      "safe-area-insets"
+    ],
+    "summary": "Placing frequent taps in the lower third of the screen where a thumb naturally rests, keeping destructive actions high.",
+    "visualType": "svg-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "ergonomic smartphone thumb reach heatmap showing easy green arc zone across lower third of screen and hard-to-reach red top corners",
+      "webCss": "Ergonomic mobile thumb zone layout placing primary interactive controls within the bottom 35% of the viewport with minimum 44x44px tap targets.",
+      "godot": "Cluster touch movement, jump, and primary combat TouchScreenButtons inside the lower-left and lower-right ergonomic arcs of the viewport."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "buttons grouped in lower third for one thumb",
+      "easy to reach bottom controls"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Mobile App"
+    ],
+    "popularity": 80
+  },
+  {
+    "id": "segmented-control",
+    "title": "Segmented Control",
+    "categories": [
+      "app-design",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "add a cleaner tab switcher",
+      "make it better",
+      "better",
+      "cleaner",
+      "tabs",
+      "switch",
+      "clunky"
+    ],
+    "replaces": "Add a cleaner tab switcher.",
+    "relatedTerms": [
+      "pill-badges",
+      "spring-physics",
+      "dark-mode-elevation"
+    ],
+    "summary": "Pill-shaped horizontal switch toggling cleanly between 2–4 related views inside one screen.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "minimalist dark-mode pill segmented control bar with illuminated sliding active capsule indicator",
+      "webCss": "Compact segmented control pill switch with a background track, rounded-full geometry, and an animated sliding active indicator spanning 2–4 mutual states.",
+      "godot": "Group Button nodes in a ButtonGroup inside a pill-styled HBoxContainer, animating a sliding highlight Panel behind the pressed button."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "pill switch toggling between tabs",
+      "sliding rounded highlight capsule"
+    ],
+    "affects": [
+      "Layout",
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Mobile App",
+      "Website"
+    ],
+    "popularity": 82
+  },
+  {
+    "id": "snackbar-toast",
+    "title": "Snackbar / Toast Notification",
+    "categories": [
+      "app-design",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "show a quick confirmation",
+      "feels stiff",
+      "stiff",
+      "feedback",
+      "alert",
+      "popup",
+      "notification"
+    ],
+    "replaces": "Show a quick confirmation.",
+    "relatedTerms": [
+      "micro-interaction",
+      "spring-physics",
+      "haptic-affordance"
+    ],
+    "summary": "Brief non-blocking message pill sliding in at the bottom/top and auto-dismissing.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "compact floating dark-mode toast notification pill with emerald check icon and crisp Undo action button hovering near bottom edge",
+      "webCss": "Auto-dismissing toast snackbar floating 16px from viewport edge with enter/exit slide-fade transition, contextual status icon, and optional Undo action.",
+      "godot": "Spawn a CanvasLayer PanelContainer anchored bottom-center that tweens upward into view, waits on a Timer(3.0), then fades out and calls queue_free()."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "small message pill pops up at bottom briefly",
+      "auto-hiding confirmation banner"
+    ],
+    "affects": [
+      "Motion / Feel",
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Mobile App",
+      "Website"
+    ],
+    "popularity": 80
+  },
+  {
+    "id": "progressive-disclosure",
+    "title": "Progressive Disclosure",
+    "categories": [
+      "app-design",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "there are too many buttons",
+      "make it better",
+      "better",
+      "cleaner",
+      "cluttered",
+      "too busy",
+      "simplify",
+      "overwhelming"
+    ],
+    "replaces": "There are too many buttons.",
+    "relatedTerms": [
+      "whitespace",
+      "mega-menu",
+      "bottom-sheet",
+      "visual-hierarchy"
+    ],
+    "summary": "Hiding advanced settings behind an expandable accordion or secondary screen to keep the main view simple.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "clean mobile settings screen demonstrating progressive disclosure with minimal primary toggles and subtle expandable Advanced accordion row",
+      "webCss": "Progressive disclosure flow showing primary controls up front and tucking secondary options inside a smoothly expanding accordion or slide-over drawer.",
+      "godot": "Keep basic options visible in the main VBoxContainer and toggle visibility of an advanced sub-panel Container via a CheckButton or collapsible Header."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "advanced settings hidden in accordion",
+      "expandable section to cut clutter"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Mobile App",
+      "Website"
+    ],
+    "popularity": 81
+  },
+  {
+    "id": "empty-state",
+    "title": "Empty State",
+    "categories": [
+      "app-design",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "the blank screen looks broken",
+      "looks flat",
+      "boring",
+      "blank",
+      "empty",
+      "no data",
+      "onboarding"
+    ],
+    "replaces": "The blank screen looks broken.",
+    "relatedTerms": [
+      "skeleton-screen",
+      "stepper-onboarding",
+      "whitespace"
+    ],
+    "summary": "Friendly illustration and clear action button shown when a list has zero items yet.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "minimalist dark-mode app empty state screen, crisp glowing line-art icon illustration, welcoming title, brief helper text, single primary Create button",
+      "webCss": "Centered empty state panel featuring a muted SVG illustration, clarifying headline, short descriptive subtitle, and one high-contrast creation CTA.",
+      "godot": "When an inventory or save list has 0 entries, swap visibility to a centered VBoxContainer containing a subtle icon, message Label, and primary Action Button."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "friendly icon when list has no items",
+      "helpful message instead of blank screen"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Mobile App",
+      "Website"
+    ],
+    "popularity": 79
+  },
+  {
+    "id": "pill-badges",
+    "title": "Pill Badges / Chips",
+    "categories": [
+      "app-design",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "label these items cleanly",
+      "make it modern",
+      "modern",
+      "sleek",
+      "tags",
+      "filters",
+      "cleaner"
+    ],
+    "replaces": "Label these items cleanly.",
+    "relatedTerms": [
+      "segmented-control",
+      "color-palette-restraint",
+      "dark-mode-elevation"
+    ],
+    "summary": "Compact rounded tags used for statuses, filters, or removable selections.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "row of sleek dark-mode pill filter chips with glowing colored category dots, crisp 1px translucent borders, and compact dismiss X icons",
+      "webCss": "Pill filter chips with border-radius: 9999px, subtle categorical tinted fill, crisp 1px border accent, and optional dismissible close icon.",
+      "godot": "Build an HFlowContainer populated with compact rounded Button chips (StyleBoxFlat corner_radius_all = 999) toggling modulate tint on active state."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "tiny rounded tag capsules",
+      "removable filter chips with dots"
+    ],
+    "affects": [
+      "Edges",
+      "Color"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Mobile App",
+      "Website"
+    ],
+    "popularity": 82
+  },
+  {
+    "id": "pull-to-refresh",
+    "title": "Pull-to-Refresh",
+    "categories": [
+      "app-design",
+      "animations"
+    ],
+    "slopTriggers": [
+      "add a refresh button",
+      "feels stiff",
+      "stiff",
+      "mobile",
+      "gesture",
+      "reload",
+      "elastic"
+    ],
+    "replaces": "Add a refresh button.",
+    "relatedTerms": [
+      "spring-physics",
+      "skeleton-screen",
+      "haptic-affordance"
+    ],
+    "summary": "Elastic downward drag gesture at the top of a scrollable feed triggering a reload.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "mobile feed interface mid pull-to-refresh gesture showing elastic top stretch reveal and glowing circular progress spinner",
+      "webCss": "Mobile pull-to-refresh swipe interaction featuring rubber-band spring resistance (translateY damping) and an animated circular SVG spinner reveal.",
+      "godot": "Detect overscroll drag delta on a ScrollContainer when scroll_vertical == 0, displace the content node with logarithmic resistance, and emit a reload signal."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "drag feed down to reload with elastic stretch",
+      "stretchy spinner reveal at top"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Bouncy"
+    ],
+    "contexts": [
+      "Mobile App"
+    ],
+    "popularity": 78
+  },
+  {
+    "id": "bottom-tab-bar",
+    "title": "Bottom Tab Bar",
+    "categories": [
+      "app-design"
+    ],
+    "slopTriggers": [
+      "put the main pages at the bottom",
+      "looks flat",
+      "mobile",
+      "navigation",
+      "tab bar"
+    ],
+    "replaces": "Put the main pages at the bottom.",
+    "relatedTerms": [
+      "thumb-zone",
+      "safe-area-insets",
+      "glassmorphism",
+      "segmented-control"
+    ],
+    "summary": "Persistent footer navigation with 3–5 concise icon-and-label destinations.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "frosted dark-mode mobile bottom tab bar with 4 crisp vector icons, tiny labels, and luminous active indicator dot",
+      "webCss": "Persistent bottom tab bar navigation with 4 evenly spaced icon-label destinations, backdrop-blur backing, and safe-area bottom inset padding.",
+      "godot": "Dock an HBoxContainer at PRESET_BOTTOM_WIDE with 4 vertical Icon+Label ToggleButtons sharing a ButtonGroup and highlighting the active tab tint."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "persistent footer bar with 4 icons",
+      "app navigation icons at bottom"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Mobile App"
+    ],
+    "popularity": 83
+  },
+  {
+    "id": "stepper-onboarding",
+    "title": "Stepper / Onboarding Carousel",
+    "categories": [
+      "app-design"
+    ],
+    "slopTriggers": [
+      "explain how the app works",
+      "onboarding",
+      "tutorial",
+      "wizard",
+      "first time"
+    ],
+    "replaces": "Explain how the app works.",
+    "relatedTerms": [
+      "empty-state",
+      "progressive-disclosure",
+      "shared-element-transition"
+    ],
+    "summary": "Visual dot-indicator cards guiding a new user through 3–4 quick setup screens.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "sleek mobile onboarding carousel card with minimal vector illustration, concise headline, active elongated dot progress indicator, and Next button",
+      "webCss": "Horizontal onboarding carousel with animated dot progress indicator (expanding active pill width), smooth scroll-snap cards, and Next/Complete controls.",
+      "godot": "Slide an HBoxContainer of full-width step Panels horizontally via Tween while syncing an active pill progress dot row below."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "intro cards with little progress dots",
+      "swipe setup tutorial screens"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Mobile App"
+    ],
+    "popularity": 74
+  },
+  {
+    "id": "haptic-affordance",
+    "title": "Haptic Affordance",
+    "categories": [
+      "app-design",
+      "animations",
+      "games"
+    ],
+    "slopTriggers": [
+      "make taps feel real",
+      "looks flat",
+      "tactile",
+      "responsive",
+      "button feel",
+      "feedback"
+    ],
+    "replaces": "Make taps feel real.",
+    "relatedTerms": [
+      "micro-interaction",
+      "spring-physics",
+      "fab",
+      "input-buffering"
+    ],
+    "summary": "Pairing visual button depressions with subtle device vibration cues for tactile feedback.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "tactile glowing mobile button depression state showing subtle radial ripple ring and crisp pressed scale visual cue",
+      "webCss": "Active visual tap depression state (:active { transform: scale(0.96); }) paired with subtle navigator.vibrate(10) tactile feedback where supported.",
+      "godot": "On Button.button_down tween scale to Vector2(0.94, 0.94), play a subtle UI click SFX, and call Input.vibrate_handheld(20) for mobile/controller haptics."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "button squishes slightly when tapped",
+      "tactile press vibration feel"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Bouncy"
+    ],
+    "contexts": [
+      "Mobile App",
+      "Game"
+    ],
+    "popularity": 76
+  },
+  {
+    "id": "spring-physics",
+    "title": "Spring Physics (Damped Spring)",
+    "categories": [
+      "animations",
+      "app-design",
+      "games"
+    ],
+    "slopTriggers": [
+      "make it feel bouncier",
+      "less robotic",
+      "feels stiff",
+      "stiff",
+      "robotic",
+      "make it modern",
+      "modern",
+      "bouncy",
+      "natural"
+    ],
+    "replaces": "Make it feel bouncier / less robotic.",
+    "relatedTerms": [
+      "cubic-bezier-easing",
+      "follow-through",
+      "micro-interaction",
+      "squash-and-stretch"
+    ],
+    "summary": "Motion driven by tension, friction, and mass rather than fixed duration, giving natural bounce and settle.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "motion curve graphic showing an organic damped spring oscillation curve settling smoothly to rest, glowing violet trajectory line on obsidian background",
+      "webCss": "Damped spring motion physics (stiffness: 300, damping: 25, mass: 1) or overshoot cubic-bezier(0.34, 1.56, 0.64, 1) for organic settling without stiff stops.",
+      "godot": "Use a Tween with Tween.TRANS_SPRING and Tween.EASE_OUT, or integrate velocity with spring stiffness k and damping ratio c inside _physics_process(delta)."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "bouncy natural settle without stiff stop",
+      "overshoots slightly then settles like a spring"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Bouncy"
+    ],
+    "contexts": [
+      "Mobile App",
+      "Website",
+      "Game"
+    ],
+    "popularity": 92
+  },
+  {
+    "id": "cubic-bezier-easing",
+    "title": "Cubic-Bezier Easing",
+    "categories": [
+      "animations",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "stop it from moving like a robot",
+      "feels stiff",
+      "stiff",
+      "robotic",
+      "make it better",
+      "better",
+      "smooth",
+      "linear"
+    ],
+    "replaces": "Stop it from moving like a robot.",
+    "relatedTerms": [
+      "spring-physics",
+      "stagger-animation",
+      "backdrop-blur-reveal"
+    ],
+    "summary": "Starting fast and decelerating gently when entering, or accelerating gently when leaving.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "minimalist motion design cubic-bezier easing graph displaying crisp fast-out slow-in spline curve with tangent handles on dark grid",
+      "webCss": "Smooth modal/card entrance using transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) over 350–450ms for crisp deceleration.",
+      "godot": "Chain create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) for UI entrances and EASE_IN for snappy exits."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "starts fast and slows down gently",
+      "smooth natural acceleration curve"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 86
+  },
+  {
+    "id": "stagger-animation",
+    "title": "Stagger Animation",
+    "categories": [
+      "animations",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "bring elements in more nicely",
+      "make it better",
+      "better",
+      "feels stiff",
+      "stiff",
+      "cascade",
+      "list animation",
+      "smooth"
+    ],
+    "replaces": "Bring elements in more nicely.",
+    "relatedTerms": [
+      "cubic-bezier-easing",
+      "kinetic-typography",
+      "micro-interaction"
+    ],
+    "summary": "Triggering list/grid items with a tiny sequential delay (40–60ms apart) so they cascade smoothly.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "sequence of floating UI cards cascading diagonally upward with glowing motion trails illustrating staggered entrance timing",
+      "webCss": "Cascading list entrance with 50ms animation-delay increment per child element, transitioning opacity 0 -> 1 and translateY(12px) -> 0.",
+      "godot": "Loop through child nodes in a container and schedule each create_tween().tween_property(child, 'modulate:a', 1.0, 0.25).set_delay(i * 0.05)."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "items slide in one by one like dominoes",
+      "cascading list entrance delay"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 84
+  },
+  {
+    "id": "micro-interaction",
+    "title": "Micro-Interaction",
+    "categories": [
+      "animations",
+      "app-design",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "add little polish details",
+      "feels stiff",
+      "stiff",
+      "polish",
+      "alive",
+      "delight",
+      "tactile",
+      "responsive"
+    ],
+    "replaces": "Add little polish details.",
+    "relatedTerms": [
+      "haptic-affordance",
+      "spring-physics",
+      "magnetic-cursor",
+      "snackbar-toast"
+    ],
+    "summary": "Tiny single-purpose animations triggered by user input, like a heart popping on like or a toggle sliding with overshoot.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "vibrant heart like icon mid-pop micro-interaction surrounded by delicate burst sparks and subtle scale glow ring",
+      "webCss": "Micro-interaction pop feedback with keyframes scale(1.0) -> scale(1.3) -> scale(0.95) -> scale(1.0) over 220ms using overshoot easing.",
+      "godot": "Connect pressed/toggled signals to a short scale punch tween (1.0 -> 1.25 -> 1.0 over 0.2s) combined with a tiny one-shot CPUParticles2D pop."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "heart icon pops when liked",
+      "tiny playful button bounce on click"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Bouncy"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 89
+  },
+  {
+    "id": "shared-element-transition",
+    "title": "Shared Element Transition",
+    "categories": [
+      "animations",
+      "app-design"
+    ],
+    "slopTriggers": [
+      "make page changes seamless",
+      "make it modern",
+      "modern",
+      "sleek",
+      "smooth",
+      "transition",
+      "seamless"
+    ],
+    "replaces": "Make page changes seamless.",
+    "relatedTerms": [
+      "morphing",
+      "stepper-onboarding",
+      "backdrop-blur-reveal"
+    ],
+    "summary": "Smoothly morphing a tapped card's image/title directly into the full detail page without a hard cut.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "seamless mobile UI transition diagram showing a small card thumbnail expanding smoothly into a full-screen hero detail banner",
+      "webCss": "Shared element hero transition using the View Transitions API (view-transition-name) or FLIP bounding-rect interpolation morphing thumbnail into banner.",
+      "godot": "Reparent the preview TextureRect onto a top-level transition layer and tween its global_position and size directly to the destination header Rect2."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "card thumbnail morphs smoothly into header",
+      "seamless zoom from list item to detail page"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Mobile App",
+      "Website"
+    ],
+    "popularity": 80
+  },
+  {
+    "id": "parallax-scrolling",
+    "title": "Parallax Scrolling",
+    "categories": [
+      "web-design",
+      "animations",
+      "games"
+    ],
+    "slopTriggers": [
+      "looks flat",
+      "boring scroll",
+      "add depth",
+      "more immersive",
+      "make scrolling more interesting",
+      "depth",
+      "flat"
+    ],
+    "replaces": "Make scrolling more interesting.",
+    "relatedTerms": [
+      "scroll-linked-scrubbing",
+      "parallax-background-layers",
+      "depth-of-field"
+    ],
+    "summary": "Moving background layers slower than foreground layers while scrolling to create depth.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "layered parallax depth composition, distinct silhouetted foreground midground and misty distant mountain background planes",
+      "webCss": "Apply multi-layer parallax scrolling using CSS transform translateY rates (0.2x background, 0.6x midground, 1.0x foreground) driven by scroll progress.",
+      "godot": "Use a Parallax2D or ParallaxBackground node with multiple ParallaxLayer children using scroll_scale Vector2(0.1, 0.1), Vector2(0.3, 0.3), and Vector2(0.7, 0.7)."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "background moves slower than foreground when scrolling",
+      "3d depth scrolling mountains"
+    ],
+    "affects": [
+      "Motion / Feel",
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website",
+      "Game"
+    ],
+    "popularity": 92
+  },
+  {
+    "id": "scroll-linked-scrubbing",
+    "title": "Scroll-Linked Scrubbing",
+    "categories": [
+      "animations",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "animate things as i scroll",
+      "looks flat",
+      "boring",
+      "scroll",
+      "storytelling",
+      "interactive"
+    ],
+    "replaces": "Animate things as I scroll.",
+    "relatedTerms": [
+      "parallax-scrolling",
+      "kinetic-typography",
+      "morphing"
+    ],
+    "summary": "Tying an animation's timeline directly to the scrollbar position.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "interactive storytelling webpage concept showing a progress timeline scrubbing horizontal 3D visual frames in sync with vertical scroll position",
+      "webCss": "Scroll-linked scrubbed animation using animation-timeline: scroll() or scroll-ratio CSS custom property driving transform and opacity continuously from 0% to 100%.",
+      "godot": "Map a ScrollContainer's scroll_vertical ratio (0.0–1.0) directly to AnimationPlayer.seek(ratio * length, true) for scrubbed interactive sequences."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "animation plays forward and back with scrollbar",
+      "timeline locked to scroll position"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "popularity": 83
+  },
+  {
+    "id": "morphing",
+    "title": "Morphing (Path Interpolation)",
+    "categories": [
+      "animations",
+      "graphics"
+    ],
+    "slopTriggers": [
+      "blend these shapes together",
+      "feels stiff",
+      "stiff",
+      "smooth",
+      "transition",
+      "svg",
+      "liquid"
+    ],
+    "replaces": "Blend these shapes together.",
+    "relatedTerms": [
+      "shared-element-transition",
+      "scroll-linked-scrubbing",
+      "spring-physics"
+    ],
+    "summary": "Fluidly reshaping one SVG icon or container silhouette into another.",
+    "visualType": "svg-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "fluid vector morphing sequence blending a minimal hamburger menu icon into a sleek diagonal close X shape with glowing transition frames",
+      "webCss": "SVG path morphing interpolation smoothly transitioning matching vertex counts between states (e.g., menu lines morphing into close X).",
+      "godot": "Interpolate PackedVector2Array polygon points with lerp() across matching vertex indices in a custom _draw() or Polygon2D script."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "hamburger icon smoothly bends into X",
+      "one svg shape melting into another"
+    ],
+    "affects": [
+      "Motion / Feel",
+      "Edges"
+    ],
+    "looksLike": [
+      "Bouncy"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 76
+  },
+  {
+    "id": "magnetic-cursor",
+    "title": "Magnetic Cursor / Hover Lift",
+    "categories": [
+      "animations",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "make buttons feel responsive",
+      "make it pop",
+      "pop",
+      "feels stiff",
+      "stiff",
+      "hover",
+      "interactive",
+      "polish"
+    ],
+    "replaces": "Make buttons feel responsive.",
+    "relatedTerms": [
+      "micro-interaction",
+      "spring-physics",
+      "fab"
+    ],
+    "summary": "Buttons that subtly shift toward the pointer or lift upward with an expanded soft shadow on hover.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "futuristic UI button hovering slightly upward with soft colored glow underneath and subtle magnetic pull indicator toward cursor",
+      "webCss": "Interactive hover lift (transform: translateY(-2px)) with expanded soft shadow and subtle cursor-relative magnetic offset lerped inside mousemove.",
+      "godot": "Measure offset between get_local_mouse_position() and button center on hover, then smoothly lerp the button icon position toward the pointer."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "button gently pulls toward mouse pointer",
+      "card lifts up on hover with soft glow"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Layered",
+      "Glowing"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "popularity": 82
+  },
+  {
+    "id": "kinetic-typography",
+    "title": "Kinetic Typography",
+    "categories": [
+      "animations",
+      "graphics",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "animate the headline",
+      "make it pop",
+      "pop",
+      "stand out",
+      "text animation",
+      "hero",
+      "bold"
+    ],
+    "replaces": "Animate the headline.",
+    "relatedTerms": [
+      "stagger-animation",
+      "hero-section",
+      "scroll-linked-scrubbing",
+      "visual-hierarchy"
+    ],
+    "summary": "Text that stretches, reveals word-by-word via masks, or reacts in scale/weight to scrolling.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "expressive kinetic typography poster composition with oversized stretched sans-serif letters rising out of sharp horizontal clipping masks",
+      "webCss": "Kinetic typography headline reveal wrapping lines in overflow: hidden masks with staggered translateY(100%) -> 0 rise and subtle variable weight shift.",
+      "godot": "Use a RichTextLabel with a custom RichTextEffect subclass that modulates glyph transform.origin.y and scale per char_fx.relative_index."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "headline text stretches or rises word by word",
+      "animated moving typography"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "popularity": 85
+  },
+  {
+    "id": "backdrop-blur-reveal",
+    "title": "Backdrop Blur Reveal",
+    "categories": [
+      "animations",
+      "web-design",
+      "app-design"
+    ],
+    "slopTriggers": [
+      "make popups appear smoothly",
+      "smooth",
+      "modal",
+      "popup",
+      "glass",
+      "sleek"
+    ],
+    "replaces": "Make popups appear smoothly.",
+    "relatedTerms": [
+      "glassmorphism",
+      "cubic-bezier-easing",
+      "bottom-sheet"
+    ],
+    "summary": "Fading in a blurred glass overlay behind a modal while scaling the modal gently from 0.95 to 1.0.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "sleek dark modal dialog floating sharply in focus above softly blurred obsidian interface backdrop",
+      "webCss": "Modal entrance animating backdrop-filter: blur(0px) -> blur(10px) and overlay opacity 0 -> 1 while the dialog container scales 0.95 -> 1.0.",
+      "godot": "Tween a fullscreen blur shader's strength parameter from 0.0 to 1.0 simultaneously while scaling the centered modal PanelContainer from 0.94 to 1.0."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "background blurs out smoothly behind popup",
+      "modal scales up over frosted dim overlay"
+    ],
+    "affects": [
+      "Motion / Feel",
+      "Lighting"
+    ],
+    "looksLike": [
+      "Blurry",
+      "Layered"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 77
+  },
+  {
+    "id": "shimmer-effect",
+    "title": "Shimmer Effect",
+    "categories": [
+      "animations",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "make the loading bar look fancy",
+      "make it pop",
+      "pop",
+      "stand out",
+      "loading",
+      "premium",
+      "shiny"
+    ],
+    "replaces": "Make the loading bar look fancy.",
+    "relatedTerms": [
+      "skeleton-screen",
+      "glassmorphism",
+      "rim-lighting"
+    ],
+    "summary": "Diagonal highlight sweep across a skeleton loader or premium button.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "premium dark metallic UI card with a crisp luminous diagonal light sheen sweeping smoothly across its bevelled surface",
+      "webCss": "Continuous diagonal linear-gradient shimmer sweep angled at 105deg translating across the card surface via GPU-composited transform keyframes.",
+      "godot": "Add a CanvasItem shader overlaying a moving diagonal band: smoothstep(0.0, 0.12, abs(uv.x + uv.y * 0.4 - fract(TIME * 0.5) * 1.8))."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "diagonal shiny light sweeping across card",
+      "moving glossy highlight sheen"
+    ],
+    "affects": [
+      "Lighting",
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Glowing"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 78
+  },
+  {
+    "id": "hitstop",
+    "title": "Hitstop (Freeze Frame)",
+    "categories": [
+      "games"
+    ],
+    "slopTriggers": [
+      "hits feel weak",
+      "floaty",
+      "make it better",
+      "better",
+      "punchy",
+      "impact",
+      "heavy",
+      "combat",
+      "juice"
+    ],
+    "replaces": "Hits feel weak / floaty.",
+    "relatedTerms": [
+      "screen-shake",
+      "particle-burst-telegraphing",
+      "chromatic-aberration",
+      "anticipation-frame"
+    ],
+    "summary": "Pausing game action for 2–6 frames on heavy impact so the player feels the weight of the collision.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "dramatic action game melee slash frozen at exact frame of impact, bright spark burst silhouette, stark high-contrast impact weight",
+      "webCss": "Brief animation pause (animation-play-state: paused for ~65ms) on contact peak before snapping into fast recoil easing.",
+      "godot": "Trigger a 4-frame hitstop by setting Engine.time_scale = 0.05 and restoring 1.0 after get_tree().create_timer(0.06, true, false, true).timeout."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "game freezes for a split second on hit",
+      "brief pause on heavy sword impact",
+      "freeze frame punch"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Frozen"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "popularity": 93
+  },
+  {
+    "id": "squash-and-stretch",
+    "title": "Squash & Stretch",
+    "categories": [
+      "games",
+      "animations"
+    ],
+    "slopTriggers": [
+      "characters feel rigid",
+      "looks flat",
+      "boring",
+      "rigid",
+      "feels stiff",
+      "stiff",
+      "bouncy",
+      "juice"
+    ],
+    "replaces": "Characters feel rigid.",
+    "relatedTerms": [
+      "anticipation-frame",
+      "follow-through",
+      "spring-physics",
+      "particle-burst-telegraphing"
+    ],
+    "summary": "Compressing a sprite/mesh on impact and elongating it along its velocity axis while preserving volume.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "classic animation principle diagram showing a bouncing orb stretching vertically mid-flight and squashing wide on floor contact while preserving volume",
+      "webCss": "Volume-preserving keyframes scaling transform: scale(1.22, 0.78) on contact and scale(0.86, 1.15) on launch, settling to scale(1, 1).",
+      "godot": "On landing set sprite.scale = Vector2(1.25, 0.78), and on jump set Vector2(0.84, 1.18), smoothly recovering via lerp(sprite.scale, Vector2.ONE, 12.0 * delta)."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "character flattens on landing and stretches jumping",
+      "rubbery bouncy volume compression"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Bouncy"
+    ],
+    "contexts": [
+      "Game",
+      "Mobile App"
+    ],
+    "popularity": 90
+  },
+  {
+    "id": "screen-shake",
+    "title": "Screen Shake (Camera Shake)",
+    "categories": [
+      "games"
+    ],
+    "slopTriggers": [
+      "add more impact",
+      "looks flat",
+      "boring",
+      "punchy",
+      "impact",
+      "heavy",
+      "explosion",
+      "juice"
+    ],
+    "replaces": "Add more impact.",
+    "relatedTerms": [
+      "hitstop",
+      "chromatic-aberration",
+      "particle-burst-telegraphing"
+    ],
+    "summary": "Brief decaying random camera offset triggered by explosions, landings, or hits.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "high-impact video game explosion frame with radial motion blur lines and dynamic directional camera displacement energy",
+      "webCss": "Trauma-based decaying micro-shake keyframes oscillating translate(x, y) and subtle rotate() from peak amplitude down to 0 over 280ms.",
+      "godot": "Maintain a trauma float (0..1) that decays per frame; apply Camera2D offset/rotation scaled by trauma * trauma using FastNoiseLite."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "camera rattles briefly on explosion",
+      "jittery impact shake"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Bouncy"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "popularity": 94
+  },
+  {
+    "id": "anticipation-frame",
+    "title": "Anticipation Frame",
+    "categories": [
+      "games",
+      "animations"
+    ],
+    "slopTriggers": [
+      "animations feel sudden",
+      "feels stiff",
+      "stiff",
+      "robotic",
+      "windup",
+      "smooth",
+      "juice"
+    ],
+    "replaces": "Animations feel sudden.",
+    "relatedTerms": [
+      "squash-and-stretch",
+      "follow-through",
+      "hitstop",
+      "particle-burst-telegraphing"
+    ],
+    "summary": "Quick wind-up pose in the opposite direction before a jump, dash, or attack.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "action game character pulled back in sharp coiled wind-up anticipation pose before launching forward into a glowing dash strike",
+      "webCss": "Add a brief opposite-direction wind-up keyframe (e.g., translateX(-6px) scale(0.95) at 15%) before springing forward into the primary move.",
+      "godot": "Insert a 3-frame anticipation pose in AnimationPlayer pulling the character sprite opposite to attack direction prior to enabling the hitbox."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "character pulls back briefly before dashing",
+      "quick windup pose before strike"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Bouncy"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "popularity": 82
+  },
+  {
+    "id": "coyote-time",
+    "title": "Coyote Time",
+    "categories": [
+      "games"
+    ],
+    "slopTriggers": [
+      "jumping feels unfair",
+      "feels stiff",
+      "stiff",
+      "clunky",
+      "unresponsive",
+      "platformer",
+      "controls"
+    ],
+    "replaces": "Jumping feels unfair.",
+    "relatedTerms": [
+      "input-buffering",
+      "haptic-affordance",
+      "squash-and-stretch"
+    ],
+    "summary": "Allowing a player to still jump for ~100–150ms after walking off a ledge.",
+    "visualType": "svg-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "clean 2D platformer mechanics diagram illustrating coyote time grace jump window extending slightly past a ledge edge",
+      "webCss": "Concept visualization of a 120ms trailing grace window enabling responsive triggers right after a state boundary exits.",
+      "godot": "Track coyote_timer = 0.12 while is_on_floor() is true, decrementing in _physics_process(delta); permit jump whenever coyote_timer > 0.0."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "can still jump right after walking off ledge",
+      "forgiving late jump grace window"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Frozen"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "popularity": 88
+  },
+  {
+    "id": "input-buffering",
+    "title": "Input Buffering",
+    "categories": [
+      "games"
+    ],
+    "slopTriggers": [
+      "controls feel unresponsive",
+      "make it better",
+      "better",
+      "clunky",
+      "stiff",
+      "responsive",
+      "combat"
+    ],
+    "replaces": "Controls feel unresponsive.",
+    "relatedTerms": [
+      "coyote-time",
+      "hitstop",
+      "haptic-affordance"
+    ],
+    "summary": "Remembering a tap pressed slightly before landing/cooldown completion and firing it on the first valid frame.",
+    "visualType": "svg-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "crisp game engineering timeline diagram showing early jump button press cached inside an 8-frame buffer queue until landing",
+      "webCss": "State queue diagram illustrating a short pre-contact input buffer executing immediately on the first valid frame.",
+      "godot": "Set jump_buffer_timer = 0.13 on Input.is_action_just_pressed('jump'), decrement each tick, and fire jump the moment is_on_floor() becomes true."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "early button press still fires when landing",
+      "remembers jump tap before cooldown ends"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Frozen"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "popularity": 86
+  },
+  {
+    "id": "follow-through",
+    "title": "Follow-Through & Overlapping Action",
+    "categories": [
+      "games",
+      "animations"
+    ],
+    "slopTriggers": [
+      "movement stops too abruptly",
+      "feels stiff",
+      "stiff",
+      "robotic",
+      "rigid",
+      "cloth",
+      "hair",
+      "cape"
+    ],
+    "replaces": "Movement stops too abruptly.",
+    "relatedTerms": [
+      "spring-physics",
+      "squash-and-stretch",
+      "anticipation-frame"
+    ],
+    "summary": "Hair, capes, or slime tails continuing to trail and settle after the main body stops.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "stylized hero character halting abruptly while glowing crimson cape and scarf continue whipping forward with fluid secondary follow-through",
+      "webCss": "Stagger trailing child element transitions with slightly softer damping/delay so secondary attachments continue settling after the parent stops.",
+      "godot": "Attach a SpringBoneSimulator3D or chain of Marker2D nodes lerping each segment toward the previous anchor with decaying velocity damping."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "cape or hair keeps swinging after body stops",
+      "secondary trailing cloth bounce"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Bouncy"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "popularity": 81
+  },
+  {
+    "id": "particle-burst-telegraphing",
+    "title": "Particle Burst & Telegraphing",
+    "categories": [
+      "games",
+      "visuals"
+    ],
+    "slopTriggers": [
+      "make attacks readable and satisfying",
+      "looks flat",
+      "boring",
+      "punchy",
+      "impact",
+      "readable",
+      "sparks",
+      "juice"
+    ],
+    "replaces": "Make attacks readable and satisfying.",
+    "relatedTerms": [
+      "hitstop",
+      "screen-shake",
+      "anticipation-frame",
+      "rim-lighting"
+    ],
+    "summary": "Emitting crisp sparks/debris on impact, and flashing/outlining an enemy before an attack lands.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "crisp action combat frame, enemy flashing bright crimson attack telegraph silhouette followed by high-velocity directional golden spark particles",
+      "webCss": "Directional radial spark particles bursting outward via CSS custom property deltas (--dx, --dy) following a brief warning silhouette flash.",
+      "godot": "Flash enemy shader hit_flash before attack release, then trigger a one-shot GPUParticles2D/3D directional burst aligned to collision normal."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "enemy flashes red before attacking",
+      "directional sparks explode on collision"
+    ],
+    "affects": [
+      "Lighting",
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Glowing",
+      "Bouncy"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "popularity": 84
+  },
+  {
+    "id": "cel-shading",
+    "title": "Cel-Shading (Toon Shading)",
+    "categories": [
+      "games",
+      "graphics"
+    ],
+    "slopTriggers": [
+      "make it look like anime",
+      "cartoon",
+      "make it modern",
+      "modern",
+      "art style",
+      "stylized",
+      "toon"
+    ],
+    "replaces": "Make it look like anime / cartoons.",
+    "relatedTerms": [
+      "fresnel-rim-shader",
+      "halftone-pattern",
+      "low-poly-faceted",
+      "neubrutalism"
+    ],
+    "summary": "Snapping smooth lighting gradients into hard flat color bands with optional ink outlines.",
+    "visualType": "shader-demo",
+    "beforeImg": "./demos/cel-shading-before.jpg",
+    "afterImg": "./demos/cel-shading-after.jpg",
+    "prompts": {
+      "imageGen": "stylized anime cel-shaded 3D character render, crisp flat two-tone shadow bands, bold dark ink inverted hull outline, vibrant color blocking",
+      "webCss": "Crisp stepped linear-gradient lighting bands (0%–52% highlight, 52%–100% hard shadow) paired with a sharp 2px dark silhouette outline.",
+      "godot": "In a spatial shader light() function, quantize dot(NORMAL, LIGHT) with smoothstep thresholds into 2–3 discrete bands plus a cull_front outline pass."
+    },
+    "conflictsWith": [
+      {
+        "id": "pbr-roughness",
+        "reason": "Cel-shading flattens light into hard cartoon bands, fighting PBR micro-surface realism."
+      },
+      {
+        "id": "global-illumination",
+        "reason": "Hard toon shading bands clash with soft physically based bounce lighting."
+      }
+    ],
+    "visualCues": [
+      "hard flat anime shadow bands",
+      "cartoon lighting with thick black ink outline"
+    ],
+    "affects": [
+      "Lighting",
+      "Edges",
+      "Color"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Game",
+      "Photo / Render"
+    ],
+    "popularity": 95
+  },
+  {
+    "id": "dithering-ordered-bayer",
+    "title": "Dithering / Ordered Bayer",
+    "categories": [
+      "games",
+      "graphics"
+    ],
+    "slopTriggers": [
+      "make it look retro",
+      "pixel art",
+      "retro",
+      "ps1",
+      "vintage",
+      "grain"
+    ],
+    "replaces": "Make it look retro / pixel-art.",
+    "relatedTerms": [
+      "halftone-pattern",
+      "scanlines-crt-bloom",
+      "grain-risograph",
+      "low-poly-faceted"
+    ],
+    "summary": "Using patterned dots or crosshatching to simulate extra color shades in a limited retro palette.",
+    "visualType": "shader-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "atmospheric retro 3D pixel-art scene utilizing ordered Bayer 4x4 matrix dithering gradients across a constrained 16-color indexed palette",
+      "webCss": "Ordered dot-matrix dithering overlay combining repeating-conic-gradient/radial-gradient checkerboard masks with reduced color contrast.",
+      "godot": "Apply a CanvasItem post-process shader comparing luminance against a 4x4 Bayer threshold matrix before snapping output RGB to a palette texture."
+    },
+    "conflictsWith": [
+      {
+        "id": "film-grain",
+        "reason": "Ordered retro dot dithering and organic 35mm chemical film grain create conflicting noise textures."
+      }
+    ],
+    "visualCues": [
+      "crosshatched dot grid shading",
+      "retro pixel art color pattern"
+    ],
+    "affects": [
+      "Texture",
+      "Color"
+    ],
+    "looksLike": [
+      "Grainy",
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "popularity": 79
+  },
+  {
+    "id": "low-poly-faceted",
+    "title": "Low-Poly Faceted",
+    "categories": [
+      "games",
+      "graphics"
+    ],
+    "slopTriggers": [
+      "give it a geometric 3d look",
+      "geometric",
+      "3d",
+      "art style",
+      "stylized",
+      "minimal"
+    ],
+    "replaces": "Give it a geometric 3D look.",
+    "relatedTerms": [
+      "isometric-projection",
+      "cel-shading",
+      "ambient-occlusion"
+    ],
+    "summary": "3D meshes with visible flat triangular faces and crisp vertex shading.",
+    "visualType": "svg-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "low-poly faceted 3D island diorama, crisp flat-shaded triangular polygon planes, unblended hard edges, soft warm sunlight grazing facets",
+      "webCss": "Geometric SVG polygon mesh composed of crisp flat-shaded triangular facets with slightly varied luminance stops.",
+      "godot": "Disable smooth shading (flat per-face normals via ArrayMesh or Blender export) and set crisp directional lighting with soft SSAO contact shadows."
+    },
+    "conflictsWith": [
+      {
+        "id": "subsurface-scattering",
+        "reason": "Hard flat-faceted geometry visually fights soft organic internal light scattering."
+      }
+    ],
+    "visualCues": [
+      "visible flat triangular 3d faces",
+      "sharp unblended geometric polygons"
+    ],
+    "affects": [
+      "Edges",
+      "Texture"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Game",
+      "Photo / Render"
+    ],
+    "popularity": 83
+  },
+  {
+    "id": "isometric-projection",
+    "title": "Isometric / Orthographic Projection",
+    "categories": [
+      "games",
+      "graphics"
+    ],
+    "slopTriggers": [
+      "give it a diorama",
+      "tactics view",
+      "isometric",
+      "diorama",
+      "top down",
+      "perspective"
+    ],
+    "replaces": "Give it a diorama / tactics view.",
+    "relatedTerms": [
+      "low-poly-faceted",
+      "rule-of-thirds",
+      "ambient-occlusion"
+    ],
+    "summary": "Viewing a 3D world from a locked angled perspective with zero vanishing-point distortion.",
+    "visualType": "svg-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "miniature isometric orthographic 3D cyberpunk room diorama, locked 30-degree parallel angle, zero vanishing-point distortion, crisp architectural edges",
+      "webCss": "CSS isometric plane transform using transform: rotateX(55deg) rotateZ(-45deg) with layered translateZ() card depth.",
+      "godot": "Set Camera3D.projection = PROJECTION_ORTHOGONAL, rotate to (-35.264, 45, 0) degrees, and tune camera size to frame the tactical diorama."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "tilted miniature diorama angle",
+      "parallel lines never converge tactics view"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat",
+      "Layered"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "popularity": 87
+  },
+  {
+    "id": "fresnel-rim-shader",
+    "title": "Fresnel / Rim Shader",
+    "categories": [
+      "games",
+      "visuals"
+    ],
+    "slopTriggers": [
+      "make characters stand out from the background",
+      "make it modern",
+      "modern",
+      "make it pop",
+      "pop",
+      "stand out",
+      "glow",
+      "outline"
+    ],
+    "replaces": "Make characters stand out from the background.",
+    "relatedTerms": [
+      "rim-lighting",
+      "cel-shading",
+      "particle-burst-telegraphing"
+    ],
+    "summary": "Highlighting only the silhouette edges of a 3D model facing away from the camera.",
+    "visualType": "shader-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "sci-fi 3D silhouette illuminated by sharp glowing cyan Fresnel rim edge shader highlighting contours against deep obsidian void",
+      "webCss": "Simulated rim highlight using inset bright box-shadow or radial edge gradient mask separating the dark subject silhouette from background.",
+      "godot": "Spatial shader edge glow: float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0); EMISSION += rim_color.rgb * fresnel * rim_strength;"
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "bright glowing outline around 3d character edges",
+      "silhouette rim glow facing away from camera"
+    ],
+    "affects": [
+      "Edges",
+      "Lighting"
+    ],
+    "looksLike": [
+      "Glowing"
+    ],
+    "contexts": [
+      "Game",
+      "Photo / Render"
+    ],
+    "popularity": 85
+  },
+  {
+    "id": "chromatic-aberration",
+    "title": "Chromatic Aberration (Hit Effect)",
+    "categories": [
+      "games",
+      "visuals"
+    ],
+    "slopTriggers": [
+      "add a glitchy impact flash",
+      "make it pop",
+      "pop",
+      "glitch",
+      "impact",
+      "punchy",
+      "damage",
+      "lens"
+    ],
+    "replaces": "Add a glitchy impact flash.",
+    "relatedTerms": [
+      "screen-shake",
+      "hitstop",
+      "scanlines-crt-bloom",
+      "anamorphic-lens-flare"
+    ],
+    "summary": "Splitting RGB color channels slightly apart at screen edges during damage, dashes, or explosions.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "dramatic cyberpunk impact frame with radial RGB chromatic aberration channel split fringing bright cyan and magenta at screen edges",
+      "webCss": "Subtle RGB channel split effect using paired red/cyan text-shadow or offset pseudo-element layers pulsing briefly on impact.",
+      "godot": "CanvasItem screen shader sampling texture(screen_tex, uv + offset).r, texture(screen_tex, uv).g, and texture(screen_tex, uv - offset).b driven by hit intensity."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "red and blue color fringing on edges",
+      "glitchy rgb split on impact"
+    ],
+    "affects": [
+      "Color",
+      "Edges"
+    ],
+    "looksLike": [
+      "Blurry",
+      "Glowing"
+    ],
+    "contexts": [
+      "Game",
+      "Photo / Render"
+    ],
+    "popularity": 86
+  },
+  {
+    "id": "parallax-background-layers",
+    "title": "Parallax Background Layers",
+    "categories": [
+      "games",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "make the 2d level feel deep",
+      "looks flat",
+      "depth",
+      "flat",
+      "background",
+      "2d",
+      "scroll"
+    ],
+    "replaces": "Make the 2D level feel deep.",
+    "relatedTerms": [
+      "parallax-scrolling",
+      "depth-of-field",
+      "volumetric-lighting"
+    ],
+    "summary": "Stacking 3–5 2D background planes scrolling at different speeds to convey huge distance.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "4-stage atmospheric 2D side-scroller parallax environment, distant glowing sky mountains, misty pine midground, crisp foreground silhouette ruins",
+      "webCss": "Multi-layer stacked background planes translating horizontally at staggered speeds [0.1x, 0.25x, 0.5x, 0.85x] to create deep horizon perspective.",
+      "godot": "Stack 4 Parallax2D nodes with repeat_size configured and scroll_scale values set to 0.1, 0.25, 0.5, and 0.85 respectively."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "stacked distant mountain layers scrolling at different speeds",
+      "2d level depth horizon"
+    ],
+    "affects": [
+      "Layout",
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Game",
+      "Website"
+    ],
+    "popularity": 80
+  },
+  {
+    "id": "scanlines-crt-bloom",
+    "title": "Scanlines & CRT Bloom",
+    "categories": [
+      "games",
+      "visuals"
+    ],
+    "slopTriggers": [
+      "make it look like an arcade cabinet",
+      "retro",
+      "arcade",
+      "crt",
+      "vhs",
+      "glow",
+      "bloom"
+    ],
+    "replaces": "Make it look like an arcade cabinet.",
+    "relatedTerms": [
+      "dithering-ordered-bayer",
+      "chromatic-aberration",
+      "vignette",
+      "film-grain"
+    ],
+    "summary": "Subtle horizontal lines, curved screen vignetting, and glowing phosphor bleed.",
+    "visualType": "shader-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "authentic retro arcade CRT monitor display aesthetic, subtle curved barrel distortion, crisp horizontal scanline mask, warm glowing phosphor bloom",
+      "webCss": "CRT overlay using repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 1px, transparent 1px, transparent 3px) plus subtle radial vignette.",
+      "godot": "Full-screen CanvasItem CRT shader applying barrel UV warp, sin(uv.y * lines) scanline darkening, subtle phosphor bloom, and darkened rounded corners."
+    },
+    "conflictsWith": [
+      {
+        "id": "swiss-grid",
+        "reason": "Retro CRT scanline distortion and bloom undercut the razor-clean precision of a Swiss Grid."
+      }
+    ],
+    "visualCues": [
+      "horizontal tv lines with glowing screen bleed",
+      "curved retro arcade monitor look"
+    ],
+    "affects": [
+      "Texture",
+      "Lighting"
+    ],
+    "looksLike": [
+      "Glowing",
+      "Grainy"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "popularity": 84
+  },
+  {
+    "id": "visual-hierarchy",
+    "title": "Visual Hierarchy",
+    "categories": [
+      "graphics",
+      "web-design",
+      "app-design"
+    ],
+    "slopTriggers": [
+      "everything looks the same importance",
+      "make it better",
+      "better",
+      "cleaner",
+      "professional",
+      "cluttered",
+      "readable"
+    ],
+    "replaces": "Everything looks the same importance.",
+    "relatedTerms": [
+      "whitespace",
+      "swiss-grid",
+      "color-palette-restraint",
+      "kerning-tracking"
+    ],
+    "summary": "Controlling size, weight, color, and position so the eye hits primary, secondary, and tertiary info in strict order.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "crisp typographic hierarchy poster showcasing extreme contrast between oversized bold display headline, refined muted subheader, and legible body copy",
+      "webCss": "Clear typographic hierarchy using 32–48px heavy display title, 16px muted secondary subheader, and 14px readable body copy with distinct opacity steps.",
+      "godot": "Separate HUD info into 3 distinct LabelSettings presets: high-contrast oversized Title, muted medium Label, and compact readable Detail text."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "huge bold title muted subtitle tiny body",
+      "clear reading importance order"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 91
+  },
+  {
+    "id": "kerning-tracking",
+    "title": "Kerning & Tracking",
+    "categories": [
+      "graphics",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "the text looks cramped",
+      "weird text",
+      "fix the text",
+      "typography",
+      "spacing",
+      "professional",
+      "cleaner"
+    ],
+    "replaces": "The text looks cramped / weird.",
+    "relatedTerms": [
+      "leading",
+      "visual-hierarchy",
+      "swiss-grid"
+    ],
+    "summary": "Kerning adjusts space between two specific letters; Tracking adjusts overall letter spacing across an entire word.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "precision Swiss typography specimen showcasing optically balanced kerning pairs and wide architectural uppercase letter tracking",
+      "webCss": "Uppercase eyebrow/label tracking set to letter-spacing: 0.12em with tight -0.02em display tracking and font-kerning: normal.",
+      "godot": "Configure FontVariation.spacing_glyph (positive for uppercase tracking, negative for tight display titles) in your Theme font resources."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "wide spaced uppercase letters",
+      "tight optical spacing between two letters"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 78
+  },
+  {
+    "id": "leading",
+    "title": "Leading (Line Height)",
+    "categories": [
+      "graphics",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "lines of text are too close",
+      "fix the text",
+      "easier to read",
+      "cramped",
+      "paragraph",
+      "typography"
+    ],
+    "replaces": "Lines of text are too close.",
+    "relatedTerms": [
+      "kerning-tracking",
+      "whitespace",
+      "editorial-layout"
+    ],
+    "summary": "Vertical spacing between lines of paragraph text (typically 1.4–1.6x font size).",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "clean editorial book typography sample comparing tight unreadable lines against airy comfortable 1.55x proportional line height",
+      "webCss": "Body typography configured with proportional line-height: 1.55 and comfortable max-width: 65ch for effortless long-form reading.",
+      "godot": "Increase LabelSettings.line_spacing or RichTextLabel theme_override_constants/line_separation to ~40–55% of font size for readable lore text."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "airy vertical gap between paragraph lines",
+      "comfortable line spacing"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 76
+  },
+  {
+    "id": "duotone",
+    "title": "Duotone",
+    "categories": [
+      "graphics",
+      "visuals"
+    ],
+    "slopTriggers": [
+      "match this photo to our brand colors",
+      "make it pop",
+      "pop",
+      "stand out",
+      "bold",
+      "poster",
+      "color"
+    ],
+    "replaces": "Match this photo to our brand colors.",
+    "relatedTerms": [
+      "color-grading",
+      "color-palette-restraint",
+      "halftone-pattern",
+      "neubrutalism"
+    ],
+    "summary": "Replacing all colors in an image with just two high-contrast hues—one for shadows, one for highlights.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "striking high-contrast duotone editorial portrait mapping deep shadows to midnight navy #0F172A and bright highlights to electric cyan #38BDF8",
+      "webCss": "Duotone image treatment combining grayscale(1) contrast(1.2) with a vibrant mix-blend-mode: screen / multiply colored gradient overlay.",
+      "godot": "Map grayscale luminance through a 2-stop GradientTexture1D inside a CanvasItem shader: vec3 col = mix(shadow_color, highlight_color, luma);"
+    },
+    "conflictsWith": [
+      {
+        "id": "color-grading",
+        "reason": "Duotone collapses all hues to 2 colors, overriding multi-hue cinematic Teal & Orange LUT grading."
+      },
+      {
+        "id": "golden-hour",
+        "reason": "Natural warm golden-hour sunlight is flattened out when remapped to a strict 2-color duotone palette."
+      }
+    ],
+    "visualCues": [
+      "entire photo tinted in just two contrasting colors",
+      "navy shadows and bright cyan highlights"
+    ],
+    "affects": [
+      "Color"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Website"
+    ],
+    "popularity": 83
+  },
+  {
+    "id": "halftone-pattern",
+    "title": "Halftone Pattern",
+    "categories": [
+      "graphics",
+      "games"
+    ],
+    "slopTriggers": [
+      "give it a retro print texture",
+      "retro",
+      "comic",
+      "print",
+      "texture",
+      "stylized"
+    ],
+    "replaces": "Give it a retro print texture.",
+    "relatedTerms": [
+      "dithering-ordered-bayer",
+      "grain-risograph",
+      "cel-shading",
+      "duotone"
+    ],
+    "summary": "Converting smooth gradients into rows of varying-sized dots like vintage comic print.",
+    "visualType": "shader-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "bold vintage comic book halftone dot screen overlay shading gradient with variable circular dot radius responding to luminance",
+      "webCss": "Subtle radial-gradient dot grid overlay combined with background-size scaling and mix-blend-mode: multiply for print depth.",
+      "godot": "In fragment(), rotate UV by 45deg, create repeating tiled cells, and compare cell distance against inverse pixel luminance to draw halftone dots."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "vintage comic book dot pattern gradients",
+      "rows of varying sized print dots"
+    ],
+    "affects": [
+      "Texture"
+    ],
+    "looksLike": [
+      "Grainy",
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 81
+  },
+  {
+    "id": "grain-risograph",
+    "title": "Grain / Risograph Texture",
+    "categories": [
+      "graphics",
+      "visuals"
+    ],
+    "slopTriggers": [
+      "it looks too sterile",
+      "digital",
+      "sterile",
+      "texture",
+      "organic",
+      "print",
+      "vintage"
+    ],
+    "replaces": "It looks too sterile / digital.",
+    "relatedTerms": [
+      "film-grain",
+      "halftone-pattern",
+      "duotone"
+    ],
+    "summary": "Subtle ink misregistration, speckled noise, and matte paper feel.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "authentic risograph art print texture, subtle cyan/magenta ink misregistration, speckled matte paper noise grain, tactile organic finish",
+      "webCss": "Tactile print noise overlay using an inline SVG feTurbulence filter texture blended subtly at opacity: 0.04–0.07.",
+      "godot": "Overlay a tileable paper noise texture with slight UV offsets per RGB ink channel inside a CanvasItem shader."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "speckled matte paper ink texture",
+      "slightly misaligned retro print grain"
+    ],
+    "affects": [
+      "Texture"
+    ],
+    "looksLike": [
+      "Grainy"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Website"
+    ],
+    "popularity": 82
+  },
+  {
+    "id": "rule-of-thirds",
+    "title": "Rule of Thirds",
+    "categories": [
+      "graphics",
+      "visuals"
+    ],
+    "slopTriggers": [
+      "fix the framing",
+      "composition",
+      "framing",
+      "cinematic",
+      "better",
+      "balance"
+    ],
+    "replaces": "Fix the framing.",
+    "relatedTerms": [
+      "asymmetrical-layout",
+      "vignette",
+      "depth-of-field"
+    ],
+    "summary": "Placing the main subject along intersecting lines of a 3×3 grid instead of dead center.",
+    "visualType": "svg-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "cinematic wide-angle composition strictly aligned to rule of thirds 3x3 grid power points, dramatic leading lines balancing open sky",
+      "webCss": "Offset hero focal subjects near the 33% or 66% horizontal grid intersection instead of default centered flex alignment.",
+      "godot": "Offset Camera2D/Camera3D target framing using drag margins or SpringArm3D side offset so the player silhouette occupies the lower-left power point."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "subject placed off-center on 3x3 grid line",
+      "balanced cinematic framing"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 89
+  },
+  {
+    "id": "color-palette-restraint",
+    "title": "Color Palette Restraint (60-30-10)",
+    "categories": [
+      "graphics",
+      "web-design",
+      "app-design"
+    ],
+    "slopTriggers": [
+      "the colors feel chaotic",
+      "make it pop",
+      "pop",
+      "cleaner",
+      "better",
+      "chaotic",
+      "colors",
+      "professional"
+    ],
+    "replaces": "The colors feel chaotic.",
+    "relatedTerms": [
+      "visual-hierarchy",
+      "dark-mode-elevation",
+      "duotone",
+      "color-grading"
+    ],
+    "summary": "60% dominant neutral base, 30% secondary structural tone, 10% bold accent color for CTAs.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "disciplined minimalist UI palette showcase following 60-30-10 color balance: deep obsidian base, slate structural panels, sharp electric cyan accent",
+      "webCss": "Strict 60-30-10 color ratio: 60% obsidian base (#0B0D11), 30% elevated panel surface (#131720), 10% crisp accent (#38BDF8) reserved for CTAs and active states.",
+      "godot": "Author a shared Theme palette restricting background/walls to desaturated neutrals (60/30%) and reserving high-saturation neon solely for interactive hazards/objectives (10%)."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "mostly dark neutral with tiny pop of bright accent",
+      "60 30 10 color ratio"
+    ],
+    "affects": [
+      "Color"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "popularity": 86
+  },
+  {
+    "id": "flat-vs-skeuomorphism",
+    "title": "Flat Design vs. Skeuomorphism",
+    "categories": [
+      "graphics",
+      "app-design",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "change the overall aesthetic",
+      "tactile",
+      "aesthetic",
+      "style",
+      "realistic",
+      "minimal",
+      "dials"
+    ],
+    "replaces": "Change the overall aesthetic.",
+    "relatedTerms": [
+      "neubrutalism",
+      "glassmorphism",
+      "pbr-roughness"
+    ],
+    "summary": "Flat strips textures/shadows for pure minimalist shapes; Skeuomorphism mimics real-world materials (leather, dials, stitched edges).",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "modern skeuomorphic machined aluminum audio dial with tactile knurled bevels, soft recessed inner shadow, and realistic specular rim sheen",
+      "webCss": "Tactile modern skeuomorphic control combining subtle directional gradients, inner specular bevels (inset 0 1px 0 rgba(255,255,255,0.2)), and soft ambient drop shadow.",
+      "godot": "Layer recessed outer shadow StyleBoxFlat borders with subtle normal-mapped brushed metal textures inside interactive diegetic UI dials."
+    },
+    "conflictsWith": [
+      {
+        "id": "neubrutalism",
+        "reason": "Soft tactile skeuomorphic bevels clash with flat thick-bordered Neubrutalist geometry."
+      }
+    ],
+    "visualCues": [
+      "realistic physical metal dial or bevel",
+      "tactile hardware knob vs flat vector icon"
+    ],
+    "affects": [
+      "Texture",
+      "Lighting"
+    ],
+    "looksLike": [
+      "Layered",
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Mobile App",
+      "Website"
+    ],
+    "popularity": 79
+  },
+  {
+    "id": "global-illumination",
+    "title": "Global Illumination (GI)",
+    "categories": [
+      "visuals",
+      "games"
+    ],
+    "slopTriggers": [
+      "lighting looks fake",
+      "looks flat",
+      "make it better",
+      "better",
+      "flat",
+      "cgi",
+      "photorealistic",
+      "bounce light"
+    ],
+    "replaces": "Lighting looks fake / flat.",
+    "relatedTerms": [
+      "ambient-occlusion",
+      "subsurface-scattering",
+      "pbr-roughness",
+      "golden-hour"
+    ],
+    "summary": "Realistic bounced light where colored walls softly bleed their tint onto nearby objects.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "physically based global illumination interior render, rich indirect diffuse bounce light, subtle colored wall bleed onto matte surfaces, photorealistic shadows",
+      "webCss": "Simulate soft indirect bounce light using layered low-opacity colored radial gradients casting tinted ambient glow onto adjacent dark cards.",
+      "godot": "Enable SDFGI or VoxelGI / LightmapGI inside your WorldEnvironment resource to compute realistic multi-bounce indirect diffuse light."
+    },
+    "conflictsWith": [
+      {
+        "id": "cel-shading",
+        "reason": "Hard toon shading bands clash with soft physically based bounce lighting."
+      }
+    ],
+    "visualCues": [
+      "colored wall softly bleeds light onto nearby objects",
+      "realistic soft bounce lighting"
+    ],
+    "affects": [
+      "Lighting",
+      "Color"
+    ],
+    "looksLike": [
+      "Glowing",
+      "Layered"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 90
+  },
+  {
+    "id": "ambient-occlusion",
+    "title": "Ambient Occlusion (AO)",
+    "categories": [
+      "visuals",
+      "games"
+    ],
+    "slopTriggers": [
+      "objects look like they're floating",
+      "looks flat",
+      "floating",
+      "flat",
+      "depth",
+      "shadows",
+      "cgi",
+      "fake"
+    ],
+    "replaces": "Objects look like they're floating.",
+    "relatedTerms": [
+      "global-illumination",
+      "dark-mode-elevation",
+      "pbr-roughness"
+    ],
+    "summary": "Soft dark contact shadows tucked into tight corners, creases, and where objects touch the floor.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "crisp architectural 3D render highlighting deep soft ambient occlusion contact shadows tucked inside tight crevices and object floor seams",
+      "webCss": "Add tight dark contact shadows directly beneath floating cards (box-shadow: 0 2px 6px rgba(0,0,0,0.55), 0 18px 40px -12px rgba(0,0,0,0.7)).",
+      "godot": "Enable ssao_enabled = true on Environment in WorldEnvironment and tune ssao_radius and ssao_intensity for grounded contact shadows."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "dark soft shadow tucked in tight corners",
+      "grounded contact shadow where cube touches floor"
+    ],
+    "affects": [
+      "Lighting",
+      "Edges"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 92
+  },
+  {
+    "id": "subsurface-scattering",
+    "title": "Subsurface Scattering (SSS)",
+    "categories": [
+      "visuals",
+      "games"
+    ],
+    "slopTriggers": [
+      "skin looks like hard plastic",
+      "looks flat",
+      "plastic",
+      "flat",
+      "fake",
+      "cgi",
+      "wax",
+      "translucent",
+      "glow"
+    ],
+    "replaces": "Skin / slime looks like hard plastic.",
+    "relatedTerms": [
+      "global-illumination",
+      "rim-lighting",
+      "pbr-roughness"
+    ],
+    "summary": "Light penetrating slightly beneath translucent surfaces like skin, wax, leaves, or slimes and glowing from within.",
+    "visualType": "lighting-demo",
+    "beforeImg": "./demos/sss-before.jpg",
+    "afterImg": "./demos/sss-after.jpg",
+    "prompts": {
+      "imageGen": "photorealistic translucent wax and botanical leaf study illuminated from behind, warm glowing subsurface scattering internal light diffusion",
+      "webCss": "Emulate warm inner translucency with layered inset amber/coral radial glow and soft outer blur behind a semi-translucent pill/sphere.",
+      "godot": "Enable subsurf_scatter_enabled = true on StandardMaterial3D (Forward+) with tuned strength and transmittance color for organic skin/slime."
+    },
+    "conflictsWith": [
+      {
+        "id": "low-poly-faceted",
+        "reason": "Hard flat-faceted geometry visually fights soft organic internal light scattering."
+      }
+    ],
+    "visualCues": [
+      "light glows warmly inside skin wax or leaves",
+      "soft translucent gummy material glow"
+    ],
+    "affects": [
+      "Lighting",
+      "Texture"
+    ],
+    "looksLike": [
+      "Glowing"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 87
+  },
+  {
+    "id": "volumetric-lighting",
+    "title": "Volumetric Lighting (God Rays)",
+    "categories": [
+      "visuals",
+      "games"
+    ],
+    "slopTriggers": [
+      "make the scene look atmospheric",
+      "make it modern",
+      "modern",
+      "make it pop",
+      "pop",
+      "atmospheric",
+      "fog",
+      "cinematic",
+      "god rays"
+    ],
+    "replaces": "Make the scene look atmospheric.",
+    "relatedTerms": [
+      "rim-lighting",
+      "golden-hour",
+      "depth-of-field",
+      "anamorphic-lens-flare"
+    ],
+    "summary": "Visible shafts of light cutting through fog, dust, or haze.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "dramatic volumetric god rays piercing dusty cathedral air, visible Tyndall light scattering shafts, moody atmospheric haze, cinematic lighting",
+      "webCss": "Layer angled tapered linear-gradient light beams rotated -16deg with blur(18px), screen blend mode, and subtle opacity sway animation.",
+      "godot": "Enable volumetric_fog_enabled = true in WorldEnvironment and increase Light3D.light_volumetric_fog_energy for crisp real-time god rays."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "visible shafts of light cutting through fog",
+      "diagonal dusty god rays"
+    ],
+    "affects": [
+      "Lighting"
+    ],
+    "looksLike": [
+      "Glowing",
+      "Blurry"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 94
+  },
+  {
+    "id": "depth-of-field",
+    "title": "Shallow Depth of Field (Bokeh)",
+    "categories": [
+      "visuals",
+      "games"
+    ],
+    "slopTriggers": [
+      "blur the background naturally",
+      "make it modern",
+      "modern",
+      "feels stiff",
+      "stiff",
+      "bokeh",
+      "blur",
+      "cinematic",
+      "portrait"
+    ],
+    "replaces": "Blur the background naturally.",
+    "relatedTerms": [
+      "parallax-scrolling",
+      "anamorphic-lens-flare",
+      "vignette",
+      "rule-of-thirds"
+    ],
+    "summary": "Sharp focus on the subject while rendering foreground/background into soft out-of-focus orbs.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "photorealistic portrait shot on 85mm f/1.4 lens, razor-sharp subject focus melting into creamy circular golden bokeh background orbs",
+      "webCss": "Separate sharp foreground subject layer from background plane containing blurred glowing circles (filter: blur(10px)) for natural optical depth.",
+      "godot": "Add a CameraAttributesPractical resource to Camera3D with dof_blur_far_enabled = true and tuned dof_blur_far_distance and amount."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "blurry circles in background",
+      "creamy out of focus bokeh orbs",
+      "sharp subject blurry background"
+    ],
+    "affects": [
+      "Lighting",
+      "Edges"
+    ],
+    "looksLike": [
+      "Blurry"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 96
+  },
+  {
+    "id": "rim-lighting",
+    "title": "Rim Lighting (Backlight)",
+    "categories": [
+      "visuals",
+      "games"
+    ],
+    "slopTriggers": [
+      "make the subject pop",
+      "looks flat",
+      "make it pop",
+      "pop",
+      "stand out",
+      "flat",
+      "cinematic",
+      "silhouette"
+    ],
+    "replaces": "Make the subject pop.",
+    "relatedTerms": [
+      "fresnel-rim-shader",
+      "volumetric-lighting",
+      "particle-burst-telegraphing",
+      "shimmer-effect"
+    ],
+    "summary": "Strong light behind the subject carving a bright glowing outline separating it from a dark backdrop.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "dramatic high-intensity cyan rim backlighting carving razor-sharp glowing silhouette edge around dark subject against atmospheric obsidian void",
+      "webCss": "Apply crisp upper-edge highlight using box-shadow: inset 0 1px 0 rgba(255,255,255,0.28) and directional backlighting glow behind the element.",
+      "godot": "Position a high-energy SpotLight3D or DirectionalLight3D behind the character facing camera, or add a Fresnel emission pass to their shader."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "bright glowing halo outline behind dark subject",
+      "strong backlight separating silhouette"
+    ],
+    "affects": [
+      "Lighting",
+      "Edges"
+    ],
+    "looksLike": [
+      "Glowing"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 96
+  },
+  {
+    "id": "pbr-roughness",
+    "title": "PBR Micro-Surface Roughness",
+    "categories": [
+      "visuals",
+      "games"
+    ],
+    "slopTriggers": [
+      "textures look too clean",
+      "cgi",
+      "make it better",
+      "better",
+      "clean",
+      "plastic",
+      "realistic",
+      "photorealistic"
+    ],
+    "replaces": "Textures look too clean / CGI.",
+    "relatedTerms": [
+      "global-illumination",
+      "ambient-occlusion",
+      "flat-vs-skeuomorphism"
+    ],
+    "summary": "Varying how matte or glossy tiny surface areas are (fingerprints, scratches, damp spots) instead of uniform shine.",
+    "visualType": "lighting-demo",
+    "beforeImg": "./demos/pbr-before.jpg",
+    "afterImg": "./demos/pbr-after.jpg",
+    "prompts": {
+      "imageGen": "close-up macro PBR material study of brushed dark anodized metal showing realistic micro-scratches, smudge roughness breakup, and worn matte edges",
+      "webCss": "Combine subtle brushed texture gradients with faint low-opacity noise masks so surfaces catch uneven specular highlights instead of flat sheen.",
+      "godot": "Bind a non-uniform grayscale roughness_texture to StandardMaterial3D (roughness = 1.0) so specular reflections break organically across scratches and smudges."
+    },
+    "conflictsWith": [
+      {
+        "id": "cel-shading",
+        "reason": "Cel-shading flattens light into hard cartoon bands, fighting PBR micro-surface realism."
+      }
+    ],
+    "visualCues": [
+      "micro scratches and matte fingerprints breaking shine",
+      "realistic uneven surface gloss"
+    ],
+    "affects": [
+      "Texture",
+      "Lighting"
+    ],
+    "looksLike": [
+      "Grainy"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 88
+  },
+  {
+    "id": "anamorphic-lens-flare",
+    "title": "Anamorphic Lens Flare",
+    "categories": [
+      "visuals",
+      "games"
+    ],
+    "slopTriggers": [
+      "make it look like a movie",
+      "cinematic",
+      "movie",
+      "flare",
+      "lens",
+      "sci-fi",
+      "pop"
+    ],
+    "replaces": "Make it look like a movie.",
+    "relatedTerms": [
+      "color-grading",
+      "volumetric-lighting",
+      "chromatic-aberration",
+      "depth-of-field"
+    ],
+    "summary": "Horizontal stretched blue/amber light streaks caused by bright lights hitting cinema lenses.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "cinematic sci-fi shot featuring crisp horizontal stretched blue anamorphic lens flare streaking from bright specular headlamp across frame",
+      "webCss": "Stretch a crisp 2px glowing horizontal radial gradient bar across bright UI accent points using mix-blend-mode: screen.",
+      "godot": "Configure Environment glow bloom with a custom horizontal blur pass or overlay an additive stretched streak Sprite3D scaled by camera dot product."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "stretched horizontal blue light streak across screen",
+      "sci-fi movie lens flare"
+    ],
+    "affects": [
+      "Lighting"
+    ],
+    "looksLike": [
+      "Glowing",
+      "Blurry"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 85
+  },
+  {
+    "id": "color-grading",
+    "title": "Color Grading (Teal & Orange / LUT)",
+    "categories": [
+      "visuals",
+      "graphics",
+      "games"
+    ],
+    "slopTriggers": [
+      "give it a movie mood",
+      "make it better",
+      "better",
+      "cinematic",
+      "movie",
+      "mood",
+      "color"
+    ],
+    "replaces": "Give it a movie mood.",
+    "relatedTerms": [
+      "duotone",
+      "golden-hour",
+      "film-grain",
+      "color-palette-restraint"
+    ],
+    "summary": "Pushing shadows toward cool tones and highlights toward warm tones for cinematic mood.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "cinematic 35mm film color grade LUT pushing deep shadows toward rich cool teal and highlights toward warm amber orange, balanced skin midtones",
+      "webCss": "Apply subtle dual-tone grading overlay blending deep teal shadows and warm amber highlights over high-contrast imagery using CSS filter + soft-light overlay.",
+      "godot": "Enable adjustment_enabled = true on WorldEnvironment and assign a 3D color-grading LUT ImageTexture to adjustment_color_correction."
+    },
+    "conflictsWith": [
+      {
+        "id": "duotone",
+        "reason": "Duotone collapses all hues to 2 colors, overriding multi-hue cinematic Teal & Orange LUT grading."
+      }
+    ],
+    "visualCues": [
+      "teal blue shadows and warm orange highlights",
+      "cinematic movie color filter lut"
+    ],
+    "affects": [
+      "Color",
+      "Lighting"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 91
+  },
+  {
+    "id": "film-grain",
+    "title": "Film Grain",
+    "categories": [
+      "visuals",
+      "graphics"
+    ],
+    "slopTriggers": [
+      "it looks too crisp and synthetic",
+      "feels stiff",
+      "stiff",
+      "synthetic",
+      "sterile",
+      "cinematic",
+      "organic",
+      "photorealistic"
+    ],
+    "replaces": "It looks too crisp and synthetic.",
+    "relatedTerms": [
+      "grain-risograph",
+      "color-grading",
+      "vignette",
+      "scanlines-crt-bloom"
+    ],
+    "summary": "Fine organic chemical noise binding sharp digital renders into a cohesive photographic image.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "subtle 35mm ISO 400 organic photographic film grain texture pass unifying sharp digital highlights and velvety shadows",
+      "webCss": "Overlay a fixed pointer-events-none SVG fractal noise grain layer at opacity: 0.045 to break digital color banding.",
+      "godot": "Add a lightweight CanvasItem post-process shader injecting animated monochrome hash grain modulated by luminance so shadows stay velvety."
+    },
+    "conflictsWith": [
+      {
+        "id": "dithering-ordered-bayer",
+        "reason": "Ordered retro dot dithering and organic 35mm chemical film grain create conflicting noise textures."
+      }
+    ],
+    "visualCues": [
+      "fine organic photographic static noise",
+      "35mm analog movie texture"
+    ],
+    "affects": [
+      "Texture"
+    ],
+    "looksLike": [
+      "Grainy"
+    ],
+    "contexts": [
+      "Photo / Render"
+    ],
+    "popularity": 89
+  },
+  {
+    "id": "golden-hour",
+    "title": "Golden Hour / Blue Hour",
+    "categories": [
+      "visuals",
+      "games"
+    ],
+    "slopTriggers": [
+      "give it nicer daylight",
+      "feels stiff",
+      "stiff",
+      "daylight",
+      "sunset",
+      "mood",
+      "warm",
+      "cinematic"
+    ],
+    "replaces": "Give it nicer daylight.",
+    "relatedTerms": [
+      "volumetric-lighting",
+      "color-grading",
+      "global-illumination",
+      "rim-lighting"
+    ],
+    "summary": "Warm low-angle sun before sunset (Golden), or soft cool twilight right after sunset (Blue).",
+    "visualType": "lighting-demo",
+    "beforeImg": "./demos/golden-hour-before.jpg",
+    "afterImg": "./demos/golden-hour-after.jpg",
+    "prompts": {
+      "imageGen": "warm golden hour natural sunlight at low 15-degree angle, long dramatic cast shadows, rich amber rim glow blending into cool violet sky",
+      "webCss": "Wash dark slate surfaces with a low-angle warm amber-to-deep-indigo radial atmospheric gradient suggesting late sunset light.",
+      "godot": "Pitch DirectionalLight3D to 12–18 degrees with warm color #FFB36B, lower sun elevation inside ProceduralSkyMaterial, and enable warm horizon tint."
+    },
+    "conflictsWith": [
+      {
+        "id": "duotone",
+        "reason": "Natural warm golden-hour sunlight is flattened out when remapped to a strict 2-color duotone palette."
+      }
+    ],
+    "visualCues": [
+      "warm low sunset glow with long shadows",
+      "soft amber evening light"
+    ],
+    "affects": [
+      "Lighting",
+      "Color"
+    ],
+    "looksLike": [
+      "Glowing"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 95
+  },
+  {
+    "id": "vignette",
+    "title": "Vignette",
+    "categories": [
+      "visuals",
+      "graphics",
+      "games"
+    ],
+    "slopTriggers": [
+      "focus attention on the center",
+      "focus",
+      "frame",
+      "cinematic",
+      "corners",
+      "dark edges"
+    ],
+    "replaces": "Focus attention on the center.",
+    "relatedTerms": [
+      "rule-of-thirds",
+      "depth-of-field",
+      "scanlines-crt-bloom",
+      "film-grain"
+    ],
+    "summary": "Gently darkening outer frame corners to funnel the viewer's eye inward.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "prompts": {
+      "imageGen": "subtle radial optical lens vignette smoothly darkening frame corners by 20% to pull visual focus naturally onto the illuminated center subject",
+      "webCss": "Subtle radial vignette overlay: background: radial-gradient(circle at center, transparent 52%, rgba(0,0,0,0.55) 100%).",
+      "godot": "Overlay a full-screen ColorRect using a CanvasItem shader multiplying alpha by smoothstep(0.45, 0.95, distance(UV, vec2(0.5)) * 1.4)."
+    },
+    "conflictsWith": [],
+    "visualCues": [
+      "darkened outer corners framing the center",
+      "subtle dark border focus tunnel"
+    ],
+    "affects": [
+      "Lighting",
+      "Edges"
+    ],
+    "looksLike": [
+      "Blurry"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "popularity": 80
+  },
+  {
+    "id": "claymorphism",
+    "title": "Claymorphism",
+    "categories": [
+      "web-design",
+      "app-design"
+    ],
+    "slopTriggers": [
+      "make it cute and 3d",
+      "make it modern",
+      "soft 3d",
+      "playful",
+      "modern",
+      "tactile"
+    ],
+    "replaces": "Make it cute and puffy 3D.",
+    "relatedTerms": [
+      "glassmorphism",
+      "neubrutalism",
+      "dark-mode-elevation"
+    ],
+    "summary": "Puffy, inflated 3D-like cards built from soft rounded corners, inner top/bottom shadows, and pastel fills.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 84,
+    "conflictsWith": [
+      {
+        "id": "neubrutalism",
+        "reason": "Soft puffy Claymorphism shadows conflict with sharp thick-bordered Neubrutalist flatness."
+      }
+    ],
+    "visualCues": [
+      "puffy inflatable 3d rounded cards",
+      "soft matte clay button look",
+      "double inner highlight shadow"
+    ],
+    "affects": [
+      "Lighting",
+      "Edges",
+      "Texture"
+    ],
+    "looksLike": [
+      "Layered",
+      "Bouncy"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "prompts": {
+      "imageGen": "claymorphic 3D UI icon cards, soft matte pastel clay finish, inflated rounded edges, warm diffused inner shadows",
+      "webCss": "Claymorphism card using border-radius: 28px, soft outer shadow, and dual inset box-shadows (light top-left highlight, darker bottom-right cushion).",
+      "godot": "Layer a rounded StyleBoxFlat with soft outer shadow and a radial gradient inner-highlight TextureRect simulating matte clay depth."
+    }
+  },
+  {
+    "id": "command-palette",
+    "title": "Command Palette (Cmd+K)",
+    "categories": [
+      "web-design",
+      "app-design"
+    ],
+    "slopTriggers": [
+      "add quick search",
+      "power user",
+      "make it better",
+      "better",
+      "keyboard",
+      "navigation"
+    ],
+    "replaces": "Make navigation faster for power users.",
+    "relatedTerms": [
+      "backdrop-blur-reveal",
+      "sticky-header",
+      "progressive-disclosure"
+    ],
+    "summary": "A centered keyboard-triggered search modal that jumps straight to actions, pages, or commands.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 88,
+    "conflictsWith": [],
+    "visualCues": [
+      "centered search popup with cmd k shortcut",
+      "spotlight style command bar",
+      "keyboard jump menu"
+    ],
+    "affects": [
+      "Layout",
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Layered",
+      "Blurry"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "prompts": {
+      "imageGen": "minimalist dark-mode Cmd+K command palette floating centered over blurred dashboard, glowing active row highlight and keyboard shortcut badges",
+      "webCss": "Centered modal command palette (max-width: 560px) triggered by Cmd/Ctrl+K with live fuzzy filtering, arrow-key active row highlight, and backdrop blur.",
+      "godot": "Bind a shortcut action to toggle a centered LineEdit + ItemList PanelContainer filtering callable commands in real time."
+    }
+  },
+  {
+    "id": "scroll-snap",
+    "title": "Scroll Snap",
+    "categories": [
+      "web-design",
+      "app-design",
+      "animations"
+    ],
+    "slopTriggers": [
+      "scrolling stops awkwardly",
+      "carousel",
+      "smooth",
+      "modern",
+      "mobile"
+    ],
+    "replaces": "Stop carousels from landing halfway between slides.",
+    "relatedTerms": [
+      "stepper-onboarding",
+      "scroll-linked-scrubbing",
+      "spring-physics"
+    ],
+    "summary": "Magnetically locking scroll containers onto clean slide or card boundaries after a swipe or wheel flick.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 79,
+    "conflictsWith": [],
+    "visualCues": [
+      "cards click cleanly into center while scrolling",
+      "magnetic snapping carousel"
+    ],
+    "affects": [
+      "Motion / Feel",
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "prompts": {
+      "imageGen": "horizontal showcase carousel demonstrating crisp center-locked slide snapping with subtle edge peek cards",
+      "webCss": "Apply scroll-snap-type: x mandatory on the track container and scroll-snap-align: center on each child slide.",
+      "godot": "On ScrollContainer drag release, compute the nearest child index and tween scroll_horizontal smoothly to its exact center offset."
+    }
+  },
+  {
+    "id": "mesh-gradient",
+    "title": "Mesh Gradient (Aurora BG)",
+    "categories": [
+      "web-design",
+      "graphics",
+      "visuals"
+    ],
+    "slopTriggers": [
+      "background is boring",
+      "make it pop",
+      "pop",
+      "modern",
+      "sleek",
+      "colorful"
+    ],
+    "replaces": "Give it a nicer colorful background.",
+    "relatedTerms": [
+      "glassmorphism",
+      "duotone",
+      "film-grain"
+    ],
+    "summary": "Multi-point organic color blobs softly blended across a canvas for rich, non-linear ambient depth.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 91,
+    "conflictsWith": [],
+    "visualCues": [
+      "soft blurred aurora color blobs in background",
+      "organic dreamy multi color gradient"
+    ],
+    "affects": [
+      "Color",
+      "Lighting"
+    ],
+    "looksLike": [
+      "Blurry",
+      "Glowing"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App",
+      "Photo / Render"
+    ],
+    "prompts": {
+      "imageGen": "lush dark obsidian aurora mesh gradient background, smoothly diffused cyan violet and amber light blobs with subtle fine film grain",
+      "webCss": "Layer 3–4 overlapping radial-gradient() color stops on a deep base (#0B0D11) paired with a subtle 3% SVG noise grain overlay to stop banding.",
+      "godot": "Write a CanvasItem shader blending 4 drifting vec2 color points via inverse-distance weighting with subtle dithering to eliminate banding."
+    }
+  },
+  {
+    "id": "swipe-actions",
+    "title": "Swipe-to-Act Rows",
+    "categories": [
+      "app-design",
+      "animations"
+    ],
+    "slopTriggers": [
+      "too many buttons per row",
+      "cleaner",
+      "mobile",
+      "clunky",
+      "gesture"
+    ],
+    "replaces": "Remove the delete/archive buttons cluttering every list row.",
+    "relatedTerms": [
+      "progressive-disclosure",
+      "haptic-affordance",
+      "snackbar-toast"
+    ],
+    "summary": "Revealing contextual Archive, Pin, or Delete triggers smoothly when a user swipes a list row sideways.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 81,
+    "conflictsWith": [],
+    "visualCues": [
+      "sliding list item sideways reveals red delete button",
+      "mail app swipe archive gesture"
+    ],
+    "affects": [
+      "Motion / Feel",
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Mobile App"
+    ],
+    "prompts": {
+      "imageGen": "dark mobile inbox list row mid horizontal swipe revealing glowing emerald Archive and crimson Delete action panels underneath",
+      "webCss": "Position action buttons behind an opaque sliding row surface translating translateX() on horizontal pointer drag with threshold snap.",
+      "godot": "Track InputEventScreenDrag on a row Panel, translate the foreground Control along X, and trigger action past a 30% width threshold."
+    }
+  },
+  {
+    "id": "biometric-feedback",
+    "title": "Contextual Inline Validation",
+    "categories": [
+      "app-design",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "forms feel annoying",
+      "better",
+      "cleaner",
+      "errors",
+      "ux"
+    ],
+    "replaces": "Tell users what went wrong right next to the field.",
+    "relatedTerms": [
+      "snackbar-toast",
+      "micro-interaction",
+      "pill-badges"
+    ],
+    "summary": "Showing crisp, helpful error or success cues directly beneath an input as soon as the user leaves it.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 77,
+    "conflictsWith": [],
+    "visualCues": [
+      "red border and helper message directly under input box",
+      "instant green check inside form field"
+    ],
+    "affects": [
+      "Layout",
+      "Color"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "prompts": {
+      "imageGen": "clean dark-mode signup form with crisp emerald checkmark on valid email input and soft rose helper text below invalid field",
+      "webCss": "Toggle border-rose-400/60 and inline aria-live helper message directly below the input on blur rather than blocking with an alert popup.",
+      "godot": "Update a subtle tinted StyleBoxFlat border on LineEdit.focus_exited and show a concise colored helper Label immediately below."
+    }
+  },
+  {
+    "id": "optimistic-ui",
+    "title": "Optimistic UI",
+    "categories": [
+      "app-design",
+      "web-design",
+      "animations"
+    ],
+    "slopTriggers": [
+      "app feels slow",
+      "laggy",
+      "better",
+      "responsive",
+      "instant"
+    ],
+    "replaces": "Make buttons feel instant while saving in the background.",
+    "relatedTerms": [
+      "micro-interaction",
+      "skeleton-screen",
+      "snackbar-toast"
+    ],
+    "summary": "Updating the UI immediately on tap before the server responds, quietly reverting only if the request fails.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 83,
+    "conflictsWith": [],
+    "visualCues": [
+      "like heart turns red immediately with zero spinner delay",
+      "instant toggle before server saves"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Bouncy"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "prompts": {
+      "imageGen": "sleek UI interaction flow showing instant heart toggle activation ahead of subtle background sync dot",
+      "webCss": "Immediately flip active state + micro-pop animation on click, fire async fetch behind the scenes, and roll back with a toast only on failure.",
+      "godot": "Apply local visual state change immediately on input while syncing state over RPC, reconciling smoothly if server rejects."
+    }
+  },
+  {
+    "id": "tab-badge-dot",
+    "title": "Notification Dot / Unread Pip",
+    "categories": [
+      "app-design",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "show new updates cleanly",
+      "cleaner",
+      "pop",
+      "subtle",
+      "notification"
+    ],
+    "replaces": "Point out new items without shouting with big banners.",
+    "relatedTerms": [
+      "bottom-tab-bar",
+      "pill-badges",
+      "color-palette-restraint"
+    ],
+    "summary": "A tiny high-contrast dot perched on an icon corner signaling unread activity with minimal visual noise.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 76,
+    "conflictsWith": [],
+    "visualCues": [
+      "tiny glowing dot on corner of bell icon",
+      "minimal unread pip indicator"
+    ],
+    "affects": [
+      "Color",
+      "Layout"
+    ],
+    "looksLike": [
+      "Glowing",
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Mobile App",
+      "Website"
+    ],
+    "prompts": {
+      "imageGen": "minimalist dark app icon toolbar featuring crisp single glowing coral notification dot ringed by subtle background cutout border",
+      "webCss": "Position an 8px circular dot (-top-0.5 -right-0.5) with a 2px ring matching the parent surface background for crisp separation.",
+      "godot": "Child a small circular Panel (StyleBoxFlat corner_radius_all = 99) at top-right of the TextureButton with an outer border matching the bar color."
+    }
+  },
+  {
+    "id": "layout-flip",
+    "title": "FLIP Layout Animation",
+    "categories": [
+      "animations",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "sorting jumps abruptly",
+      "smooth",
+      "modern",
+      "reorder",
+      "stiff"
+    ],
+    "replaces": "Stop grid items from teleporting when re-sorted or filtered.",
+    "relatedTerms": [
+      "shared-element-transition",
+      "stagger-animation",
+      "spring-physics"
+    ],
+    "summary": "First-Last-Invert-Play trick that smoothly glides DOM elements from their old slot to their new position.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 80,
+    "conflictsWith": [],
+    "visualCues": [
+      "cards glide smoothly across grid when sorting",
+      "zero instant teleport jump on filter"
+    ],
+    "affects": [
+      "Motion / Feel",
+      "Layout"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "prompts": {
+      "imageGen": "grid cards gliding smoothly along curved motion vectors into newly sorted positions without hard cuts",
+      "webCss": "Measure bounding rects before/after state change (First/Last), apply inverse transform (Invert), then transition transform to 0 (Play).",
+      "godot": "Cache each child global_position before reordering, call queue_sort(), then tween each child from its delta offset back to Vector2.ZERO."
+    }
+  },
+  {
+    "id": "view-transition-crossfade",
+    "title": "Crossfade + Directional Slide",
+    "categories": [
+      "animations",
+      "app-design",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "page switches feel jarring",
+      "smooth",
+      "stiff",
+      "transition"
+    ],
+    "replaces": "Make tab and screen switches feel connected.",
+    "relatedTerms": [
+      "shared-element-transition",
+      "cubic-bezier-easing",
+      "backdrop-blur-reveal"
+    ],
+    "summary": "Fading the outgoing view out while gliding the incoming view slightly along the direction of navigation.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 82,
+    "conflictsWith": [],
+    "visualCues": [
+      "old screen fades left as new screen slides in gently from right"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "prompts": {
+      "imageGen": "minimalist UI motion study depicting two glass panels crossfading along a soft horizontal glide path",
+      "webCss": "Pair opacity 0 -> 1 with a subtle translateX(16px) -> 0 over 260ms cubic-bezier(0.16, 1, 0.3, 1) on route/tab switch.",
+      "godot": "Simultaneously tween outgoing Control modulate:a to 0 + position.x -= 24 and incoming Control modulate:a to 1 + position.x from +24 to 0."
+    }
+  },
+  {
+    "id": "spotlight-cursor-glow",
+    "title": "Cursor Spotlight Border",
+    "categories": [
+      "animations",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "cards look dead on hover",
+      "make it modern",
+      "pop",
+      "glow",
+      "sleek"
+    ],
+    "replaces": "Make dark-mode cards react subtly as the mouse glides over them.",
+    "relatedTerms": [
+      "dark-mode-elevation",
+      "magnetic-cursor",
+      "rim-lighting"
+    ],
+    "summary": "A soft radial light gradient tracking the mouse pointer across dark card surfaces and 1px borders.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 89,
+    "conflictsWith": [],
+    "visualCues": [
+      "soft flashlight glow follows mouse across dark bento card borders",
+      "linear style hover spotlight"
+    ],
+    "affects": [
+      "Lighting",
+      "Edges",
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Glowing"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "prompts": {
+      "imageGen": "dark bento UI grid illuminated by subtle radial electric-cyan spotlight glow tracing across crisp 1px card borders",
+      "webCss": "Update CSS variables --mx/--my on pointermove and render background: radial-gradient(300px circle at var(--mx) var(--my), rgba(56,189,248,0.14), transparent 60%).",
+      "godot": "Pass local mouse UV to a CanvasItem shader overlaying a soft radial falloff glow along PanelContainer edges."
+    }
+  },
+  {
+    "id": "number-counter-roll",
+    "title": "Animated Counter Roll",
+    "categories": [
+      "animations",
+      "web-design",
+      "app-design"
+    ],
+    "slopTriggers": [
+      "stats feel static",
+      "polish",
+      "modern",
+      "numbers",
+      "dashboard"
+    ],
+    "replaces": "Make key dashboard metrics feel alive when they load or change.",
+    "relatedTerms": [
+      "micro-interaction",
+      "cubic-bezier-easing"
+    ],
+    "summary": "Smoothly easing numeric values upward (or sliding digits vertically like an odometer) instead of popping instantly.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 78,
+    "conflictsWith": [],
+    "visualCues": [
+      "numbers rapidly roll up like a slot odometer",
+      "smooth counting dashboard stat"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App",
+      "Game"
+    ],
+    "prompts": {
+      "imageGen": "sleek fintech KPI card displaying crisp tabular monospace digits rolling smoothly upward with subtle motion blur",
+      "webCss": "Use font-variant-numeric: tabular-nums so layout width never jitters while interpolating displayed digits with ease-out curve.",
+      "godot": "Tween a numeric float with TRANS_CUBIC and EASE_OUT and format Label.text = str(roundi(val)) in the step callback."
+    }
+  },
+  {
+    "id": "smear-frames",
+    "title": "Smear Frames / Motion Trail",
+    "categories": [
+      "games",
+      "animations"
+    ],
+    "slopTriggers": [
+      "attacks look stiff",
+      "fast",
+      "sword slash",
+      "juice",
+      "anime",
+      "punchy"
+    ],
+    "replaces": "Make fast sword swings and dashes look blazingly fast.",
+    "relatedTerms": [
+      "hitstop",
+      "anticipation-frame",
+      "squash-and-stretch"
+    ],
+    "summary": "Stretching a weapon or limb along a sweeping crescent arc for 1–2 frames to sell extreme speed.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 85,
+    "conflictsWith": [],
+    "visualCues": [
+      "glowing crescent slash arc trailing behind fast sword swing",
+      "stretched painted speed blur frame"
+    ],
+    "affects": [
+      "Motion / Feel",
+      "Edges"
+    ],
+    "looksLike": [
+      "Blurry",
+      "Glowing"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "prompts": {
+      "imageGen": "action game character executing blazing katana slash with bold painted crescent smear frame arc trailing motion path",
+      "webCss": "Render a fading SVG arc path stroke-dashoffset reveal synced with fast attack rotation keyframes.",
+      "godot": "Spawn a short-lived crescent MeshInstance3D or Line2D ribbon trail fading alpha from 1.0 to 0.0 over 0.14s."
+    }
+  },
+  {
+    "id": "hit-flash",
+    "title": "Hit Flash (White Silhouette)",
+    "categories": [
+      "games",
+      "visuals"
+    ],
+    "slopTriggers": [
+      "enemy hits feel unclear",
+      "feedback",
+      "punchy",
+      "juice",
+      "combat"
+    ],
+    "replaces": "Make it immediately obvious when an enemy takes damage.",
+    "relatedTerms": [
+      "hitstop",
+      "particle-burst-telegraphing",
+      "screen-shake"
+    ],
+    "summary": "Flashing the struck sprite or mesh pure white for 2–4 frames on contact before snapping back to normal.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 89,
+    "conflictsWith": [],
+    "visualCues": [
+      "enemy turns solid glowing white for a split second when hit",
+      "arcade damage flash"
+    ],
+    "affects": [
+      "Color",
+      "Lighting",
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Glowing",
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "prompts": {
+      "imageGen": "retro-modern action game enemy sprite flashing stark pure white impact silhouette amidst crisp orange damage sparks",
+      "webCss": "Toggle filter: brightness(0) invert(1) for 60ms on click/hit before smoothly returning to normal color.",
+      "godot": "Set a CanvasItem shader uniform flash_amount = 1.0 mixing albedo toward vec3(1.0), tweening back to 0.0 over 0.09s."
+    }
+  },
+  {
+    "id": "diegetic-ui",
+    "title": "Diegetic UI (In-World HUD)",
+    "categories": [
+      "games"
+    ],
+    "slopTriggers": [
+      "hud feels cluttered",
+      "immersive",
+      "modern",
+      "ui",
+      "sci-fi"
+    ],
+    "replaces": "Put health or ammo directly on the character or weapon instead of corner bars.",
+    "relatedTerms": [
+      "rim-lighting",
+      "fresnel-rim-shader",
+      "ambient-occlusion"
+    ],
+    "summary": "Interface elements that physically exist inside the game world (e.g., health glowing on a suit spine or ammo holographic on a gun).",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 87,
+    "conflictsWith": [],
+    "visualCues": [
+      "ammo counter projected directly on gun side",
+      "health bar glowing on character backpack"
+    ],
+    "affects": [
+      "Layout",
+      "Lighting"
+    ],
+    "looksLike": [
+      "Glowing",
+      "Layered"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "prompts": {
+      "imageGen": "sci-fi third-person video game character featuring glowing cyan health spine indicator built directly into armor suit (diegetic UI)",
+      "webCss": "Embed crisp minimal glowing status meters directly inside 3D/card hardware mockups instead of detached floating corner overlays.",
+      "godot": "Project a SubViewport texture onto a weapon MeshInstance3D or drive an emissive shader bar parameter on the character suit."
+    }
+  },
+  {
+    "id": "knockback-recoil",
+    "title": "Directional Knockback & Recoil",
+    "categories": [
+      "games"
+    ],
+    "slopTriggers": [
+      "combat feels weightless",
+      "weak",
+      "punchy",
+      "heavy",
+      "juice"
+    ],
+    "replaces": "Make explosions, punches, and gunshots physically shove actors back.",
+    "relatedTerms": [
+      "hitstop",
+      "screen-shake",
+      "squash-and-stretch"
+    ],
+    "summary": "Applying a sharp opposing impulse force along the hit vector with rapid friction decay so impacts carry mass.",
+    "visualType": "animation-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 83,
+    "conflictsWith": [],
+    "visualCues": [
+      "character gets shoved backward rapidly on heavy hit then skids to stop"
+    ],
+    "affects": [
+      "Motion / Feel"
+    ],
+    "looksLike": [
+      "Bouncy"
+    ],
+    "contexts": [
+      "Game"
+    ],
+    "prompts": {
+      "imageGen": "dynamic action combat impact showing opposing recoil shockwave pushing enemy backward across dusty floor",
+      "webCss": "Translate element sharply along hit vector (translateX(14px)) before easing back smoothly with damped spring physics.",
+      "godot": "Add (target.global_position - source_pos).normalized() * force to knockback_velocity and decay with move_toward(..., 0, friction * delta)."
+    }
+  },
+  {
+    "id": "variable-fonts",
+    "title": "Variable Fonts (Dynamic Axes)",
+    "categories": [
+      "graphics",
+      "web-design",
+      "animations"
+    ],
+    "slopTriggers": [
+      "text looks static",
+      "modern",
+      "typography",
+      "bold",
+      "sleek"
+    ],
+    "replaces": "Give typography expressive weight/width control without loading 10 font files.",
+    "relatedTerms": [
+      "kinetic-typography",
+      "kerning-tracking",
+      "visual-hierarchy"
+    ],
+    "summary": "A single font file containing continuous axes for weight, width, or slant that animate fluidly.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 80,
+    "conflictsWith": [],
+    "visualCues": [
+      "letters smoothly grow thicker and wider on hover",
+      "continuous font weight interpolation"
+    ],
+    "affects": [
+      "Motion / Feel",
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App"
+    ],
+    "prompts": {
+      "imageGen": "modern typography specimen showing seamless smooth transition from hairline thin to ultra-black geometric sans-serif weight",
+      "webCss": "Animate font-variation-settings: \"wght\" 300 -> \"wght\" 800 smoothly on hover or scroll while keeping zero layout jump.",
+      "godot": "Create FontVariation resources referencing a variable TTF and smoothly adjust variation_opentype axes if supported."
+    }
+  },
+  {
+    "id": "tabular-nums",
+    "title": "Tabular Numerals",
+    "categories": [
+      "graphics",
+      "web-design",
+      "app-design"
+    ],
+    "slopTriggers": [
+      "numbers wiggle when changing",
+      "cleaner",
+      "dashboard",
+      "tables",
+      "typography"
+    ],
+    "replaces": "Stop timers, prices, and table numbers from jittering left and right.",
+    "relatedTerms": [
+      "swiss-grid",
+      "number-counter-roll",
+      "kerning-tracking"
+    ],
+    "summary": "Fixed-width digits (0–9) so every number lines up cleanly in vertical columns and never shifts width.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 77,
+    "conflictsWith": [],
+    "visualCues": [
+      "price table numbers aligned vertically like monospace columns",
+      "steady stopwatch digits"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website",
+      "Mobile App",
+      "Game"
+    ],
+    "prompts": {
+      "imageGen": "ultra-clean financial table interface with razor-aligned decimal points and equal-width tabular numerals",
+      "webCss": "Apply font-variant-numeric: tabular-nums; to timers, KPI counters, pricing cards, and data table columns.",
+      "godot": "Enable OpenType feature \"tnum\": 1 inside FontVariation.opentype_features for aligned HUD timers and score counters."
+    }
+  },
+  {
+    "id": "negative-space-framing",
+    "title": "Leading Lines",
+    "categories": [
+      "graphics",
+      "visuals",
+      "games"
+    ],
+    "slopTriggers": [
+      "eye doesnt know where to look",
+      "composition",
+      "framing",
+      "cinematic",
+      "better"
+    ],
+    "replaces": "Guide the viewer's eye naturally right onto the main subject.",
+    "relatedTerms": [
+      "rule-of-thirds",
+      "vignette",
+      "hero-section"
+    ],
+    "summary": "Using natural roads, architecture edges, shadows, or beams to point directly toward the focal point.",
+    "visualType": "svg-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 85,
+    "conflictsWith": [],
+    "visualCues": [
+      "roads hallway edges or light lines converge directly onto the main character"
+    ],
+    "affects": [
+      "Layout",
+      "Edges"
+    ],
+    "looksLike": [
+      "Layered"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game",
+      "Website"
+    ],
+    "prompts": {
+      "imageGen": "dramatic architectural composition utilizing strong converging perspective leading lines guiding viewer eye straight to illuminated silhouette",
+      "webCss": "Use subtle diagonal accent dividers or perspective grid backgrounds directing gaze smoothly toward the primary headline CTA.",
+      "godot": "Align corridor trims, floor grates, and light strips toward the level exit landmark to silently guide players forward."
+    }
+  },
+  {
+    "id": "drop-cap",
+    "title": "Drop Cap & Pull Quote",
+    "categories": [
+      "graphics",
+      "web-design"
+    ],
+    "slopTriggers": [
+      "article looks like a wall of text",
+      "editorial",
+      "magazine",
+      "premium",
+      "better"
+    ],
+    "replaces": "Break up long walls of text like a luxury print magazine.",
+    "relatedTerms": [
+      "editorial-layout",
+      "leading",
+      "whitespace"
+    ],
+    "summary": "Starting a section with an oversized anchor letter and highlighting one memorable sentence mid-article.",
+    "visualType": "css-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 73,
+    "conflictsWith": [],
+    "visualCues": [
+      "giant first capital letter spanning 3 lines of article",
+      "oversized serif quote box mid paragraph"
+    ],
+    "affects": [
+      "Layout"
+    ],
+    "looksLike": [
+      "Sharp/Flat"
+    ],
+    "contexts": [
+      "Website"
+    ],
+    "prompts": {
+      "imageGen": "refined luxury magazine article spread featuring bold oversized serif drop cap letter and balanced offset pull quote",
+      "webCss": "Style p:first-of-type::first-letter with float: left; font-size: 3.6rem; line-height: 0.85; padding-right: 0.6rem;.",
+      "godot": "Combine an oversized display FontVariation initial Label beside a RichTextLabel wrapping narrative lore text."
+    }
+  },
+  {
+    "id": "chiaroscuro",
+    "title": "Chiaroscuro (High Contrast)",
+    "categories": [
+      "visuals",
+      "graphics",
+      "games"
+    ],
+    "slopTriggers": [
+      "lighting looks boring",
+      "dramatic",
+      "moody",
+      "cinematic",
+      "pop"
+    ],
+    "replaces": "Make the scene feel dramatic with deep shadows and sharp pools of light.",
+    "relatedTerms": [
+      "rim-lighting",
+      "volumetric-lighting",
+      "vignette"
+    ],
+    "summary": "Extreme interplay between deep velvet shadows and small intensely lit highlights to sculpt dramatic volume.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 86,
+    "conflictsWith": [],
+    "visualCues": [
+      "half of face in pitch black shadow half brightly lit",
+      "dramatic noir spotlight contrast"
+    ],
+    "affects": [
+      "Lighting",
+      "Color"
+    ],
+    "looksLike": [
+      "Glowing",
+      "Layered"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "prompts": {
+      "imageGen": "dramatic chiaroscuro studio portrait lighting, deep velvety obsidian shadows carving bright warm key light across half the subject",
+      "webCss": "Use a stark directional dark overlay leaving only a tight radial highlight pool behind the hero centerpiece.",
+      "godot": "Drop Environment ambient_light_energy near 0.05 and sculpt subjects with one focused SpotLight3D casting crisp shadows."
+    }
+  },
+  {
+    "id": "caustics",
+    "title": "Water Caustics",
+    "categories": [
+      "visuals",
+      "games"
+    ],
+    "slopTriggers": [
+      "water looks fake",
+      "flat",
+      "realistic",
+      "glow",
+      "underwater"
+    ],
+    "replaces": "Add shimmering dancing light webs under water or glass.",
+    "relatedTerms": [
+      "subsurface-scattering",
+      "volumetric-lighting",
+      "global-illumination"
+    ],
+    "summary": "Bright lacy light patterns refracted through moving water ripples or curved glass onto surfaces below.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 82,
+    "conflictsWith": [],
+    "visualCues": [
+      "rippling bright glowing web of light dancing on pool floor",
+      "refracted glass light sparkles"
+    ],
+    "affects": [
+      "Lighting",
+      "Texture"
+    ],
+    "looksLike": [
+      "Glowing",
+      "Blurry"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "prompts": {
+      "imageGen": "sunlit turquoise underwater scene projecting intricate shimmering bright caustic light webs across smooth white sandy floor",
+      "webCss": "Layer animated intersecting translucent radial gradients with mix-blend-mode: screen for soft drifting caustic ripples.",
+      "godot": "Project an animated Voronoi caustic texture via Decal or Light3D projector onto submerged floor geometry."
+    }
+  },
+  {
+    "id": "motion-blur-shutter",
+    "title": "Long Exposure / Motion Blur",
+    "categories": [
+      "visuals",
+      "games"
+    ],
+    "slopTriggers": [
+      "speed feels frozen",
+      "cinematic",
+      "fast",
+      "movie",
+      "blur"
+    ],
+    "replaces": "Show silky speed trails across fast-moving lights or cameras.",
+    "relatedTerms": [
+      "smear-frames",
+      "anamorphic-lens-flare",
+      "depth-of-field"
+    ],
+    "summary": "Directional streaking along movement paths caused by slower camera shutter speed capturing motion over time.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 83,
+    "conflictsWith": [],
+    "visualCues": [
+      "red and white car tail lights streaked into silky glowing ribbons",
+      "directional speed streak blur"
+    ],
+    "affects": [
+      "Motion / Feel",
+      "Lighting"
+    ],
+    "looksLike": [
+      "Blurry",
+      "Glowing"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "prompts": {
+      "imageGen": "nighttime cyberpunk highway long-exposure photography, silky glowing neon red and cyan light streaks sweeping around curve",
+      "webCss": "Stretch fast-moving indicator ribbons horizontally with linear-gradient fades suggesting directional speed.",
+      "godot": "Use directional velocity shader trails or lightweight screen-space radial speed lines fading cleanly during dashes."
+    }
+  },
+  {
+    "id": "atmospheric-perspective",
+    "title": "Atmospheric Perspective (Fog Depth)",
+    "categories": [
+      "visuals",
+      "games",
+      "graphics"
+    ],
+    "slopTriggers": [
+      "distant mountains look too dark",
+      "flat",
+      "depth",
+      "landscape",
+      "cinematic"
+    ],
+    "replaces": "Make far-away objects fade softly into misty sky color to sell massive distance.",
+    "relatedTerms": [
+      "volumetric-lighting",
+      "parallax-background-layers",
+      "depth-of-field"
+    ],
+    "summary": "Objects farther from the camera gradually lose contrast and shift toward the hazy color of the horizon sky.",
+    "visualType": "lighting-demo",
+    "beforeImg": null,
+    "afterImg": null,
+    "popularity": 88,
+    "conflictsWith": [],
+    "visualCues": [
+      "distant mountains look pale blue hazy while foreground trees are dark crisp",
+      "layered misty valley depth"
+    ],
+    "affects": [
+      "Lighting",
+      "Color"
+    ],
+    "looksLike": [
+      "Blurry",
+      "Layered"
+    ],
+    "contexts": [
+      "Photo / Render",
+      "Game"
+    ],
+    "prompts": {
+      "imageGen": "sweeping misty mountain range showcasing rich atmospheric aerial perspective, crisp dark foreground pines fading into pale blue horizon haze",
+      "webCss": "Apply progressive opacity and hue-tint overlays across background layers so distant silhouettes soften toward the horizon.",
+      "godot": "Enable fog_enabled = true on WorldEnvironment with fog_aerial_perspective = 0.75 tuned to match sky horizon color."
+    }
+  }
+]
