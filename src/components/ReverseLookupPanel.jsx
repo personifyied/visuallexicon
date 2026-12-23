@@ -187,16 +187,16 @@ export default function ReverseLookupPanel({
       {/* Tier 1 Input */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <label htmlFor="reverse-lookup-input" className="text-xs font-semibold text-slate-300">
+          <label htmlFor="reverse-lookup-input" className="text-xs font-semibold text-[#322F2B]">
             Describe what you see (Zero API, instant)
           </label>
           <button
             type="button"
             onClick={() => setShowScreenshotPanel((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
               showScreenshotPanel
-                ? 'border-sky-400/50 bg-sky-500/15 text-sky-200'
-                : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'
+                ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                : 'border-[#141311]/15 bg-[#FAF8F4] text-[#322F2B] hover:border-[#141311]'
             }`}
           >
             <ImageIcon className="h-3.5 w-3.5" />
@@ -205,7 +205,7 @@ export default function ReverseLookupPanel({
         </div>
 
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-sky-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D94826]" />
           <input
             id="reverse-lookup-input"
             type="text"
@@ -215,20 +215,19 @@ export default function ReverseLookupPanel({
               setAiMatchedIds([]);
             }}
             placeholder='e.g. "blurry circles in background", "game freezes on hit"...'
-            className="w-full rounded-xl border border-white/12 bg-[#131720] py-3 pl-10 pr-8 text-sm text-white placeholder-slate-500 outline-none transition focus:border-sky-400/60 focus:ring-2 focus:ring-sky-500/20"
+            className="w-full rounded-lg border border-[#141311]/18 bg-[#FAF8F4] py-3 pl-10 pr-8 text-sm text-[#141311] placeholder-[#7C766C] outline-none transition-colors focus:border-[#D94826]"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6E685E] hover:text-[#141311]"
             >
               <X className="h-4 w-4" />
             </button>
           )}
         </div>
 
-        {/* Example symptom pills */}
         <div className="flex flex-wrap gap-1.5">
           {REVERSE_EXAMPLES.map((ex) => (
             <button
@@ -238,7 +237,7 @@ export default function ReverseLookupPanel({
                 setQuery(ex);
                 setAiMatchedIds([]);
               }}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10.5px] text-slate-400 transition hover:border-sky-400/40 hover:text-sky-200"
+              className="rounded-full border border-[#141311]/15 bg-[#FAF8F4] px-2.5 py-1 text-[10.5px] text-[#5C5850] transition-colors hover:border-[#141311] hover:text-[#141311]"
             >
               &ldquo;{ex}&rdquo;
             </button>
@@ -345,9 +344,9 @@ export default function ReverseLookupPanel({
       )}
 
       {/* 3 Quick Filter Chip Rows */}
-      <div className="space-y-2.5 rounded-xl border border-white/[0.07] bg-[#131720]/60 p-3.5">
+      <div className="space-y-2.5 rounded-lg border border-[#141311]/12 bg-[#FAF8F4] p-3.5">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="w-16 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <span className="w-16 shrink-0 text-[10.5px] font-semibold text-[#5C5850]">
             Affects
           </span>
           {AFFECTS_CHIPS.map((chip) => {
@@ -360,10 +359,10 @@ export default function ReverseLookupPanel({
                   setAffects((prev) => toggleInList(prev, chip));
                   setAiMatchedIds([]);
                 }}
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
                   active
-                    ? 'border-sky-400/60 bg-sky-500/20 text-sky-200'
-                    : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25 hover:text-slate-200'
+                    ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                    : 'border-[#141311]/15 bg-[#F5F2EB] text-[#4A463F] hover:border-[#141311]/40'
                 }`}
               >
                 {chip}
@@ -373,7 +372,7 @@ export default function ReverseLookupPanel({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="w-16 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <span className="w-16 shrink-0 text-[10.5px] font-semibold text-[#5C5850]">
             Looks like
           </span>
           {LOOKS_LIKE_CHIPS.map((chip) => {
@@ -386,10 +385,10 @@ export default function ReverseLookupPanel({
                   setLooksLike((prev) => toggleInList(prev, chip));
                   setAiMatchedIds([]);
                 }}
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
                   active
-                    ? 'border-violet-400/60 bg-violet-500/20 text-violet-200'
-                    : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25 hover:text-slate-200'
+                    ? 'border-[#D94826] bg-[#D94826] text-white'
+                    : 'border-[#141311]/15 bg-[#F5F2EB] text-[#4A463F] hover:border-[#141311]/40'
                 }`}
               >
                 {chip}
@@ -399,7 +398,7 @@ export default function ReverseLookupPanel({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="w-16 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <span className="w-16 shrink-0 text-[10.5px] font-semibold text-[#5C5850]">
             Context
           </span>
           {CONTEXT_CHIPS.map((chip) => {
@@ -412,10 +411,10 @@ export default function ReverseLookupPanel({
                   setContexts((prev) => toggleInList(prev, chip));
                   setAiMatchedIds([]);
                 }}
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
                   active
-                    ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200'
-                    : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25 hover:text-slate-200'
+                    ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                    : 'border-[#141311]/15 bg-[#F5F2EB] text-[#4A463F] hover:border-[#141311]/40'
                 }`}
               >
                 {chip}
@@ -452,17 +451,17 @@ export default function ReverseLookupPanel({
             return (
               <div
                 key={term.id}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-[#131720] p-4 space-y-3"
+                className="space-y-3 overflow-hidden rounded-xl border border-[#141311]/12 bg-[#FAF8F4] p-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                    <div className="mb-1 flex flex-wrap items-center gap-1.5">
                       {term.categories.map((catId) => {
                         const cat = CATEGORY_MAP[catId];
                         return (
                           <span
                             key={catId}
-                            className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                            className="rounded px-2 py-0.5 text-[10px] font-semibold"
                             style={{
                               backgroundColor: cat?.bg,
                               color: cat?.color,
@@ -474,17 +473,17 @@ export default function ReverseLookupPanel({
                         );
                       })}
                     </div>
-                    <h3 className="text-sm font-bold text-white">{term.title}</h3>
-                    <p className="mt-0.5 text-xs text-slate-400">{term.summary}</p>
+                    <h3 className="font-display text-sm font-bold text-[#141311]">{term.title}</h3>
+                    <p className="mt-0.5 text-xs text-[#5C5850]">{term.summary}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => onToggleTray(term)}
-                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                      className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                         isSelected
-                          ? 'border-sky-300/60 bg-sky-400 text-[#0B0D11]'
-                          : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
+                          ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                          : 'border-[#141311]/15 bg-[#F5F2EB] text-[#141311] hover:border-[#D94826] hover:bg-[#D94826] hover:text-white'
                       }`}
                     >
                       {isSelected ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
@@ -494,7 +493,7 @@ export default function ReverseLookupPanel({
                       type="button"
                       onClick={() => onOpenTerm(term)}
                       title="Open full details"
-                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white"
+                      className="flex h-7 w-7 items-center justify-center rounded-md border border-[#141311]/15 bg-[#F5F2EB] text-[#5C5850] hover:bg-[#141311] hover:text-white"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                     </button>

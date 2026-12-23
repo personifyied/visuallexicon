@@ -100,31 +100,28 @@ export default function SlopConverterDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      {/* Backdrop */}
       <button
         type="button"
         aria-label="Close drawer backdrop"
-        className="absolute inset-0 bg-black/65 backdrop-blur-sm cursor-default"
+        className="absolute inset-0 cursor-default bg-black/50 backdrop-blur-sm"
         onClick={onClose}
       />
 
-      {/* Drawer Panel */}
       <aside
         role="dialog"
         aria-modal="true"
         aria-label="Slop Converter and Reverse Lookup"
-        className="animate-drawer-in relative z-10 flex h-full w-full max-w-3xl flex-col border-l border-white/10 bg-[#0E1118] shadow-2xl"
+        className="animate-drawer-in relative z-10 flex h-full w-full max-w-3xl flex-col border-l border-[#141311]/15 bg-[#F5F2EB] text-[#141311] shadow-2xl"
       >
-        {/* Header with Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5 sm:px-6">
-          <div className="inline-flex rounded-xl border border-white/10 bg-[#131720] p-1">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#141311]/12 bg-[#FAF8F4] px-5 py-3.5 sm:px-6">
+          <div className="inline-flex rounded-lg border border-[#141311]/12 bg-[#ECE7DC] p-1">
             <button
               type="button"
               onClick={() => setActiveTab('slop')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-bold transition-colors ${
                 activeTab === 'slop'
-                  ? 'bg-sky-400 text-[#0B0D11]'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#D94826] text-white'
+                  : 'text-[#5C5850] hover:text-[#141311]'
               }`}
             >
               <Wand2 className="h-3.5 w-3.5" />
@@ -133,10 +130,10 @@ export default function SlopConverterDrawer({
             <button
               type="button"
               onClick={() => setActiveTab('reverse')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-bold transition-colors ${
                 activeTab === 'reverse'
-                  ? 'bg-sky-400 text-[#0B0D11]'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#141311] text-[#FAF8F4]'
+                  : 'text-[#5C5850] hover:text-[#141311]'
               }`}
             >
               <ScanSearch className="h-3.5 w-3.5" />
@@ -148,13 +145,12 @@ export default function SlopConverterDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close drawer"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-400 transition hover:bg-white/10 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#141311]/15 bg-[#ECE7DC] text-[#5C5850] transition-colors hover:bg-[#141311] hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Body */}
         <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">
           {activeTab === 'reverse' ? (
             <ReverseLookupPanel
@@ -165,20 +161,19 @@ export default function SlopConverterDrawer({
             />
           ) : (
             <div className="space-y-6">
-              {/* Step 1: Input vague phrase */}
               <div className="space-y-3">
-                <label htmlFor="slop-phrase-input" className="block text-xs font-semibold text-slate-300">
+                <label htmlFor="slop-phrase-input" className="block text-xs font-semibold text-[#322F2B]">
                   1. What vague phrase are you trying to replace?
                 </label>
                 <div className="relative">
-                  <SlidersHorizontal className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-sky-400" />
+                  <SlidersHorizontal className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D94826]" />
                   <input
                     id="slop-phrase-input"
                     type="text"
                     value={phrase}
                     onChange={(e) => setPhrase(e.target.value)}
                     placeholder='e.g., "make it better", "looks flat", "feels stiff"...'
-                    className="w-full rounded-xl border border-white/12 bg-[#131720] py-3 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-sky-400/60 focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full rounded-lg border border-[#141311]/18 bg-[#FAF8F4] py-3 pl-10 pr-4 text-sm text-[#141311] placeholder-[#7C766C] outline-none transition-colors focus:border-[#D94826]"
                   />
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -190,10 +185,10 @@ export default function SlopConverterDrawer({
                         setPhrase(preset);
                         setCheckedIds([]);
                       }}
-                      className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
+                      className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                         phrase.toLowerCase() === preset
-                          ? 'border-violet-400/50 bg-violet-500/20 text-violet-200'
-                          : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-slate-200'
+                          ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                          : 'border-[#141311]/15 bg-[#FAF8F4] text-[#5C5850] hover:border-[#141311]/40 hover:text-[#141311]'
                       }`}
                     >
                       &ldquo;{preset}&rdquo;
@@ -202,19 +197,18 @@ export default function SlopConverterDrawer({
                 </div>
               </div>
 
-              {/* Step 2: Domain selector */}
               <div className="space-y-2.5">
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <label className="block text-xs font-semibold text-[#322F2B]">
                   2. Target domain
                 </label>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => setDomain('all')}
-                    className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                    className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                       domain === 'all'
-                        ? 'border-white/40 bg-white text-[#0B0D11]'
-                        : 'border-white/10 bg-[#131720] text-slate-300 hover:border-white/25'
+                        ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                        : 'border-[#141311]/15 bg-[#FAF8F4] text-[#5C5850] hover:border-[#141311]/40'
                     }`}
                   >
                     All Domains
@@ -224,19 +218,11 @@ export default function SlopConverterDrawer({
                       key={cat.id}
                       type="button"
                       onClick={() => setDomain(cat.id)}
-                      className="rounded-full border px-3 py-1.5 text-xs font-medium transition"
+                      className="rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
                       style={
                         domain === cat.id
-                          ? {
-                              backgroundColor: cat.bg,
-                              borderColor: cat.color,
-                              color: cat.color,
-                            }
-                          : {
-                              backgroundColor: '#131720',
-                              borderColor: 'rgba(255,255,255,0.08)',
-                              color: '#cbd5e1',
-                            }
+                          ? { backgroundColor: cat.color, borderColor: cat.color, color: '#FAF8F4' }
+                          : { backgroundColor: '#FAF8F4', borderColor: 'rgba(20,19,17,0.14)', color: '#4A463F' }
                       }
                     >
                       {cat.shortLabel}
@@ -245,17 +231,16 @@ export default function SlopConverterDrawer({
                 </div>
               </div>
 
-              {/* Step 3: Matching visual cards */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <label className="text-xs font-semibold text-[#322F2B]">
                     3. Pick 2–4 upgrades you actually mean ({checkedIds.length} selected)
                   </label>
                   {checkedIds.length > 0 && (
                     <button
                       type="button"
                       onClick={() => setCheckedIds([])}
-                      className="text-[11px] text-slate-400 hover:text-white transition"
+                      className="text-[11px] font-medium text-[#5C5850] transition-colors hover:text-[#141311]"
                     >
                       Clear picks
                     </button>
@@ -263,7 +248,7 @@ export default function SlopConverterDrawer({
                 </div>
 
                 {matches.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-white/10 bg-[#131720]/50 p-6 text-center text-xs text-slate-400">
+                  <div className="rounded-lg border border-dashed border-[#141311]/20 bg-[#FAF8F4] p-6 text-center text-xs text-[#5C5850]">
                     No direct matches found. Try switching to &ldquo;All Domains&rdquo; or a preset phrase above.
                   </div>
                 ) : (
@@ -277,45 +262,42 @@ export default function SlopConverterDrawer({
                       return (
                         <div
                           key={term.id}
-                          className={`group relative flex flex-col rounded-xl border transition-colors ${
+                          className={`group relative flex flex-col rounded-lg border transition-colors ${
                             hasConflict
-                              ? 'border-amber-400/55 bg-amber-500/10'
+                              ? 'border-amber-600 bg-amber-100/75'
                               : isChecked
-                              ? 'border-sky-400/60 bg-sky-500/10'
-                              : 'border-white/[0.08] bg-[#131720] hover:border-white/20'
+                              ? 'border-[#D94826] bg-[#D94826]/8'
+                              : 'border-[#141311]/12 bg-[#FAF8F4] hover:border-[#141311]/35'
                           }`}
                         >
                           <button
                             type="button"
                             aria-pressed={isChecked}
                             onClick={() => toggleCheck(term.id)}
-                            className="flex flex-1 flex-col rounded-xl p-3.5 pr-16 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+                            className="flex flex-1 flex-col rounded-lg p-3.5 pr-16 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D94826]"
                           >
                             <div className="flex items-center gap-2">
                               <span
-                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
                                   isChecked
-                                    ? 'border-sky-400 bg-sky-400 text-[#0B0D11]'
-                                    : 'border-white/20 bg-black/40'
+                                    ? 'border-[#D94826] bg-[#D94826] text-white'
+                                    : 'border-[#141311]/25 bg-[#F5F2EB]'
                                 }`}
                               >
                                 {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
                               </span>
-                              <span className="text-xs font-bold text-white">{term.title}</span>
+                              <span className="text-xs font-bold text-[#141311]">{term.title}</span>
                             </div>
-                            <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-slate-400">
+                            <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-[#5C5850]">
                               {term.summary}
                             </p>
                             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                              <span
-                                className="h-1.5 w-1.5 rounded-full"
-                                style={{ backgroundColor: primaryCat?.color }}
-                              />
-                              <span className="text-[10px] text-slate-500">
+                              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: primaryCat?.color }} />
+                              <span className="text-[10px] text-[#6E685E]">
                                 {term.categories.map((c) => CATEGORY_MAP[c]?.shortLabel).join(' • ')}
                               </span>
                               {hasConflict && (
-                                <span className="ml-auto inline-flex items-center gap-1 rounded bg-amber-500/20 px-1.5 py-0.5 text-[9.5px] font-semibold text-amber-200">
+                                <span className="ml-auto inline-flex items-center gap-1 rounded bg-amber-200 px-1.5 py-0.5 text-[9.5px] font-semibold text-amber-900">
                                   <AlertTriangle className="h-2.5 w-2.5" /> Clash
                                 </span>
                               )}
@@ -325,7 +307,7 @@ export default function SlopConverterDrawer({
                             type="button"
                             onClick={() => onOpenTerm(term)}
                             aria-label={`Preview ${term.title}`}
-                            className="absolute top-3 right-3 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium text-slate-400 hover:bg-white/10 hover:text-sky-300"
+                            className="absolute top-3 right-3 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold text-[#5C5850] hover:bg-[#ECE7DC] hover:text-[#141311]"
                           >
                             Preview
                           </button>
@@ -339,23 +321,21 @@ export default function SlopConverterDrawer({
           )}
         </div>
 
-        {/* Sticky Two-Way Prompt Diff Footer (Slop Converter Tab only) */}
         {activeTab === 'slop' && (
-          <div className="border-t border-white/[0.08] bg-[#131720] px-5 py-4 sm:px-6 space-y-3">
-            {/* Conflict Warning Chips */}
+          <div className="space-y-3 border-t border-[#141311]/12 bg-[#FAF8F4] px-5 py-4 sm:px-6">
             {conflicts.length > 0 && (
               <div className="space-y-1.5">
                 {conflicts.map((conflict) => (
                   <div
                     key={conflict.id}
-                    className="flex items-start gap-2 rounded-xl border border-amber-400/35 bg-amber-500/12 px-3 py-2 text-[11px] text-amber-100"
+                    className="flex items-start gap-2 rounded-lg border border-amber-700/30 bg-amber-100/80 px-3 py-2 text-[11px] text-amber-950"
                   >
-                    <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
+                    <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
                     <div>
-                      <span className="font-bold text-amber-200">
+                      <span className="font-bold">
                         Conflict Warning: {conflict.termA} ↔ {conflict.termB}
                       </span>
-                      <span className="text-amber-100/85"> — {conflict.reason}</span>
+                      <span> — {conflict.reason}</span>
                     </div>
                   </div>
                 ))}
@@ -363,16 +343,16 @@ export default function SlopConverterDrawer({
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex rounded-lg border border-white/10 bg-[#0B0D11] p-0.5">
+              <div className="inline-flex rounded-md border border-[#141311]/12 bg-[#ECE7DC] p-0.5">
                 {OUTPUT_MODES.map((m) => (
                   <button
                     key={m.id}
                     type="button"
                     onClick={() => setOutputMode(m.id)}
-                    className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${
+                    className={`rounded px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                       outputMode === m.id
-                        ? 'bg-sky-400 text-[#0B0D11]'
-                        : 'text-slate-400 hover:text-white'
+                        ? 'bg-[#141311] text-[#FAF8F4]'
+                        : 'text-[#5C5850] hover:text-[#141311]'
                     }`}
                   >
                     {m.label}
@@ -383,7 +363,7 @@ export default function SlopConverterDrawer({
                 <button
                   type="button"
                   onClick={() => onSendToTray(selectedTerms)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:border-white/25 hover:text-white transition"
+                  className="inline-flex items-center gap-1 rounded-md border border-[#141311]/20 bg-[#FAF8F4] px-2.5 py-1 text-[11px] font-medium text-[#141311] transition-colors hover:bg-[#ECE7DC]"
                 >
                   <Plus className="h-3 w-3" />
                   Add to Tray
@@ -391,28 +371,25 @@ export default function SlopConverterDrawer({
               )}
             </div>
 
-            {/* Side-by-Side Prompt Diff */}
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-5">
-              {/* Left: Before / Slop */}
-              <div className="sm:col-span-2 flex flex-col rounded-xl border border-rose-400/20 bg-rose-950/20 p-3">
-                <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-rose-300/80">
+              <div className="flex flex-col rounded-lg border border-rose-700/20 bg-rose-50 p-3 sm:col-span-2">
+                <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold text-rose-800">
                   <span>Before / Slop</span>
-                  <span className="font-mono text-rose-300/60">vague</span>
+                  <span className="font-mono opacity-75">vague</span>
                 </div>
-                <div className="flex-1 text-xs leading-relaxed text-rose-100/75 line-through decoration-rose-400/50">
+                <div className="flex-1 text-xs leading-relaxed text-rose-900/75 line-through decoration-rose-500/60">
                   &ldquo;{phrase.trim() || 'make it better'}&rdquo;
                 </div>
               </div>
 
-              {/* Right: After / Upgraded */}
-              <div className="sm:col-span-3 flex flex-col rounded-xl border border-emerald-400/25 bg-[#0B0D11] p-3">
-                <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+              <div className="flex flex-col rounded-lg border border-[#141311]/15 bg-[#141311] p-3 text-[#F5F2EB] sm:col-span-3">
+                <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold text-emerald-300">
                   <span>After / Upgraded</span>
-                  <span className="font-mono text-emerald-300/70">
+                  <span className="font-mono opacity-80">
                     {OUTPUT_MODES.find((m) => m.id === outputMode)?.label}
                   </span>
                 </div>
-                <div className="max-h-28 overflow-y-auto whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-slate-100">
+                <div className="max-h-28 overflow-y-auto whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-[#F5F2EB]">
                   {upgradedPrompt || 'Check 2–4 upgrade cards above to generate the rewritten prompt.'}
                 </div>
               </div>
@@ -422,7 +399,7 @@ export default function SlopConverterDrawer({
               type="button"
               disabled={!upgradedPrompt}
               onClick={handleCopy}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-400 py-2.5 text-xs font-bold text-[#0B0D11] transition-colors hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D94826] py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#B9381B] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {copied ? (
                 <>
@@ -437,7 +414,7 @@ export default function SlopConverterDrawer({
               )}
             </button>
             {copyError && (
-              <p role="alert" className="text-center text-[11px] text-amber-300">{copyError}</p>
+              <p role="alert" className="text-center text-[11px] text-[#B9381B]">{copyError}</p>
             )}
           </div>
         )}

@@ -71,19 +71,19 @@ export default function BeforeAfterSlider({
 
       {/* Divider line */}
       <div
-        className="pointer-events-none absolute top-0 bottom-0 z-20 w-[2px] -translate-x-1/2 bg-white/80 shadow-[0_0_16px_rgba(56,189,248,0.65)]"
+        className="pointer-events-none absolute top-0 bottom-0 z-20 w-[2px] -translate-x-1/2 bg-[#FAF8F4] shadow-[0_0_14px_rgba(20,19,17,0.65)]"
         style={{ left: `${split}%` }}
       >
-        <div className="absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#131720]/95 text-white shadow-xl backdrop-blur-md transition-transform duration-150">
-          <MoveHorizontal className="h-4 w-4 text-sky-300" />
+        <div className="absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#141311] bg-[#FAF8F4] text-[#141311] shadow-xl">
+          <MoveHorizontal className="h-4 w-4 text-[#D94826]" />
         </div>
       </div>
 
       {/* Corner Badges */}
-      <div className="pointer-events-none absolute top-3 left-3 z-10 rounded-full border border-white/10 bg-black/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-300 backdrop-blur-md">
+      <div className="pointer-events-none absolute top-3 left-3 z-10 rounded border border-white/15 bg-[#141311]/85 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#F5F2EB] backdrop-blur-sm">
         {beforeLabel}
       </div>
-      <div className="pointer-events-none absolute top-3 right-3 z-10 rounded-full border border-sky-400/30 bg-sky-500/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-sky-200 backdrop-blur-md">
+      <div className="pointer-events-none absolute top-3 right-3 z-10 rounded border border-[#D94826]/60 bg-[#D94826] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white">
         {afterLabel}
       </div>
     </div>

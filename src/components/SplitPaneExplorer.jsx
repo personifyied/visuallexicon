@@ -21,13 +21,12 @@ export default function SplitPaneExplorer({
   usageCounts = {},
   onTrackUsage,
 }) {
-  const [groupBy, setGroupBy] = useState('popular'); // 'popular' | 'intent' | 'domain'
+  const [groupBy, setGroupBy] = useState('popular');
   const [selectedGroup, setSelectedGroup] = useState('all');
   const [activeId, setActiveId] = useState(null);
   const [snippetTab, setSnippetTab] = useState('imageGen');
   const [copied, setCopied] = useState(false);
 
-  // Filter + sort list calmly
   const sortedList = useMemo(() => {
     let list = [...terms];
     if (groupBy === 'intent' && selectedGroup !== 'all') {
@@ -65,7 +64,6 @@ export default function SplitPaneExplorer({
     setCopied(false);
   }, [activeTerm?.id, snippetTab]);
 
-  // Arrow-key navigation through the calm left list
   useEffect(() => {
     const handleKey = (e) => {
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
@@ -112,12 +110,11 @@ export default function SplitPaneExplorer({
 
   return (
     <div className="mx-auto flex h-full w-full max-w-[1440px] flex-col lg:flex-row lg:overflow-hidden">
-      {/* Left Calm Navigation Rail */}
-      <aside className="flex w-full shrink-0 flex-col border-b border-white/[0.08] bg-[#0E1118]/70 lg:w-[340px] lg:border-b-0 lg:border-r">
-        {/* Grouping + Sort Controls */}
-        <div className="space-y-2.5 border-b border-white/[0.06] p-3.5">
+      {/* Left Drafting Index Rail */}
+      <aside className="flex w-full shrink-0 flex-col border-b border-[#141311]/12 bg-[#FAF8F4] lg:w-[340px] lg:border-b-0 lg:border-r">
+        <div className="space-y-2.5 border-b border-[#141311]/10 p-3.5">
           <div className="flex items-center justify-between gap-2">
-            <div className="inline-flex rounded-lg border border-white/[0.08] bg-[#131720] p-0.5 text-[11px]">
+            <div className="inline-flex rounded-lg border border-[#141311]/12 bg-[#ECE7DC] p-0.5 text-[11px]">
               {[
                 { id: 'popular', label: 'Top' },
                 { id: 'intent', label: 'By Intent' },
@@ -130,10 +127,10 @@ export default function SplitPaneExplorer({
                     setGroupBy(g.id);
                     setSelectedGroup('all');
                   }}
-                  className={`rounded-md px-2.5 py-1 font-semibold transition ${
+                  className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
                     groupBy === g.id
-                      ? 'bg-white text-[#0B0D11]'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#141311] text-[#FAF8F4]'
+                      : 'text-[#5C5850] hover:text-[#141311]'
                   }`}
                 >
                   {g.label}
@@ -142,12 +139,12 @@ export default function SplitPaneExplorer({
             </div>
 
             <div className="flex items-center gap-1">
-              <ArrowUpDown className="h-3 w-3 text-slate-500" />
+              <ArrowUpDown className="h-3 w-3 text-[#6E685E]" />
               <select
                 value={sortMode}
                 onChange={(e) => onChangeSortMode(e.target.value)}
                 aria-label="Sort terms"
-                className="rounded-lg border border-white/[0.08] bg-[#131720] px-2 py-1 text-[11px] font-medium text-slate-300 outline-none focus:border-sky-400/50"
+                className="rounded-lg border border-[#141311]/15 bg-[#FAF8F4] px-2 py-1 text-[11px] font-medium text-[#141311] outline-none focus:border-[#D94826]"
               >
                 <option value="popular">Curated Rank</option>
                 <option value="used">Most Used</option>
@@ -162,10 +159,10 @@ export default function SplitPaneExplorer({
               <button
                 type="button"
                 onClick={() => setSelectedGroup('all')}
-                className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium transition ${
+                className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium transition-colors ${
                   selectedGroup === 'all'
-                    ? 'border-white/30 bg-white text-[#0B0D11]'
-                    : 'border-white/10 bg-[#131720] text-slate-400 hover:text-white'
+                    ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                    : 'border-[#141311]/15 bg-[#FAF8F4] text-[#5C5850] hover:text-[#141311]'
                 }`}
               >
                 All
@@ -175,10 +172,10 @@ export default function SplitPaneExplorer({
                   key={h.id}
                   type="button"
                   onClick={() => setSelectedGroup(h.id)}
-                  className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium transition ${
+                  className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium transition-colors ${
                     selectedGroup === h.id
-                      ? 'border-violet-400/50 bg-violet-500/20 text-violet-200'
-                      : 'border-white/10 bg-[#131720] text-slate-400 hover:text-white'
+                      ? 'border-[#D94826] bg-[#D94826] text-white'
+                      : 'border-[#141311]/15 bg-[#FAF8F4] text-[#5C5850] hover:text-[#141311]'
                   }`}
                 >
                   {h.label}
@@ -192,10 +189,10 @@ export default function SplitPaneExplorer({
               <button
                 type="button"
                 onClick={() => setSelectedGroup('all')}
-                className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium transition ${
+                className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium transition-colors ${
                   selectedGroup === 'all'
-                    ? 'border-white/30 bg-white text-[#0B0D11]'
-                    : 'border-white/10 bg-[#131720] text-slate-400 hover:text-white'
+                    ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                    : 'border-[#141311]/15 bg-[#FAF8F4] text-[#5C5850] hover:text-[#141311]'
                 }`}
               >
                 All
@@ -205,11 +202,11 @@ export default function SplitPaneExplorer({
                   key={c.id}
                   type="button"
                   onClick={() => setSelectedGroup(c.id)}
-                  className="rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium transition"
+                  className="rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium transition-colors"
                   style={
                     selectedGroup === c.id
-                      ? { backgroundColor: c.bg, borderColor: c.color, color: c.color }
-                      : { backgroundColor: '#131720', borderColor: 'rgba(255,255,255,0.08)', color: '#94a3b8' }
+                      ? { backgroundColor: c.color, borderColor: c.color, color: '#FAF8F4' }
+                      : { backgroundColor: '#FAF8F4', borderColor: 'rgba(20,19,17,0.14)', color: '#5C5850' }
                   }
                 >
                   {c.shortLabel.split(' ')[0]}
@@ -219,14 +216,13 @@ export default function SplitPaneExplorer({
           )}
         </div>
 
-        {/* Calm Scrollable Term List */}
         <div className="max-h-72 overflow-y-auto p-2 lg:max-h-none lg:flex-1">
           {sortedList.length === 0 ? (
-            <div className="p-6 text-center text-xs text-slate-500">
+            <div className="p-6 text-center text-xs text-[#6E685E]">
               No terms match this filter.
             </div>
           ) : (
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {sortedList.map((term, idx) => {
                 const isActive = activeTerm?.id === term.id;
                 const primaryCat = CATEGORY_MAP[term.categories[0]];
@@ -237,46 +233,46 @@ export default function SplitPaneExplorer({
                     key={term.id}
                     type="button"
                     onClick={() => handleSelectTerm(term)}
-                    className={`group flex w-full items-start justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition ${
+                    className={`group flex w-full items-start justify-between gap-2 rounded-md border px-3 py-2.5 text-left transition-colors ${
                       isActive
-                        ? 'border-sky-400/40 bg-[#171d2a] shadow-[inset_2px_0_0_#38BDF8]'
-                        : 'border-transparent hover:border-white/[0.06] hover:bg-white/[0.03]'
+                        ? 'border-[#141311]/18 bg-[#ECE7DC] shadow-[inset_3px_0_0_#D94826]'
+                        : 'border-transparent hover:bg-[#F5F2EB]'
                     }`}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span
-                          className="h-2 w-2 shrink-0 rounded-full"
+                          className="h-1.5 w-1.5 shrink-0 rounded-full"
                           style={{ backgroundColor: primaryCat?.color }}
                         />
                         <span
                           className={`truncate text-xs font-semibold ${
-                            isActive ? 'text-white' : 'text-slate-200 group-hover:text-white'
+                            isActive ? 'text-[#141311]' : 'text-[#322F2B] group-hover:text-[#141311]'
                           }`}
                         >
                           {term.title}
                         </span>
                       </div>
-                      <div className="mt-0.5 truncate pl-4 text-[10.5px] text-slate-500">
+                      <div className="mt-0.5 truncate pl-3.5 text-[10.5px] text-[#6E685E]">
                         Replaces: &ldquo;{term.replaces}&rdquo;
                       </div>
                     </div>
 
                     <div className="flex shrink-0 flex-col items-end gap-1">
-                      <span className="inline-flex items-center gap-0.5 rounded bg-white/[0.04] px-1.5 py-0.5 font-mono text-[9.5px] text-slate-400">
+                      <span className="inline-flex items-center gap-0.5 rounded border border-[#141311]/10 bg-[#FAF8F4] px-1.5 py-0.5 font-mono text-[9.5px] text-[#5C5850]">
                         {sortMode === 'used' && myViews > 0 ? (
                           <>{myViews}×</>
                         ) : (
                           <>
                             {idx < 5 && sortMode === 'popular' && (
-                              <TrendingUp className="h-2.5 w-2.5 text-sky-400" />
+                              <TrendingUp className="h-2.5 w-2.5 text-[#D94826]" />
                             )}
                             {term.popularity || 75}
                           </>
                         )}
                       </span>
                       {inTray && (
-                        <span className="text-[9.5px] font-semibold text-sky-400">In tray</span>
+                        <span className="text-[9.5px] font-semibold text-[#D94826]">In tray</span>
                       )}
                     </div>
                   </button>
@@ -285,22 +281,21 @@ export default function SplitPaneExplorer({
             </div>
           )}
         </div>
-        <div className="hidden border-t border-white/[0.06] px-3.5 py-2 text-[10px] text-slate-500 lg:block">
-          Tip: Use <kbd className="rounded border border-white/15 bg-white/5 px-1">↑</kbd>{' '}
-          <kbd className="rounded border border-white/15 bg-white/5 px-1">↓</kbd> arrow keys to browse smoothly.
+        <div className="hidden border-t border-[#141311]/10 px-3.5 py-2 text-[10px] text-[#6E685E] lg:block">
+          Use <kbd className="rounded border border-[#141311]/20 bg-[#ECE7DC] px-1 font-mono">↑</kbd>{' '}
+          <kbd className="rounded border border-[#141311]/20 bg-[#ECE7DC] px-1 font-mono">↓</kbd> to step through terms.
         </div>
       </aside>
 
-      {/* Right Calm Preview Stage */}
-      <section className="flex-1 overflow-y-auto px-5 py-6 pb-28 sm:px-8 lg:px-10">
+      {/* Right Specimen Stage */}
+      <section className="flex-1 overflow-y-auto px-5 py-7 pb-28 sm:px-8 lg:px-12">
         {!activeTerm ? (
-          <div className="flex h-64 items-center justify-center text-sm text-slate-400">
+          <div className="flex h-64 items-center justify-center text-sm text-[#5C5850]">
             Select a term on the left to inspect its Before/After comparison.
           </div>
         ) : (
           <div className="mx-auto max-w-3xl space-y-6">
-            {/* Title & Actions */}
-            <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#141311]/12 pb-5">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {activeTerm.categories.map((catId) => {
@@ -308,7 +303,7 @@ export default function SplitPaneExplorer({
                     return (
                       <span
                         key={catId}
-                        className="rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold"
+                        className="rounded px-2 py-0.5 text-[10.5px] font-semibold"
                         style={{
                           backgroundColor: cat?.bg,
                           color: cat?.color,
@@ -319,15 +314,14 @@ export default function SplitPaneExplorer({
                       </span>
                     );
                   })}
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10.5px] font-mono text-slate-300">
-                    <TrendingUp className="h-3 w-3 text-sky-400" />
+                  <span className="inline-flex items-center gap-1 rounded border border-[#141311]/15 bg-[#ECE7DC] px-2 py-0.5 font-mono text-[10.5px] text-[#5C5850]">
                     Curated rank {activeTerm.popularity || 75}
                   </span>
                 </div>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <h2 className="font-serif text-4xl font-normal tracking-tight text-[#141311] sm:text-5xl">
                   {activeTerm.title}
                 </h2>
-                <p className="max-w-2xl text-sm leading-relaxed text-slate-300">
+                <p className="max-w-2xl text-sm leading-relaxed text-[#4A463F]">
                   {activeTerm.summary}
                 </p>
               </div>
@@ -335,10 +329,10 @@ export default function SplitPaneExplorer({
               <button
                 type="button"
                 onClick={() => onToggleTray(activeTerm)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-bold transition ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-bold transition-colors ${
                   selectedTermIds.includes(activeTerm.id)
-                    ? 'border-sky-300/60 bg-sky-400 text-[#0B0D11]'
-                    : 'border-white/15 bg-[#131720] text-white hover:border-sky-400/50 hover:bg-sky-500/15'
+                    ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                    : 'border-[#141311]/25 bg-[#FAF8F4] text-[#141311] hover:border-[#D94826] hover:bg-[#D94826] hover:text-white'
                 }`}
               >
                 {selectedTermIds.includes(activeTerm.id) ? (
@@ -353,25 +347,25 @@ export default function SplitPaneExplorer({
               </button>
             </div>
 
-            {/* Big Interactive Before/After Slider */}
-            <BeforeAfterSlider
-              heightClass="h-72 sm:h-80 lg:h-[360px]"
-              beforeContent={<TermVisualDemo term={activeTerm} variant="before" />}
-              afterContent={<TermVisualDemo term={activeTerm} variant="after" />}
-            />
+            {/* Framed Gallery Before/After Slider */}
+            <div className="rounded-xl border border-[#141311]/15 bg-[#FAF8F4] p-2 shadow-[0_14px_34px_-18px_rgba(20,19,17,0.35)]">
+              <BeforeAfterSlider
+                heightClass="h-72 sm:h-80 lg:h-[360px]"
+                beforeContent={<TermVisualDemo term={activeTerm} variant="before" />}
+                afterContent={<TermVisualDemo term={activeTerm} variant="after" />}
+              />
+            </div>
 
             {/* Replaces Badge + Conflict Note */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2 rounded-lg border border-amber-400/25 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                  Replaces:
-                </span>
+              <div className="inline-flex items-center gap-2 rounded-md border border-[#D94826]/30 bg-[#D94826]/8 px-3 py-1.5 text-xs text-[#8C2812]">
+                <span className="font-semibold">Replaces:</span>
                 <span>&ldquo;{activeTerm.replaces}&rdquo;</span>
               </div>
 
               {activeTerm.conflictsWith?.length > 0 && (
-                <div className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-slate-300">
-                  <AlertTriangle className="h-3.5 w-3.5 text-amber-300" />
+                <div className="inline-flex items-center gap-1.5 rounded-md border border-amber-700/25 bg-amber-100/70 px-3 py-1.5 text-[11px] text-amber-900">
+                  <AlertTriangle className="h-3.5 w-3.5 text-amber-700" />
                   <span>
                     Clashes with:{' '}
                     {activeTerm.conflictsWith
@@ -383,18 +377,18 @@ export default function SplitPaneExplorer({
             </div>
 
             {/* Tabbed Copyable Prompt Snippets */}
-            <div className="space-y-3 rounded-2xl border border-white/[0.08] bg-[#131720] p-4 sm:p-5">
+            <div className="space-y-3 rounded-xl border border-[#141311]/12 bg-[#FAF8F4] p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex rounded-lg border border-white/10 bg-[#0B0D11] p-0.5">
+                <div className="inline-flex rounded-lg border border-[#141311]/12 bg-[#ECE7DC] p-0.5">
                   {SNIPPET_TABS.map((tab) => (
                     <button
                       key={tab.id}
                       type="button"
                       onClick={() => setSnippetTab(tab.id)}
-                      className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                      className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                         snippetTab === tab.id
-                          ? 'bg-sky-400 text-[#0B0D11]'
-                          : 'text-slate-400 hover:text-white'
+                          ? 'bg-[#141311] text-[#FAF8F4]'
+                          : 'text-[#5C5850] hover:text-[#141311]'
                       }`}
                     >
                       {tab.label}
@@ -404,23 +398,22 @@ export default function SplitPaneExplorer({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-500/15 hover:text-sky-200"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#141311]/20 bg-[#FAF8F4] px-3 py-1.5 text-xs font-semibold text-[#141311] transition-colors hover:border-[#141311] hover:bg-[#ECE7DC]"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
                   {copied ? 'Copied!' : 'Copy Snippet'}
                 </button>
               </div>
-              <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl border border-white/[0.06] bg-[#0B0D11] p-4 font-mono text-xs leading-relaxed text-slate-200">
+              <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg border border-[#141311]/10 bg-[#141311] p-4 font-mono text-xs leading-relaxed text-[#F5F2EB]">
                 {activeTerm.prompts?.[snippetTab] || activeTerm.summary}
               </pre>
             </div>
 
-            {/* Related Terms */}
             {related.length > 0 && (
               <div className="space-y-2">
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#5C5850]">
                   <Link2 className="h-3.5 w-3.5" />
-                  Related Terms
+                  Related terms
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {related.map((rel) => {
@@ -430,7 +423,7 @@ export default function SplitPaneExplorer({
                         key={rel.id}
                         type="button"
                         onClick={() => handleSelectTerm(rel)}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-500/10 hover:text-white"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#141311]/15 bg-[#FAF8F4] px-3 py-1 text-xs font-medium text-[#141311] transition-colors hover:border-[#141311] hover:bg-[#ECE7DC]"
                       >
                         <span
                           className="h-1.5 w-1.5 rounded-full"

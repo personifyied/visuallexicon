@@ -3,10 +3,10 @@ export const CATEGORIES = [
     id: 'web-design',
     label: 'Web Design',
     shortLabel: 'Web Design',
-    color: '#38BDF8', // sky-400
-    glow: 'rgba(56, 189, 248, 0.35)',
-    bg: 'rgba(56, 189, 248, 0.12)',
-    border: 'rgba(56, 189, 248, 0.35)',
+    color: '#1D4ED8', // cobalt ink
+    glow: 'rgba(29, 78, 216, 0.16)',
+    bg: 'rgba(29, 78, 216, 0.08)',
+    border: 'rgba(29, 78, 216, 0.28)',
     description: 'Layouts, hierarchy, surfaces, and structural web UI patterns.',
     intentPrompt: 'Make it look modern, uncluttered, organized, or premium',
   },
@@ -14,10 +14,10 @@ export const CATEGORIES = [
     id: 'app-design',
     label: 'App Design',
     shortLabel: 'App Design',
-    color: '#34D399', // emerald-400
-    glow: 'rgba(52, 211, 153, 0.35)',
-    bg: 'rgba(52, 211, 153, 0.12)',
-    border: 'rgba(52, 211, 153, 0.35)',
+    color: '#047857', // forest ink
+    glow: 'rgba(4, 120, 87, 0.16)',
+    bg: 'rgba(4, 120, 87, 0.08)',
+    border: 'rgba(4, 120, 87, 0.28)',
     description: 'Mobile ergonomics, touch controls, feedback, and navigation patterns.',
     intentPrompt: 'Make it easier to use on mobile, less clunky, and app-native',
   },
@@ -25,10 +25,10 @@ export const CATEGORIES = [
     id: 'animations',
     label: 'Animations',
     shortLabel: 'Animations',
-    color: '#A78BFA', // violet-400
-    glow: 'rgba(167, 139, 250, 0.35)',
-    bg: 'rgba(167, 139, 250, 0.12)',
-    border: 'rgba(167, 139, 250, 0.35)',
+    color: '#6D28D9', // plum ink
+    glow: 'rgba(109, 40, 217, 0.16)',
+    bg: 'rgba(109, 40, 217, 0.08)',
+    border: 'rgba(109, 40, 217, 0.28)',
     description: 'Motion curves, physics, transitions, and scroll-driven polish.',
     intentPrompt: 'Fix stiff motion, make it smoother, add polish and life',
   },
@@ -36,10 +36,10 @@ export const CATEGORIES = [
     id: 'games',
     label: 'Games & Feel',
     shortLabel: 'Games & Feel',
-    color: '#FB923C', // orange-400
-    glow: 'rgba(251, 146, 60, 0.35)',
-    bg: 'rgba(251, 146, 60, 0.12)',
-    border: 'rgba(251, 146, 60, 0.35)',
+    color: '#C2410C', // vermilion ink
+    glow: 'rgba(194, 65, 12, 0.16)',
+    bg: 'rgba(194, 65, 12, 0.08)',
+    border: 'rgba(194, 65, 12, 0.28)',
     description: 'Game feel "juice", combat responsiveness, shaders, and stylized art.',
     intentPrompt: 'Make it feel punchy, tactile, heavy, or give it a distinct art style',
   },
@@ -47,10 +47,10 @@ export const CATEGORIES = [
     id: 'graphics',
     label: 'Graphics & Type',
     shortLabel: 'Graphics & Type',
-    color: '#F472B6', // pink-400
-    glow: 'rgba(244, 114, 182, 0.35)',
-    bg: 'rgba(244, 114, 182, 0.12)',
-    border: 'rgba(244, 114, 182, 0.35)',
+    color: '#BE185D', // rose ink
+    glow: 'rgba(190, 24, 93, 0.16)',
+    bg: 'rgba(190, 24, 93, 0.08)',
+    border: 'rgba(190, 24, 93, 0.28)',
     description: 'Composition, color restraint, print textures, and typography craft.',
     intentPrompt: 'Make it look professional, fix the text, make the composition pop',
   },
@@ -58,10 +58,10 @@ export const CATEGORIES = [
     id: 'visuals',
     label: 'Visuals & Lighting',
     shortLabel: 'Visuals & Lighting',
-    color: '#FACC15', // yellow-400
-    glow: 'rgba(250, 204, 21, 0.35)',
-    bg: 'rgba(250, 204, 21, 0.12)',
-    border: 'rgba(250, 204, 21, 0.35)',
+    color: '#A16207', // ochre ink
+    glow: 'rgba(161, 98, 7, 0.16)',
+    bg: 'rgba(161, 98, 7, 0.08)',
+    border: 'rgba(161, 98, 7, 0.28)',
     description: 'Physically based lighting, depth, camera optics, and atmosphere.',
     intentPrompt: 'Make it photorealistic, cinematic, and less flat or CGI',
   },
@@ -75,7 +75,7 @@ export const INTENT_HUBS = [
     label: 'Make it better',
     shortLabel: '"Make it better"',
     triggers: ['make it better', 'better', 'cleaner', 'clean', 'professional', 'cluttered', 'organized', 'polish'],
-    color: '#22D3EE',
+    color: '#0F766E',
     description: 'Structure, hierarchy, breathing room, and clarity upgrades.',
   },
   {
@@ -83,7 +83,7 @@ export const INTENT_HUBS = [
     label: 'Make it modern',
     shortLabel: '"Make it modern"',
     triggers: ['modern', 'sleek', 'premium', 'cool', 'fresh', 'stylish', 'translucent'],
-    color: '#818CF8',
+    color: '#4338CA',
     description: 'Contemporary surfaces, physics, depth, and clean editorial structure.',
   },
   {
@@ -91,7 +91,7 @@ export const INTENT_HUBS = [
     label: 'Looks flat',
     shortLabel: '"Looks flat"',
     triggers: ['looks flat', 'flat', 'boring', 'depth', 'fake', 'cgi', 'floating', 'bland'],
-    color: '#F59E0B',
+    color: '#B45309',
     description: 'Add parallax, contact shadows, rim highlights, and layered elevation.',
   },
   {
@@ -99,7 +99,7 @@ export const INTENT_HUBS = [
     label: 'Feels stiff',
     shortLabel: '"Feels stiff"',
     triggers: ['feels stiff', 'stiff', 'robotic', 'rigid', 'smooth', 'clunky', 'unresponsive', 'unfair', 'sudden'],
-    color: '#C084FC',
+    color: '#7E22CE',
     description: 'Replace linear cuts with springs, anticipation, easing, and input forgiveness.',
   },
   {
@@ -107,7 +107,7 @@ export const INTENT_HUBS = [
     label: 'Make it pop',
     shortLabel: '"Make it pop"',
     triggers: ['make it pop', 'pop', 'stand out', 'punchy', 'impact', 'heavy', 'cinematic', 'atmospheric', 'movie'],
-    color: '#FB7185',
+    color: '#BE123C',
     description: 'Contrast, focal lighting, impact feedback, and bold graphic presence.',
   },
 ];

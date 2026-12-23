@@ -210,26 +210,26 @@ export default function App() {
 
   return (
     <div
-      className={`flex flex-col bg-[#0B0D11] text-slate-100 ${
+      className={`drafting-paper flex flex-col text-[#141311] ${
         isFullHeightView ? 'h-screen overflow-hidden' : 'min-h-screen'
       }`}
     >
       {/* Sticky Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#0B0D11]/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-[#141311]/12 bg-[#FAF8F4]/95 backdrop-blur-md">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           {/* Brand */}
           <div className="flex shrink-0 items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-sky-400/40 bg-[#131720]">
-              <span className="h-2.5 w-2.5 rounded-sm bg-sky-400 rotate-45" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[#141311] bg-[#141311]">
+              <span className="h-2.5 w-2.5 rotate-45 bg-[#D94826]" />
             </div>
             <div className="leading-tight">
               <div className="flex items-center gap-2">
-                <h1 className="font-display text-sm font-bold tracking-tight text-white">Lexicon</h1>
-                <span className="hidden rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-400 sm:inline">
+                <h1 className="font-serif text-xl font-normal tracking-tight text-[#141311]">Lexicon</h1>
+                <span className="hidden rounded border border-[#141311]/15 bg-[#ECE7DC] px-1.5 py-0.5 font-mono text-[10px] text-[#5C5850] sm:inline">
                   {termsData.length} terms
                 </span>
               </div>
-              <p className="hidden text-[10px] text-slate-500 md:block">
+              <p className="hidden text-[10px] text-[#6E685E] md:block">
                 Visual Prompting Dictionary &amp; Slop Converter
               </p>
             </div>
@@ -238,7 +238,7 @@ export default function App() {
           {/* View Mode Switcher */}
           <nav
             aria-label="View mode"
-            className="order-3 flex w-full items-center justify-center overflow-x-auto rounded-xl border border-white/[0.08] bg-[#131720] p-1 sm:order-2 sm:w-auto"
+            className="order-3 flex w-full items-center justify-center overflow-x-auto rounded-lg border border-[#141311]/12 bg-[#ECE7DC] p-1 sm:order-2 sm:w-auto"
           >
             {VIEW_MODES.map(({ id, label, icon: Icon }) => {
               const active = viewMode === id;
@@ -247,10 +247,10 @@ export default function App() {
                   key={id}
                   type="button"
                   onClick={() => setViewMode(id)}
-                  className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition sm:px-3 ${
+                  className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3 ${
                     active
-                      ? 'bg-white text-[#0B0D11] shadow-sm'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#141311] text-[#FAF8F4]'
+                      : 'text-[#5C5850] hover:text-[#141311]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -263,20 +263,20 @@ export default function App() {
           {/* Search + Action Drawers */}
           <div className="order-2 flex items-center gap-2 sm:order-3">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6E685E]" />
               <input
                 type="search"
                 aria-label="Search visual terms or vague phrases"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search terms..."
-                className="w-36 rounded-xl border border-white/[0.08] bg-[#131720] py-1.5 pl-8 pr-7 text-xs text-slate-200 placeholder-slate-500 outline-none transition-colors focus:border-sky-400/50 focus:ring-2 focus:ring-sky-500/15 sm:w-48"
+                className="w-36 rounded-lg border border-[#141311]/15 bg-[#FAF8F4] py-1.5 pl-8 pr-7 text-xs text-[#141311] placeholder-[#7C766C] outline-none transition-colors focus:border-[#D94826] sm:w-48"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[#6E685E] hover:text-[#141311]"
                   aria-label="Clear search"
                 >
                   <X className="h-3.5 w-3.5" />
@@ -290,9 +290,9 @@ export default function App() {
                 setDrawerTab('reverse');
                 setSlopOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#131720] px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#141311]/20 bg-[#FAF8F4] px-3 py-1.5 text-xs font-semibold text-[#141311] transition-colors hover:border-[#141311] hover:bg-[#ECE7DC]"
             >
-              <ScanSearch className="h-3.5 w-3.5 text-sky-400" />
+              <ScanSearch className="h-3.5 w-3.5 text-[#D94826]" />
               <span className="hidden sm:inline">Reverse Lookup</span>
             </button>
 
@@ -303,23 +303,23 @@ export default function App() {
                 setDrawerTab('slop');
                 setSlopOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-400 px-3 py-1.5 text-xs font-bold text-[#0B0D11] transition-colors hover:bg-sky-300"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#D94826] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#B9381B]"
             >
               <Wand2 className="h-3.5 w-3.5" />
-              <span className="hidden xs:inline sm:inline">Slop Converter</span>
+              <span className="hidden sm:inline">Slop Converter</span>
             </button>
           </div>
         </div>
 
         {/* Category Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto border-t border-white/[0.06] px-4 py-2 sm:px-6">
+        <div className="flex items-center gap-1.5 overflow-x-auto border-t border-[#141311]/10 bg-[#F5F2EB]/85 px-4 py-2 sm:px-6">
           <button
             type="button"
             onClick={() => setActiveCategory('all')}
-            className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-semibold transition ${
+            className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
               activeCategory === 'all'
-                ? 'border-white/30 bg-white text-[#0B0D11]'
-                : 'border-white/[0.08] bg-[#131720] text-slate-400 hover:border-white/20 hover:text-white'
+                ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                : 'border-[#141311]/15 bg-[#FAF8F4] text-[#5C5850] hover:border-[#141311]/40 hover:text-[#141311]'
             }`}
           >
             All ({termsData.length})
@@ -332,25 +332,23 @@ export default function App() {
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(active ? 'all' : cat.id)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors"
                 style={
                   active
                     ? {
-                        backgroundColor: cat.bg,
+                        backgroundColor: cat.color,
                         borderColor: cat.color,
-                        color: cat.color,
-                        boxShadow: `0 0 16px -6px ${cat.color}`,
+                        color: '#FAF8F4',
                       }
                     : {
-                        backgroundColor: '#131720',
-                        borderColor: 'rgba(255,255,255,0.08)',
-                        color: '#94a3b8',
+                        backgroundColor: '#FAF8F4',
+                        borderColor: 'rgba(20,19,17,0.14)',
+                        color: '#4A463F',
                       }
                 }
               >
-                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: cat.color }} />
                 <span>{cat.shortLabel}</span>
-                <span className="font-mono text-[10px] opacity-65">{count}</span>
+                <span className="font-mono text-[10px] opacity-75">{count}</span>
               </button>
             );
           })}

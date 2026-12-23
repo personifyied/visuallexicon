@@ -630,14 +630,14 @@ export default function KnowledgeGraph({
                   />
                   <circle
                     r={r}
-                    fill="#131720"
+                    fill="#FAF8F4"
                     stroke={node.color}
                     strokeWidth={node.isExpanded ? 3.2 : isHovered ? 2.8 : 2}
                   />
                   <text
                     y={-2}
                     textAnchor="middle"
-                    fill="#F8FAFC"
+                    fill="#141311"
                     fontSize="12.5"
                     fontWeight="700"
                     className="pointer-events-none"
@@ -688,11 +688,10 @@ export default function KnowledgeGraph({
                     width={136}
                     height={42}
                     rx={21}
-                    fill={node.isExpanded ? '#241a38' : '#161321'}
+                    fill={node.isExpanded ? '#ECE7DC' : '#FAF8F4'}
                     stroke={node.color}
-                    strokeWidth={node.isExpanded || isHovered ? 2.4 : 1.4}
+                    strokeWidth={node.isExpanded || isHovered ? 2.4 : 1.5}
                     strokeDasharray={node.isExpanded ? undefined : '4 3'}
-                    filter={node.isExpanded || isHovered ? 'url(#nodeGlow)' : undefined}
                   />
                   <text
                     y={-1}
@@ -707,7 +706,7 @@ export default function KnowledgeGraph({
                   <text
                     y={13}
                     textAnchor="middle"
-                    fill="#94A3B8"
+                    fill="#5C5850"
                     fontSize="9.5"
                     fontWeight="500"
                     className="pointer-events-none"
@@ -744,16 +743,15 @@ export default function KnowledgeGraph({
                 )}
                 <circle
                   r={isHovered ? r + 3 : r}
-                  fill={isSelected ? node.color : '#131720'}
-                  stroke={isSelected ? '#FFFFFF' : node.color}
+                  fill={isSelected ? node.color : '#FAF8F4'}
+                  stroke={isSelected ? '#141311' : node.color}
                   strokeWidth={isHovered || isSelected ? 2.6 : 2}
-                  filter={isHovered || isSelected ? 'url(#nodeGlow)' : undefined}
                 />
                 <g transform={`translate(0, ${r + 16})`}>
                   <text
                     textAnchor="middle"
-                    fill="#0B0D11"
-                    stroke="#0B0D11"
+                    fill="#F5F2EB"
+                    stroke="#F5F2EB"
                     strokeWidth="4.5"
                     fontSize={isHovered ? '12.5' : '11'}
                     fontWeight={isHovered ? '700' : '600'}
@@ -763,7 +761,7 @@ export default function KnowledgeGraph({
                   </text>
                   <text
                     textAnchor="middle"
-                    fill={isHovered ? '#FFFFFF' : '#E2E8F0'}
+                    fill={isHovered ? '#141311' : '#322F2B'}
                     fontSize={isHovered ? '12.5' : '11'}
                     fontWeight={isHovered ? '700' : '600'}
                     className="pointer-events-none"
