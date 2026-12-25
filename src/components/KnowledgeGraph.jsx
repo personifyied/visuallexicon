@@ -1,20 +1,84 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { forceSimulation, forceLink, forceManyBody, forceCollide, forceX, forceY } from 'd3-force';
-import { ZoomIn, ZoomOut, Maximize2, Plus, Check, Sparkles, GitFork, Minimize2, X } from 'lucide-react';
+import {
+  ZoomIn,
+  ZoomOut,
+  Maximize2,
+  Plus,
+  Check,
+  Sparkles,
+  GitFork,
+  ArrowLeft,
+  X,
+} from 'lucide-react';
 import { CATEGORIES, CATEGORY_MAP, INTENT_HUBS } from '../data/categories';
 import { getIntentGroupForTerm } from '../utils/slopMatcher';
+import TermVisualDemo from './TermVisualDemo';
 
-const WIDTH = 1800;
-const HEIGHT = 1120;
-const CX = WIDTH / 2;
-const CY = HEIGHT / 2;
+const WORLD_W = 1480;
+const WORLD_H = 1040;
+const CX = WORLD_W / 2;
+const CY = WORLD_H / 2;
+
+const DOMAIN_CARD_W = 196;
+const DOMAIN_CARD_H = 142;
+const TERM_CARD_W = 152;
+const TERM_CARD_H = 114;
+
+/**
+ * Computes non-overlapping concentric orbit coordinates around (CX, CY).
+ */
+function computeOrbitPositions(items, { innerR = 250, outerR = 405, innerCap = 10 } = {}) {
+  const n = items.length;
+  if (n === 0) return [];
+  if (n <= innerCap) {
+    const r = Math.max(innerR, n * 31);
+    return items.map((item, idx) => {
+      const angle = (idx / n) * Math.PI * 2 - Math.PI / 2;
+      return { item, x: CX + Math.cos(angle) * r, y: CY + Math.sin(angle) * r };
+    });
+  }
+
+  const innerCount = Math.min(innerCap, Math.ceil(n * 0.42));
+  const outerCount = n - innerCount;
+  const positions = [];
+
+  for (let i = 0; i < innerCount; i++) {
+    const angle = (i / innerCount) * Math.PI * 2 - Math.PI / 2;
+    positions.push({
+      item: items[i],
+      x: CX + Math.cos(angle) * innerR,
+      y: CY + Math.sin(angle) * innerR,
+    });
+  }
+  for (let i = 0; i < outerCount; i++) {
+    const angle = (i / outerCount) * Math.PI * 2 - Math.PI / 2 + Math.PI / outerCount;
+    positions.push({
+      item: items[innerCount + i],
+      x: CX + Math.cos(angle) * outerR,
+      y: CY + Math.sin(angle) * outerR,
+    });
+  }
+  return positions;
+}
+
+/**
+ * Curved quadratic SVG path between two points.
+ */
+function curvedPath(x1, y1, x2, y2, bend = 0.08) {
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const cx = mx - dy * bend;
+  const cy = my + dx * bend;
+  return `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
+}
 
 export default function KnowledgeGraph({
   terms,
   activeCategory,
   onSelectCategory,
   onOpenTerm,
-  onOpenSlopWithPhrase,
   selectedTermIds,
   onToggleTrayTerm,
   searchQuery = '',
@@ -23,69 +87,47 @@ export default function KnowledgeGraph({
   onClearSpotlight = null,
 }) {
   const containerRef = useRef(null);
-  const [nodes, setNodes] = useState([]);
-  const [links, setLinks] = useState([]);
+  const [focusedCatId, setFocusedCatId] = useState(
+    activeCategory && activeCategory !== 'all' ? activeCategory : null
+  );
+  const [intentFilterId, setIntentFilterId] = useState('all');
+  const [bridgesOnly, setBridgesOnly] = useState(false);
   const [hoveredId, setHoveredId] = useState(null);
-  const [expandedHubIds, setExpandedHubIds] = useState(() => new Set());
-  const [overlapOnly, setOverlapOnly] = useState(false);
   const [transform, setTransform] = useState({ x: 0, y: 0, k: 0.9 });
 
-  const simRef = useRef(null);
-  const nodePosCacheRef = useRef(new Map());
-  const dragStateRef = useRef({
-    mode: null,
-    nodeId: null,
+  const panStateRef = useRef({
+    active: false,
     startX: 0,
     startY: 0,
     origX: 0,
     origY: 0,
-    moved: false,
   });
 
-  // Precompute hub home positions so each domain & intent has its own spacious screen region
-  const hubHomePositions = useMemo(() => {
-    const map = new Map();
-    CATEGORIES.forEach((cat, idx) => {
-      const angle = (idx / CATEGORIES.length) * Math.PI * 2 - Math.PI / 2;
-      map.set(`hub-${cat.id}`, {
-        x: CX + Math.cos(angle) * 390,
-        y: CY + Math.sin(angle) * 300,
-      });
-    });
-    INTENT_HUBS.forEach((intent, idx) => {
-      const angle = (idx / INTENT_HUBS.length) * Math.PI * 2 - Math.PI / 2 + 0.31;
-      map.set(intent.id, {
-        x: CX + Math.cos(angle) * 155,
-        y: CY + Math.sin(angle) * 120,
-      });
-    });
-    return map;
-  }, []);
+  // Sync external category filter if user clicks a domain filter outside the graph
+  useEffect(() => {
+    if (activeCategory && activeCategory !== 'all') {
+      setFocusedCatId(activeCategory);
+      setBridgesOnly(false);
+    }
+  }, [activeCategory]);
 
-  // Precompute term -> primary intent hub
+  // Precompute term -> intent group
   const termIntentMap = useMemo(() => {
     const map = new Map();
     terms.forEach((t) => map.set(t.id, getIntentGroupForTerm(t).id));
     return map;
   }, [terms]);
 
-  // Precompute hub term counts
-  const hubCounts = useMemo(() => {
+  // Pick a vivid representative visual preview term for each domain hub
+  const domainPreviewTerm = useMemo(() => {
     const map = new Map();
-    CATEGORIES.forEach((c) => {
-      const count = terms.filter(
-        (t) => t.categories.includes(c.id) && (!overlapOnly || t.categories.length > 1)
-      ).length;
-      map.set(`hub-${c.id}`, count);
-    });
-    INTENT_HUBS.forEach((intent) => {
-      const count = terms.filter(
-        (t) => termIntentMap.get(t.id) === intent.id && (!overlapOnly || t.categories.length > 1)
-      ).length;
-      map.set(intent.id, count);
+    CATEGORIES.forEach((cat) => {
+      const catTerms = terms.filter((t) => t.categories.includes(cat.id));
+      const withImg = catTerms.find((t) => t.afterImg);
+      map.set(cat.id, withImg || catTerms[0] || null);
     });
     return map;
-  }, [terms, overlapOnly, termIntentMap]);
+  }, [terms]);
 
   const queryLower = searchQuery.trim().toLowerCase();
   const spotlightSet = useMemo(
@@ -93,240 +135,110 @@ export default function KnowledgeGraph({
     [spotlightTermIds]
   );
 
-  // Determine which Term Nodes should be bloomed right now
-  const visibleTerms = useMemo(() => {
+  // Determine mode: 'overview' (6 visual domain hubs) vs 'orbit' (focused terms)
+  const isOrbitMode =
+    Boolean(spotlightSet) ||
+    bridgesOnly ||
+    Boolean(queryLower) ||
+    Boolean(focusedCatId) ||
+    intentFilterId !== 'all';
+
+  const focusedCategory = focusedCatId ? CATEGORY_MAP[focusedCatId] : null;
+  const focusedIntent =
+    intentFilterId !== 'all' ? INTENT_HUBS.find((h) => h.id === intentFilterId) : null;
+
+  // Terms to display in orbit mode
+  const orbitTerms = useMemo(() => {
+    let list = terms;
     if (spotlightSet) {
-      return terms.filter((t) => spotlightSet.has(t.id));
+      return list.filter((t) => spotlightSet.has(t.id));
     }
-    if (overlapOnly) {
-      return terms.filter((t) => t.categories.length > 1);
+    if (bridgesOnly) {
+      list = list.filter((t) => t.categories.length > 1);
+    }
+    if (focusedCatId) {
+      list = list.filter((t) => t.categories.includes(focusedCatId));
+    }
+    if (intentFilterId !== 'all') {
+      list = list.filter((t) => termIntentMap.get(t.id) === intentFilterId);
     }
     if (queryLower) {
-      return terms.filter(
+      list = list.filter(
         (t) =>
           t.title.toLowerCase().includes(queryLower) ||
           t.summary.toLowerCase().includes(queryLower) ||
           (t.slopTriggers || []).some((tr) => tr.toLowerCase().includes(queryLower))
       );
     }
-    if (expandedHubIds.size === 0) return [];
-    return terms.filter((t) => {
-      const inCat = t.categories.some((catId) => expandedHubIds.has(`hub-${catId}`));
-      const inIntent = expandedHubIds.has(termIntentMap.get(t.id));
-      return inCat || inIntent;
+    return list;
+  }, [terms, spotlightSet, bridgesOnly, focusedCatId, intentFilterId, queryLower, termIntentMap]);
+
+  // Overview positions for the 6 domain cards
+  const domainOrbit = useMemo(() => {
+    const rx = 365;
+    const ry = 250;
+    return CATEGORIES.map((cat, idx) => {
+      const angle = (idx / CATEGORIES.length) * Math.PI * 2 - Math.PI / 2;
+      const count = terms.filter((t) => t.categories.includes(cat.id)).length;
+      return {
+        cat,
+        count,
+        previewTerm: domainPreviewTerm.get(cat.id),
+        x: CX + Math.cos(angle) * rx,
+        y: CY + Math.sin(angle) * ry,
+      };
     });
-  }, [terms, spotlightSet, overlapOnly, queryLower, expandedHubIds, termIntentMap]);
+  }, [terms, domainPreviewTerm]);
 
-  // Build visible graph topology
-  const graphData = useMemo(() => {
-    const rawNodes = [];
-    const rawLinks = [];
-    const visibleTermIds = new Set(visibleTerms.map((t) => t.id));
+  // Orbit positions for focused term cards
+  const termOrbit = useMemo(() => {
+    return computeOrbitPositions(orbitTerms, {
+      innerR: 255,
+      outerR: 430,
+      innerCap: 9,
+    });
+  }, [orbitTerms]);
 
-    // 6 Domain Concept Hubs
-    CATEGORIES.forEach((cat) => {
-      const id = `hub-${cat.id}`;
-      const home = hubHomePositions.get(id);
-      const cached = nodePosCacheRef.current.get(id);
-      rawNodes.push({
-        id,
-        nodeType: 'category',
-        catId: cat.id,
-        label: cat.label,
-        color: cat.color,
-        count: hubCounts.get(id) || 0,
-        isExpanded: expandedHubIds.has(id),
-        homeX: home.x,
-        homeY: home.y,
-        x: cached?.x ?? home.x,
-        y: cached?.y ?? home.y,
+  const termPosMap = useMemo(() => {
+    const map = new Map();
+    termOrbit.forEach(({ item, x, y }) => map.set(item.id, { x, y }));
+    return map;
+  }, [termOrbit]);
+
+  // Related term-to-term links inside the current orbit
+  const relatedLinks = useMemo(() => {
+    if (!isOrbitMode) return [];
+    const seen = new Set();
+    const out = [];
+    orbitTerms.forEach((term) => {
+      const p1 = termPosMap.get(term.id);
+      if (!p1) return;
+      (term.relatedTerms || []).forEach((relId) => {
+        const p2 = termPosMap.get(relId);
+        if (!p2) return;
+        const key = [term.id, relId].sort().join('::');
+        if (seen.has(key)) return;
+        seen.add(key);
+        out.push({ key, from: term.id, to: relId, x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y });
       });
     });
+    return out;
+  }, [isOrbitMode, orbitTerms, termPosMap]);
 
-    // 5 Intent / Slop Hubs
-    INTENT_HUBS.forEach((intent) => {
-      const id = intent.id;
-      const home = hubHomePositions.get(id);
-      const cached = nodePosCacheRef.current.get(id);
-      rawNodes.push({
-        id,
-        nodeType: 'intent',
-        label: intent.shortLabel,
-        rawLabel: intent.label,
-        color: intent.color,
-        count: hubCounts.get(id) || 0,
-        isExpanded: expandedHubIds.has(id),
-        homeX: home.x,
-        homeY: home.y,
-        x: cached?.x ?? home.x,
-        y: cached?.y ?? home.y,
-      });
-    });
-
-    // Subtle structural ring linking adjacent Concept Hubs for regional clarity
-    CATEGORIES.forEach((cat, idx) => {
-      const next = CATEGORIES[(idx + 1) % CATEGORIES.length];
-      rawLinks.push({
-        id: `ring--${cat.id}--${next.id}`,
-        source: `hub-${cat.id}`,
-        target: `hub-${next.id}`,
-        linkType: 'backbone',
-        color: 'rgba(255,255,255,0.06)',
-      });
-    });
-
-    // Radially spawn visible Term Nodes around their parent hub
-    visibleTerms.forEach((term, idx) => {
-      const primaryCat = CATEGORY_MAP[term.categories[0]] || CATEGORIES[0];
-      const expandedParentId =
-        term.categories.map((c) => `hub-${c}`).find((hId) => expandedHubIds.has(hId)) ||
-        (expandedHubIds.has(termIntentMap.get(term.id)) ? termIntentMap.get(term.id) : `hub-${primaryCat.id}`);
-
-      const parentHome = hubHomePositions.get(expandedParentId) || { x: CX, y: CY };
-      const cached = nodePosCacheRef.current.get(term.id);
-
-      // Even radial angle around parent hub
-      const angle = (idx / Math.max(1, visibleTerms.length)) * Math.PI * 2;
-      const spawnDist = term.categories.length > 1 ? 120 : 155;
-
-      rawNodes.push({
-        id: term.id,
-        nodeType: 'term',
-        term,
-        label: term.title,
-        color: primaryCat.color,
-        categories: term.categories,
-        isBridge: term.categories.length > 1,
-        homeX: parentHome.x + Math.cos(angle) * spawnDist,
-        homeY: parentHome.y + Math.sin(angle) * spawnDist,
-        x: cached?.x ?? parentHome.x + Math.cos(angle) * 28,
-        y: cached?.y ?? parentHome.y + Math.sin(angle) * 28,
-      });
-
-      // Connect to all domain hubs it belongs to (multi-domain overlap!)
-      term.categories.forEach((catId) => {
-        const cat = CATEGORY_MAP[catId];
-        rawLinks.push({
-          id: `${term.id}--hub-${catId}`,
-          source: term.id,
-          target: `hub-${catId}`,
-          linkType: 'category',
-          color: cat?.color || '#38BDF8',
-        });
-      });
-
-      // Connect to primary intent hub
-      const iId = termIntentMap.get(term.id);
-      if (iId && (!overlapOnly || expandedHubIds.has(iId))) {
-        const ih = INTENT_HUBS.find((h) => h.id === iId);
-        rawLinks.push({
-          id: `${term.id}--${iId}`,
-          source: term.id,
-          target: iId,
-          linkType: 'intent',
-          color: ih?.color || '#A78BFA',
-        });
-      }
-    });
-
-    // Subtle related term-to-term links when both are visible
-    const seenPairs = new Set();
-    visibleTerms.forEach((term) => {
-      (term.relatedTerms || []).slice(0, 2).forEach((relId) => {
-        if (!visibleTermIds.has(relId)) return;
-        const pairKey = [term.id, relId].sort().join('::');
-        if (seenPairs.has(pairKey)) return;
-        seenPairs.add(pairKey);
-        rawLinks.push({
-          id: `rel--${pairKey}`,
-          source: term.id,
-          target: relId,
-          linkType: 'related',
-          color: 'rgba(148,163,184,0.35)',
-        });
-      });
-    });
-
-    return { rawNodes, rawLinks };
-  }, [visibleTerms, hubHomePositions, hubCounts, expandedHubIds, overlapOnly, termIntentMap]);
-
-  // Run d3-force simulation with smooth radial damping
-  useEffect(() => {
-    const simNodes = graphData.rawNodes.map((n) => ({ ...n }));
-    const simLinks = graphData.rawLinks.map((l) => ({ ...l }));
-
-    const sim = forceSimulation(simNodes)
-      .force(
-        'link',
-        forceLink(simLinks)
-          .id((d) => d.id)
-          .distance((d) => {
-            if (d.linkType === 'backbone') return 360;
-            if (d.linkType === 'category') return overlapOnly ? 195 : 155;
-            if (d.linkType === 'intent') return 190;
-            return 100;
-          })
-          .strength((d) => {
-            if (d.linkType === 'backbone') return 0.02;
-            if (d.linkType === 'category') return overlapOnly ? 0.18 : 0.34;
-            if (d.linkType === 'intent') return 0.12;
-            return 0.08;
-          })
-      )
-      .force(
-        'charge',
-        forceManyBody().strength((d) => {
-          if (d.nodeType === 'category') return -820;
-          if (d.nodeType === 'intent') return -500;
-          return -290;
-        })
-      )
-      .force('x', forceX((d) => d.homeX).strength((d) => (d.nodeType === 'term' ? 0.04 : 0.36)))
-      .force('y', forceY((d) => d.homeY).strength((d) => (d.nodeType === 'term' ? 0.04 : 0.36)))
-      .force(
-        'collide',
-        forceCollide()
-          .radius((d) => {
-            if (d.nodeType === 'category') return 78;
-            if (d.nodeType === 'intent') return 66;
-            return d.isBridge ? 42 : 36;
-          })
-          .strength(0.92)
-      )
-      .alpha(0.75)
-      .alphaDecay(0.035)
-      .velocityDecay(0.42);
-
-    setNodes([...simNodes]);
-    setLinks([...simLinks]);
-
-    sim.on('tick', () => {
-      simNodes.forEach((n) => {
-        nodePosCacheRef.current.set(n.id, { x: n.x, y: n.y });
-      });
-      setNodes([...simNodes]);
-      setLinks([...simLinks]);
-    });
-
-    simRef.current = sim;
-    return () => {
-      sim.stop();
-      simRef.current = null;
-    };
-  }, [graphData, overlapOnly]);
+  const overlapCount = useMemo(() => terms.filter((t) => t.categories.length > 1).length, [terms]);
 
   const fitToView = useCallback(() => {
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const targetSpanX = overlapOnly || expandedHubIds.size > 2 ? 1560 : 1220;
-    const targetSpanY = overlapOnly || expandedHubIds.size > 2 ? 980 : 820;
-    const k = Math.max(0.48, Math.min(1.08, Math.min(rect.width / targetSpanX, rect.height / targetSpanY)));
+    const spanX = isOrbitMode && orbitTerms.length > 9 ? 1220 : 1080;
+    const spanY = isOrbitMode && orbitTerms.length > 9 ? 1040 : 780;
+    const k = Math.max(0.45, Math.min(1.06, Math.min(rect.width / spanX, rect.height / spanY)));
     setTransform({
       k,
       x: rect.width / 2 - CX * k,
       y: rect.height / 2 - CY * k,
     });
-  }, [overlapOnly, expandedHubIds.size]);
+  }, [isOrbitMode, orbitTerms.length]);
 
   useEffect(() => {
     fitToView();
@@ -334,614 +246,498 @@ export default function KnowledgeGraph({
     return () => window.removeEventListener('resize', fitToView);
   }, [fitToView]);
 
-  // Adjacency for hover spotlighting
-  const adjacency = useMemo(() => {
-    const map = new Map();
-    links.forEach((l) => {
-      if (l.linkType === 'backbone') return;
-      const s = typeof l.source === 'object' ? l.source.id : l.source;
-      const t = typeof l.target === 'object' ? l.target.id : l.target;
-      if (!map.has(s)) map.set(s, new Set());
-      if (!map.has(t)) map.set(t, new Set());
-      map.get(s).add(t);
-      map.get(t).add(s);
-    });
-    return map;
-  }, [links]);
-
-  // Hubs linked to the spotlighted archetype cluster
-  const spotlightHubIds = useMemo(() => {
-    if (!spotlightSet) return null;
-    const hubs = new Set();
-    terms.forEach((t) => {
-      if (!spotlightSet.has(t.id)) return;
-      t.categories.forEach((c) => hubs.add(`hub-${c}`));
-      const intentId = termIntentMap.get(t.id);
-      if (intentId) hubs.add(intentId);
-    });
-    return hubs;
-  }, [spotlightSet, terms, termIntentMap]);
-
-  const isNodeInSpotlight = useCallback(
-    (node) => {
-      if (!spotlightSet) return true;
-      if (node.nodeType === 'term') return spotlightSet.has(node.id);
-      return spotlightHubIds?.has(node.id) ?? false;
-    },
-    [spotlightSet, spotlightHubIds]
-  );
-
-  const isNodeVisibleByFilter = useCallback(
-    (node) => {
-      if (activeCategory === 'all') return true;
-      if (node.nodeType === 'category') return node.catId === activeCategory;
-      if (node.nodeType === 'intent') return true;
-      return node.categories?.includes(activeCategory);
-    },
-    [activeCategory]
-  );
-
-  const toggleHubExpanded = useCallback((hubId) => {
-    setOverlapOnly(false);
-    setExpandedHubIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(hubId)) next.delete(hubId);
-      else next.add(hubId);
-      return next;
-    });
-  }, []);
-
-  const handleBloomAll = () => {
-    setOverlapOnly(false);
-    setExpandedHubIds(new Set(CATEGORIES.map((c) => `hub-${c.id}`)));
+  const handleBackToOverview = () => {
+    setFocusedCatId(null);
+    setBridgesOnly(false);
+    setIntentFilterId('all');
+    setHoveredId(null);
+    if (onClearSpotlight && spotlightSet) onClearSpotlight();
+    if (activeCategory !== 'all') onSelectCategory('all');
   };
 
-  const handleCollapseAll = () => {
-    setOverlapOnly(false);
-    setExpandedHubIds(new Set());
-  };
-
-  const hoveredNeighbors = hoveredId ? adjacency.get(hoveredId) || new Set() : null;
-  const hoveredNode = useMemo(() => nodes.find((n) => n.id === hoveredId), [nodes, hoveredId]);
-  const overlapCount = useMemo(() => terms.filter((t) => t.categories.length > 1).length, [terms]);
-
-  // Wheel zoom centered on pointer
   const handleWheel = (e) => {
     e.preventDefault();
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
-    const delta = e.deltaY < 0 ? 1.12 : 0.89;
+    const factor = e.deltaY < 0 ? 1.1 : 0.91;
     setTransform((prev) => {
-      const nextK = Math.max(0.35, Math.min(2.4, prev.k * delta));
-      const worldX = (mx - prev.x) / prev.k;
-      const worldY = (my - prev.y) / prev.k;
-      return { k: nextK, x: mx - worldX * nextK, y: my - worldY * nextK };
+      const nextK = Math.max(0.4, Math.min(2.0, prev.k * factor));
+      const wx = (mx - prev.x) / prev.k;
+      const wy = (my - prev.y) / prev.k;
+      return { k: nextK, x: mx - wx * nextK, y: my - wy * nextK };
     });
   };
 
-  const handleCanvasPointerDown = (e) => {
-    if (e.target.closest('[data-node="true"]')) return;
-    dragStateRef.current = {
-      mode: 'pan',
-      nodeId: null,
+  const handlePointerDown = (e) => {
+    if (e.target.closest('button, a, [data-card="true"]')) return;
+    panStateRef.current = {
+      active: true,
       startX: e.clientX,
       startY: e.clientY,
       origX: transform.x,
       origY: transform.y,
-      moved: false,
     };
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
 
-  const handleNodePointerDown = (e, node) => {
-    e.stopPropagation();
-    dragStateRef.current = {
-      mode: 'node',
-      nodeId: node.id,
-      startX: e.clientX,
-      startY: e.clientY,
-      origX: node.x,
-      origY: node.y,
-      moved: false,
-    };
-    node.fx = node.x;
-    node.fy = node.y;
-    simRef.current?.alphaTarget(0.22).restart();
-    containerRef.current?.setPointerCapture?.(e.pointerId);
-  };
-
   const handlePointerMove = (e) => {
-    const st = dragStateRef.current;
-    if (!st.mode) return;
-    const dx = e.clientX - st.startX;
-    const dy = e.clientY - st.startY;
-    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) st.moved = true;
-
-    if (st.mode === 'pan') {
-      setTransform((prev) => ({ ...prev, x: st.origX + dx, y: st.origY + dy }));
-    } else if (st.mode === 'node') {
-      const target = simRef.current?.nodes().find((n) => n.id === st.nodeId);
-      if (target) {
-        target.fx = st.origX + dx / transform.k;
-        target.fy = st.origY + dy / transform.k;
-      }
-    }
+    const st = panStateRef.current;
+    if (!st.active) return;
+    setTransform((prev) => ({
+      ...prev,
+      x: st.origX + (e.clientX - st.startX),
+      y: st.origY + (e.clientY - st.startY),
+    }));
   };
 
   const handlePointerUp = () => {
-    const st = dragStateRef.current;
-    if (st.mode === 'node') {
-      const target = simRef.current?.nodes().find((n) => n.id === st.nodeId);
-      if (target) {
-        target.fx = null;
-        target.fy = null;
-        if (!st.moved) {
-          if (target.nodeType === 'term') {
-            onOpenTerm(target.term);
-          } else if (target.nodeType === 'category') {
-            toggleHubExpanded(target.id);
-            if (activeCategory !== 'all' && activeCategory !== target.catId) {
-              onSelectCategory('all');
-            }
-          } else if (target.nodeType === 'intent') {
-            toggleHubExpanded(target.id);
-          }
-        }
-      }
-      simRef.current?.alphaTarget(0);
-    }
-    dragStateRef.current = { mode: null, nodeId: null, startX: 0, startY: 0, origX: 0, origY: 0, moved: false };
+    panStateRef.current.active = false;
   };
+
+  const centerTitle = spotlightSet
+    ? spotlightTitle || 'Spotlight'
+    : bridgesOnly && !focusedCategory
+      ? 'Bridge Terms'
+      : focusedCategory
+        ? focusedCategory.label
+        : focusedIntent
+          ? focusedIntent.shortLabel
+          : queryLower
+            ? `"${searchQuery.trim()}"`
+            : 'Visual Lexicon';
+
+  const centerAccent = focusedCategory?.color || focusedIntent?.color || '#D94826';
+
+  const hoveredNeighbors = useMemo(() => {
+    if (!hoveredId || !isOrbitMode) return new Set();
+    const s = new Set();
+    relatedLinks.forEach((l) => {
+      if (l.from === hoveredId) s.add(l.to);
+      if (l.to === hoveredId) s.add(l.from);
+    });
+    return s;
+  }, [hoveredId, isOrbitMode, relatedLinks]);
 
   return (
     <div
       ref={containerRef}
       onWheel={handleWheel}
-      onPointerDown={handleCanvasPointerDown}
+      onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className="graph-grid-bg relative h-full w-full overflow-hidden select-none cursor-grab active:cursor-grabbing"
+      className="graph-grid-bg relative h-full w-full select-none overflow-hidden cursor-grab active:cursor-grabbing"
     >
-      {/* Floating Spotlight Banner (Top Left) */}
-      {spotlightSet && (
-        <div className="pointer-events-auto absolute left-4 top-4 z-20 flex items-center gap-2 rounded-xl border border-[#D94826]/40 bg-[#131720]/95 px-3 py-2 text-xs text-white shadow-xl backdrop-blur-xl">
-          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D94826]" />
-          <span>
-            Spotlight: <strong>{spotlightTitle || `${spotlightSet.size} terms`}</strong>
-            <span className="ml-1.5 text-slate-400">({spotlightSet.size} linked)</span>
-          </span>
-          {onClearSpotlight && (
+      {/* Top Toolbar: Minimal editorial pill bar */}
+      <div className="pointer-events-auto absolute left-4 right-4 top-4 z-20 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#141311]/12 bg-[#FAF8F4]/95 p-1.5 shadow-sm backdrop-blur-md">
+          {isOrbitMode && (
+            <button
+              type="button"
+              onClick={handleBackToOverview}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#141311]/15 bg-[#F5F2EB] px-2.5 py-1 text-[11px] font-semibold text-[#141311] transition-colors hover:border-[#141311] hover:bg-[#ECE7DC]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              All Domains
+            </button>
+          )}
+
+          {INTENT_HUBS.map((intent) => {
+            const active = intentFilterId === intent.id;
+            return (
+              <button
+                key={intent.id}
+                type="button"
+                onClick={() => {
+                  setIntentFilterId((prev) => (prev === intent.id ? 'all' : intent.id));
+                  if (spotlightSet && onClearSpotlight) onClearSpotlight();
+                }}
+                className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                  active
+                    ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                    : 'border-transparent bg-transparent text-[#5C5850] hover:bg-[#ECE7DC] hover:text-[#141311]'
+                }`}
+              >
+                {intent.shortLabel}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center gap-1.5 rounded-xl border border-[#141311]/12 bg-[#FAF8F4]/95 p-1.5 shadow-sm backdrop-blur-md">
+          <button
+            type="button"
+            onClick={() => {
+              setBridgesOnly((v) => !v);
+              setFocusedCatId(null);
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+              bridgesOnly
+                ? 'border-[#D94826]/40 bg-[#D94826]/10 text-[#D94826]'
+                : 'border-[#141311]/12 bg-[#F5F2EB] text-[#4A463F] hover:border-[#141311]/35 hover:text-[#141311]'
+            }`}
+          >
+            <GitFork className="h-3.5 w-3.5" />
+            Bridges ({overlapCount})
+          </button>
+
+          {spotlightSet && onClearSpotlight && (
             <button
               type="button"
               onClick={onClearSpotlight}
-              aria-label="Clear graph spotlight"
-              className="ml-1 inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/10 px-2 py-0.5 text-[10.5px] font-semibold text-white hover:bg-white/20"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#D94826]/40 bg-[#D94826] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#B9381B]"
             >
+              <Sparkles className="h-3 w-3" />
+              Clear Spotlight
               <X className="h-3 w-3" />
-              Clear
             </button>
           )}
         </div>
-      )}
+      </div>
 
-      {/* Floating Graph Toolbar (Top Right) */}
-      <div className="pointer-events-auto absolute top-4 right-4 z-20 flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[#131720]/90 p-1.5 backdrop-blur-xl shadow-xl">
-        <button
-          type="button"
-          onClick={() => setOverlapOnly((v) => !v)}
-          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
-            overlapOnly
-              ? 'border-amber-400/60 bg-amber-500/20 text-amber-200 shadow-[0_0_16px_-4px_rgba(251,191,36,0.55)]'
-              : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:text-white'
-          }`}
+      {/* Transformed Spatial Stage */}
+      <div
+        className="pointer-events-none absolute left-0 top-0 origin-top-left will-change-transform"
+        style={{
+          width: WORLD_W,
+          height: WORLD_H,
+          transform: `translate(${transform.x}px, ${transform.y}px) scale(${transform.k})`,
+        }}
+      >
+        {/* SVG Orbit Rings & Connectors */}
+        <svg className="pointer-events-none absolute inset-0 h-full w-full" width={WORLD_W} height={WORLD_H}>
+          {!isOrbitMode ? (
+            <>
+              <ellipse
+                cx={CX}
+                cy={CY}
+                rx={365}
+                ry={250}
+                fill="none"
+                stroke="rgba(20,19,17,0.09)"
+                strokeWidth="1.5"
+                strokeDasharray="6 8"
+              />
+              {domainOrbit.map(({ cat, x, y }) => {
+                const isHov = hoveredId === cat.id;
+                return (
+                  <path
+                    key={`edge-${cat.id}`}
+                    d={curvedPath(CX, CY, x, y, 0.04)}
+                    fill="none"
+                    stroke={cat.color}
+                    strokeWidth={isHov ? 2.5 : 1.5}
+                    opacity={hoveredId ? (isHov ? 0.85 : 0.14) : 0.32}
+                    style={{ transition: 'opacity 180ms ease, stroke-width 180ms ease' }}
+                  />
+                );
+              })}
+            </>
+          ) : (
+            <>
+              {/* Subtle guide rings */}
+              {orbitTerms.length > 0 && (
+                <circle
+                  cx={CX}
+                  cy={CY}
+                  r={orbitTerms.length <= 9 ? Math.max(255, orbitTerms.length * 31) : 255}
+                  fill="none"
+                  stroke="rgba(20,19,17,0.08)"
+                  strokeWidth="1.25"
+                  strokeDasharray="5 7"
+                />
+              )}
+              {orbitTerms.length > 9 && (
+                <circle
+                  cx={CX}
+                  cy={CY}
+                  r={430}
+                  fill="none"
+                  stroke="rgba(20,19,17,0.07)"
+                  strokeWidth="1.25"
+                  strokeDasharray="5 7"
+                />
+              )}
+
+              {/* Radial edges from center hub to each term card */}
+              {termOrbit.map(({ item, x, y }) => {
+                const cat = CATEGORY_MAP[item.categories[0]];
+                const edgeColor = focusedCategory?.color || cat?.color || '#D94826';
+                const isHov = hoveredId === item.id;
+                const isNeighbor = hoveredNeighbors.has(item.id);
+                const opacity = hoveredId ? (isHov ? 0.9 : isNeighbor ? 0.45 : 0.08) : 0.28;
+                return (
+                  <path
+                    key={`rad-${item.id}`}
+                    d={curvedPath(CX, CY, x, y, 0.05)}
+                    fill="none"
+                    stroke={edgeColor}
+                    strokeWidth={isHov ? 2.6 : 1.5}
+                    opacity={opacity}
+                    style={{ transition: 'opacity 160ms ease, stroke-width 160ms ease' }}
+                  />
+                );
+              })}
+
+              {/* Cross-term related links (shown subtly, bright on hover) */}
+              {relatedLinks.map((l) => {
+                const connected = hoveredId && (l.from === hoveredId || l.to === hoveredId);
+                return (
+                  <path
+                    key={l.key}
+                    d={curvedPath(l.x1, l.y1, l.x2, l.y2, 0.14)}
+                    fill="none"
+                    stroke="#D94826"
+                    strokeWidth={connected ? 2 : 1}
+                    strokeDasharray="4 4"
+                    opacity={hoveredId ? (connected ? 0.85 : 0.03) : 0.12}
+                    style={{ transition: 'opacity 160ms ease' }}
+                  />
+                );
+              })}
+            </>
+          )}
+        </svg>
+
+        {/* Center Hub Node */}
+        <div
+          className="pointer-events-auto absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 bg-[#FAF8F4] px-6 text-center shadow-lg"
+          style={{
+            left: CX,
+            top: CY,
+            width: isOrbitMode ? 176 : 196,
+            height: isOrbitMode ? 176 : 196,
+            borderColor: centerAccent,
+          }}
         >
-          <GitFork className="h-3.5 w-3.5" />
-          Show Overlap Only ({overlapCount})
-        </button>
+          <span
+            className="mb-1 text-[10px] font-bold uppercase tracking-[0.14em]"
+            style={{ color: centerAccent }}
+          >
+            {isOrbitMode ? `${orbitTerms.length} terms` : `${terms.length} terms`}
+          </span>
+          <h2 className="font-display text-lg font-extrabold leading-tight text-[#141311]">
+            {centerTitle}
+          </h2>
+          {isOrbitMode ? (
+            <button
+              type="button"
+              onClick={handleBackToOverview}
+              className="mt-2.5 inline-flex items-center gap-1 rounded-full border border-[#141311]/15 bg-[#F5F2EB] px-2.5 py-1 text-[10.5px] font-semibold text-[#322F2B] transition-colors hover:border-[#141311] hover:text-[#141311]"
+            >
+              <ArrowLeft className="h-3 w-3" />
+              Overview
+            </button>
+          ) : (
+            <p className="mt-1.5 text-[11px] leading-snug text-[#5C5850]">
+              Click any domain card to expand its visual orbit
+            </p>
+          )}
+        </div>
 
-        {expandedHubIds.size > 0 || overlapOnly ? (
-          <button
-            type="button"
-            onClick={handleCollapseAll}
-            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:bg-white/10 hover:text-white transition"
+        {/* OVERVIEW MODE: 6 Visual Domain Hub Cards */}
+        {!isOrbitMode &&
+          domainOrbit.map(({ cat, count, previewTerm, x, y }) => {
+            const isDimmed = hoveredId && hoveredId !== cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                data-card="true"
+                onClick={() => {
+                  setFocusedCatId(cat.id);
+                  setBridgesOnly(false);
+                }}
+                onMouseEnter={() => setHoveredId(cat.id)}
+                onMouseLeave={() => setHoveredId(null)}
+                style={{
+                  left: x - DOMAIN_CARD_W / 2,
+                  top: y - DOMAIN_CARD_H / 2,
+                  width: DOMAIN_CARD_W,
+                  height: DOMAIN_CARD_H,
+                  borderColor: hoveredId === cat.id ? cat.color : undefined,
+                  opacity: isDimmed ? 0.55 : 1,
+                }}
+                className="pointer-events-auto group absolute flex flex-col overflow-hidden rounded-2xl border-2 border-[#141311]/12 bg-[#FAF8F4] text-left shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
+              >
+                {/* Visual thumbnail preview */}
+                <div className="relative h-20 w-full shrink-0 overflow-hidden bg-[#0E1118]">
+                  {previewTerm && (
+                    <div
+                      className="pointer-events-none origin-top-left"
+                      style={{
+                        width: 392,
+                        height: 160,
+                        transform: 'scale(0.5)',
+                      }}
+                    >
+                      <TermVisualDemo term={previewTerm} variant="after" />
+                    </div>
+                  )}
+                  <span
+                    className="absolute right-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold text-white shadow"
+                    style={{ backgroundColor: cat.color }}
+                  >
+                    {count}
+                  </span>
+                </div>
+
+                {/* Label & hint */}
+                <div className="flex flex-1 flex-col justify-center px-3 py-2">
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: cat.color }}
+                    />
+                    <span className="truncate font-display text-xs font-bold text-[#141311]">
+                      {cat.label}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 line-clamp-1 text-[10px] text-[#5C5850]">
+                    {cat.description}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+
+        {/* FOCUS ORBIT MODE: Visual Term Cards */}
+        {isOrbitMode &&
+          termOrbit.map(({ item, x, y }) => {
+            const isSelected = selectedTermIds.includes(item.id);
+            const primaryCat = CATEGORY_MAP[item.categories[0]];
+            const isHov = hoveredId === item.id;
+            const isNeighbor = hoveredNeighbors.has(item.id);
+            const dimmed = hoveredId && !isHov && !isNeighbor;
+
+            return (
+              <div
+                key={item.id}
+                data-card="true"
+                onMouseEnter={() => setHoveredId(item.id)}
+                onMouseLeave={() => setHoveredId(null)}
+                style={{
+                  left: x - TERM_CARD_W / 2,
+                  top: y - TERM_CARD_H / 2,
+                  width: TERM_CARD_W,
+                  height: TERM_CARD_H,
+                  borderColor: isHov || isNeighbor ? primaryCat?.color || '#D94826' : undefined,
+                  opacity: dimmed ? 0.35 : 1,
+                }}
+                className="pointer-events-auto group absolute flex flex-col overflow-hidden rounded-xl border border-[#141311]/15 bg-[#FAF8F4] shadow-sm transition-all duration-150 hover:z-10 hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <button
+                  type="button"
+                  onClick={() => onOpenTerm(item)}
+                  className="relative h-[74px] w-full shrink-0 overflow-hidden bg-[#0E1118] text-left"
+                >
+                  <div
+                    className="pointer-events-none origin-top-left"
+                    style={{
+                      width: 304,
+                      height: 148,
+                      transform: 'scale(0.5)',
+                    }}
+                  >
+                    <TermVisualDemo term={item} variant="after" />
+                  </div>
+                  {/* Multi-domain bridge dots */}
+                  <div className="absolute left-1.5 top-1.5 flex items-center gap-1 rounded-full bg-black/55 px-1.5 py-0.5 backdrop-blur-sm">
+                    {item.categories.map((cid) => (
+                      <span
+                        key={cid}
+                        title={CATEGORY_MAP[cid]?.label}
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: CATEGORY_MAP[cid]?.color }}
+                      />
+                    ))}
+                  </div>
+                </button>
+
+                <div className="flex flex-1 items-center justify-between gap-1 px-2 py-1">
+                  <button
+                    type="button"
+                    onClick={() => onOpenTerm(item)}
+                    className="min-w-0 flex-1 truncate text-left font-display text-[11px] font-bold text-[#141311] hover:text-[#D94826]"
+                  >
+                    {item.title}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleTrayTerm(item);
+                    }}
+                    title={isSelected ? 'Remove from prompt tray' : 'Add to prompt tray'}
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                      isSelected
+                        ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                        : 'border-[#141311]/15 bg-[#F5F2EB] text-[#4A463F] hover:border-[#D94826] hover:bg-[#D94826] hover:text-white'
+                    }`}
+                  >
+                    {isSelected ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+
+        {/* Empty state if filter matches 0 terms */}
+        {isOrbitMode && orbitTerms.length === 0 && (
+          <div
+            className="pointer-events-auto absolute -translate-x-1/2 rounded-xl border border-[#141311]/15 bg-[#FAF8F4] px-5 py-3 text-center text-xs text-[#5C5850] shadow"
+            style={{ left: CX, top: CY + 130 }}
           >
-            <Minimize2 className="h-3.5 w-3.5" />
-            Collapse
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={handleBloomAll}
-            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:bg-white/10 hover:text-white transition"
-          >
-            Bloom All
-          </button>
+            No terms match this combination. Try switching the intent filter or returning to All Domains.
+          </div>
         )}
       </div>
 
-      {/* SVG Scene */}
-      <svg className="block h-full w-full">
-        <defs>
-          <filter id="hubGlow" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <filter id="nodeGlow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        <g transform={`translate(${transform.x}, ${transform.y}) scale(${transform.k})`}>
-          {/* Soft Regional Aura Circles behind the 6 Concept Hubs */}
-          {CATEGORIES.map((cat) => {
-            const hub = nodes.find((n) => n.id === `hub-${cat.id}`);
-            if (!hub) return null;
-            const expanded = expandedHubIds.has(hub.id);
-            return (
-              <circle
-                key={`aura-${cat.id}`}
-                cx={hub.x}
-                cy={hub.y}
-                r={expanded ? 190 : 120}
-                fill={cat.color}
-                opacity={expanded ? 0.055 : 0.035}
-                className="pointer-events-none"
-                style={{ transition: 'r 400ms cubic-bezier(0.16,1,0.3,1), opacity 300ms ease' }}
-              />
-            );
-          })}
-
-          {/* Edges */}
-          {links.map((link) => {
-            const s = typeof link.source === 'object' ? link.source : null;
-            const t = typeof link.target === 'object' ? link.target : null;
-            if (!s || !t) return null;
-
-            if (link.linkType === 'backbone') {
-              return (
-                <line
-                  key={link.id}
-                  x1={s.x}
-                  y1={s.y}
-                  x2={t.x}
-                  y2={t.y}
-                  stroke={link.color}
-                  strokeWidth={1}
-                  strokeDasharray="6 8"
-                  opacity={hoveredId ? 0.08 : 0.5}
-                />
-              );
-            }
-
-            const bothInFilter = isNodeVisibleByFilter(s) && isNodeVisibleByFilter(t);
-            const bothInSpotlight = isNodeInSpotlight(s) && isNodeInSpotlight(t);
-            const isConnectedToHover = hoveredId && (s.id === hoveredId || t.id === hoveredId);
-
-            let opacity = link.linkType === 'category' ? 0.42 : link.linkType === 'intent' ? 0.3 : 0.2;
-            let strokeWidth = link.linkType === 'category' ? 1.8 : 1.2;
-
-            if (!bothInFilter) opacity = 0.04;
-            else if (spotlightSet && !bothInSpotlight) opacity = 0.12;
-            else if (spotlightSet && bothInSpotlight) {
-              opacity = 0.85;
-              strokeWidth = link.linkType === 'category' ? 2.4 : 1.8;
-            } else if (hoveredId) {
-              opacity = isConnectedToHover ? 0.96 : 0.06;
-              if (isConnectedToHover) strokeWidth = link.linkType === 'category' ? 2.8 : 2;
-            }
-
-            return (
-              <line
-                key={link.id}
-                x1={s.x}
-                y1={s.y}
-                x2={t.x}
-                y2={t.y}
-                stroke={link.color}
-                strokeWidth={strokeWidth}
-                strokeDasharray={link.linkType === 'intent' ? '4 4' : undefined}
-                opacity={opacity}
-                style={{ transition: 'opacity 180ms ease, stroke-width 180ms ease' }}
-              />
-            );
-          })}
-
-          {/* Nodes */}
-          {nodes.map((node) => {
-            const inFilter = isNodeVisibleByFilter(node);
-            const inSpotlight = isNodeInSpotlight(node);
-            const isHovered = hoveredId === node.id;
-            const isNeighbor = hoveredNeighbors?.has(node.id);
-            const isSelected = node.nodeType === 'term' && selectedTermIds.includes(node.id);
-
-            let opacity = 1;
-            if (!inFilter) opacity = 0.14;
-            else if (spotlightSet && !inSpotlight) opacity = 0.15;
-            else if (hoveredId && !isHovered && !isNeighbor) opacity = 0.16;
-
-            if (node.nodeType === 'category') {
-              const r = node.isExpanded ? 46 : 42;
-              return (
-                <g
-                  key={node.id}
-                  data-node="true"
-                  transform={`translate(${node.x}, ${node.y})`}
-                  opacity={opacity}
-                  onPointerDown={(e) => handleNodePointerDown(e, node)}
-                  onMouseEnter={() => setHoveredId(node.id)}
-                  onMouseLeave={() => setHoveredId(null)}
-                  className="cursor-pointer"
-                  style={{ transition: 'opacity 180ms ease' }}
-                >
-                  <circle
-                    r={r + 14}
-                    fill={node.color}
-                    opacity={isHovered || node.isExpanded ? 0.28 : 0.14}
-                    filter="url(#hubGlow)"
-                  />
-                  <circle
-                    r={r}
-                    fill="#FAF8F4"
-                    stroke={node.color}
-                    strokeWidth={node.isExpanded ? 3.2 : isHovered ? 2.8 : 2}
-                  />
-                  <text
-                    y={-2}
-                    textAnchor="middle"
-                    fill="#141311"
-                    fontSize="12.5"
-                    fontWeight="700"
-                    className="pointer-events-none"
-                  >
-                    {node.label.split(' ')[0]}
-                  </text>
-                  <text
-                    y={14}
-                    textAnchor="middle"
-                    fill={node.color}
-                    fontSize="10"
-                    fontWeight="600"
-                    className="pointer-events-none"
-                  >
-                    {node.isExpanded ? 'Collapse −' : `${node.count} terms +`}
-                  </text>
-                  <text
-                    y={r + 20}
-                    textAnchor="middle"
-                    fill={node.color}
-                    fontSize="11"
-                    fontWeight="700"
-                    letterSpacing="0.06em"
-                    className="pointer-events-none uppercase"
-                  >
-                    {node.label}
-                  </text>
-                </g>
-              );
-            }
-
-            if (node.nodeType === 'intent') {
-              return (
-                <g
-                  key={node.id}
-                  data-node="true"
-                  transform={`translate(${node.x}, ${node.y})`}
-                  opacity={opacity}
-                  onPointerDown={(e) => handleNodePointerDown(e, node)}
-                  onMouseEnter={() => setHoveredId(node.id)}
-                  onMouseLeave={() => setHoveredId(null)}
-                  className="cursor-pointer"
-                  style={{ transition: 'opacity 180ms ease' }}
-                >
-                  <rect
-                    x={-68}
-                    y={-21}
-                    width={136}
-                    height={42}
-                    rx={21}
-                    fill={node.isExpanded ? '#ECE7DC' : '#FAF8F4'}
-                    stroke={node.color}
-                    strokeWidth={node.isExpanded || isHovered ? 2.4 : 1.5}
-                    strokeDasharray={node.isExpanded ? undefined : '4 3'}
-                  />
-                  <text
-                    y={-1}
-                    textAnchor="middle"
-                    fill={node.color}
-                    fontSize="11.5"
-                    fontWeight="700"
-                    className="pointer-events-none"
-                  >
-                    {node.label}
-                  </text>
-                  <text
-                    y={13}
-                    textAnchor="middle"
-                    fill="#5C5850"
-                    fontSize="9.5"
-                    fontWeight="500"
-                    className="pointer-events-none"
-                  >
-                    {node.isExpanded ? 'Collapse −' : `${node.count} fixes +`}
-                  </text>
-                </g>
-              );
-            }
-
-            // Term Node
-            const r = node.isBridge ? 13 : 10;
-            return (
-              <g
-                key={node.id}
-                data-node="true"
-                transform={`translate(${node.x}, ${node.y})`}
-                opacity={opacity}
-                onPointerDown={(e) => handleNodePointerDown(e, node)}
-                onMouseEnter={() => setHoveredId(node.id)}
-                onMouseLeave={() => setHoveredId(null)}
-                className="cursor-pointer"
-                style={{ transition: 'opacity 180ms ease' }}
-              >
-                {node.isBridge && (
-                  <circle
-                    r={r + 6}
-                    fill="none"
-                    stroke={node.color}
-                    strokeWidth={1.3}
-                    strokeDasharray="3 2"
-                    opacity={isHovered ? 0.9 : 0.5}
-                  />
-                )}
-                <circle
-                  r={isHovered ? r + 3 : r}
-                  fill={isSelected ? node.color : '#FAF8F4'}
-                  stroke={isSelected ? '#141311' : node.color}
-                  strokeWidth={isHovered || isSelected ? 2.6 : 2}
-                />
-                <g transform={`translate(0, ${r + 16})`}>
-                  <text
-                    textAnchor="middle"
-                    fill="#F5F2EB"
-                    stroke="#F5F2EB"
-                    strokeWidth="4.5"
-                    fontSize={isHovered ? '12.5' : '11'}
-                    fontWeight={isHovered ? '700' : '600'}
-                    className="pointer-events-none"
-                  >
-                    {node.label}
-                  </text>
-                  <text
-                    textAnchor="middle"
-                    fill={isHovered ? '#141311' : '#322F2B'}
-                    fontSize={isHovered ? '12.5' : '11'}
-                    fontWeight={isHovered ? '700' : '600'}
-                    className="pointer-events-none"
-                  >
-                    {node.label}
-                  </text>
-                </g>
-              </g>
-            );
-          })}
-        </g>
-      </svg>
-
-      {/* Bottom-left Graph Legend */}
-      <div className="pointer-events-auto absolute bottom-20 left-4 z-20 flex flex-col gap-1.5 sm:bottom-5">
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-[#131720]/90 px-3 py-2 text-[11px] text-slate-300 backdrop-blur-md">
-          <span className="font-semibold text-white">
-            {overlapOnly
-              ? `Overlap Bridges (${visibleTerms.length})`
-              : expandedHubIds.size === 0 && !queryLower
-              ? '11 Hubs — Click any hub to bloom'
-              : `${visibleTerms.length} of ${terms.length} terms visible`}
-          </span>
-          <span className="text-white/20">•</span>
-          <span className="inline-flex items-center gap-1.5 text-slate-400">
-            <span className="h-2.5 w-2.5 rounded-full border border-dashed border-sky-400" />
-            Multi-domain bridge
-          </span>
-        </div>
-        <div className="hidden pl-1 text-[10px] text-slate-500 sm:block">
-          Click a Domain or Intent hub to radially bloom/collapse its terms • Drag nodes • Scroll to zoom
-        </div>
+      {/* Bottom Left Compact Hint */}
+      <div className="pointer-events-none absolute bottom-4 left-4 z-20 hidden rounded-lg border border-[#141311]/12 bg-[#FAF8F4]/90 px-3 py-1.5 text-[11px] text-[#5C5850] backdrop-blur-md sm:block">
+        {isOrbitMode
+          ? 'Hover a card to trace related terms · Click preview to open · Scroll to zoom'
+          : 'Drag to pan · Scroll to zoom · Click any domain to orbit its visual cards'}
       </div>
 
-      {/* Bottom-right Zoom Controls */}
-      <div className="pointer-events-auto absolute bottom-20 right-4 z-20 flex flex-col gap-1.5 rounded-xl border border-white/10 bg-[#131720]/90 p-1.5 backdrop-blur-md sm:bottom-5">
+      {/* Bottom Right Zoom Controls */}
+      <div className="pointer-events-auto absolute bottom-4 right-4 z-20 flex items-center gap-1 rounded-xl border border-[#141311]/12 bg-[#FAF8F4]/95 p-1 shadow-sm backdrop-blur-md">
         <button
           type="button"
-          onClick={() => setTransform((p) => ({ ...p, k: Math.min(2.4, p.k * 1.2) }))}
-          title="Zoom in"
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition"
+          onClick={() =>
+            setTransform((p) => ({ ...p, k: Math.max(0.4, p.k * 0.85) }))
+          }
+          aria-label="Zoom out"
+          className="flex h-7 w-7 items-center justify-center rounded-lg text-[#4A463F] hover:bg-[#ECE7DC] hover:text-[#141311]"
         >
-          <ZoomIn className="h-4 w-4" />
+          <ZoomOut className="h-3.5 w-3.5" />
         </button>
+        <span className="w-10 text-center font-mono text-[10px] font-semibold text-[#5C5850]">
+          {Math.round(transform.k * 100)}%
+        </span>
         <button
           type="button"
-          onClick={() => setTransform((p) => ({ ...p, k: Math.max(0.35, p.k * 0.82) }))}
-          title="Zoom out"
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition"
+          onClick={() =>
+            setTransform((p) => ({ ...p, k: Math.min(2.0, p.k * 1.18) }))
+          }
+          aria-label="Zoom in"
+          className="flex h-7 w-7 items-center justify-center rounded-lg text-[#4A463F] hover:bg-[#ECE7DC] hover:text-[#141311]"
         >
-          <ZoomOut className="h-4 w-4" />
+          <ZoomIn className="h-3.5 w-3.5" />
         </button>
+        <div className="mx-0.5 h-4 w-px bg-[#141311]/12" />
         <button
           type="button"
           onClick={fitToView}
-          title="Reset view"
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition"
+          aria-label="Fit graph to view"
+          title="Fit to view"
+          className="flex h-7 w-7 items-center justify-center rounded-lg text-[#4A463F] hover:bg-[#ECE7DC] hover:text-[#141311]"
         >
-          <Maximize2 className="h-4 w-4" />
+          <Maximize2 className="h-3.5 w-3.5" />
         </button>
       </div>
-
-      {/* Hover Tooltip for Term Node */}
-      {hoveredNode && hoveredNode.nodeType === 'term' && (
-        <div className="pointer-events-none absolute top-4 left-4 z-20 max-w-xs rounded-2xl border border-white/12 bg-[#131720]/95 p-4 shadow-2xl backdrop-blur-xl">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {hoveredNode.term.categories.map((catId) => {
-              const cat = CATEGORY_MAP[catId];
-              return (
-                <span
-                  key={catId}
-                  className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                  style={{ backgroundColor: cat?.bg, color: cat?.color, border: `1px solid ${cat?.border}` }}
-                >
-                  {cat?.shortLabel}
-                </span>
-              );
-            })}
-          </div>
-          <h3 className="mt-2 text-sm font-bold text-white">{hoveredNode.term.title}</h3>
-          <p className="mt-1 text-xs leading-relaxed text-slate-300">{hoveredNode.term.summary}</p>
-          <div className="mt-2 flex items-center gap-2 text-[10px]">
-            <span className="rounded bg-white/5 px-2 py-0.5 text-slate-400">
-              Replaces: &ldquo;{hoveredNode.term.replaces}&rdquo;
-            </span>
-          </div>
-          <div className="mt-2 flex items-center gap-2 text-[10px] font-medium text-sky-300">
-            <span>Click for Before/After slider</span>
-            {selectedTermIds.includes(hoveredNode.id) ? (
-              <span className="inline-flex items-center gap-0.5 text-emerald-300">
-                <Check className="h-3 w-3" /> In Tray
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-0.5 text-slate-400">
-                <Plus className="h-3 w-3" /> Add inside
-              </span>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Pinned action bar for expanded Intent Hubs (never vanishes on hover move) */}
-      {(() => {
-        const activeIntent = INTENT_HUBS.find((h) => expandedHubIds.has(h.id));
-        if (!activeIntent) return null;
-        return (
-          <div className="pointer-events-auto absolute top-4 left-4 z-20 flex flex-wrap items-center gap-2 rounded-xl border border-white/12 bg-[#131720]/95 px-3 py-2 shadow-xl backdrop-blur-xl">
-            <span className="text-xs font-semibold text-white">{activeIntent.shortLabel} expanded</span>
-            <button
-              type="button"
-              onClick={() => onOpenSlopWithPhrase(activeIntent.label)}
-              className="inline-flex items-center gap-1 rounded-lg bg-sky-400 px-2.5 py-1 text-[11px] font-bold text-[#0B0D11] transition-colors hover:bg-sky-300"
-            >
-              <Sparkles className="h-3 w-3" />
-              Open in Slop Converter
-            </button>
-          </div>
-        );
-      })()}
     </div>
   );
 }

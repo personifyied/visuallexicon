@@ -2,20 +2,17 @@ import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import {
   Search,
   Image as ImageIcon,
-  KeyRound,
   X,
   Plus,
   Check,
-  Loader2,
-  AlertCircle,
+  Copy,
+  Sparkles,
   ExternalLink,
 } from 'lucide-react';
-import { CATEGORY_MAP } from '../data/categories';
+import { CATEGORIES, CATEGORY_MAP } from '../data/categories';
 import { reverseLookupTerms } from '../utils/slopMatcher';
 import BeforeAfterSlider from './BeforeAfterSlider';
 import TermVisualDemo from './TermVisualDemo';
-
-const API_KEY_STORAGE = 'lexicon-vision-api-key';
 
 const AFFECTS_CHIPS = ['Lighting', 'Layout', 'Motion / Feel', 'Texture', 'Color', 'Edges'];
 const LOOKS_LIKE_CHIPS = ['Blurry', 'Glowing', 'Frozen', 'Layered', 'Sharp/Flat', 'Bouncy', 'Grainy'];
@@ -32,6 +29,50 @@ function toggleInList(list, item) {
   return list.includes(item) ? list.filter((i) => i !== item) : [...list, item];
 }
 
+function buildReverseLookupPrompt(terms, { includeAnnotatedImage, userNote }) {
+  const byCategory = CATEGORIES.map((cat) => {
+    const names = terms
+      .filter((t) => t.categories.includes(cat.id))
+      .map((t) => t.title);
+    if (names.length === 0) return null;
+    return `- ${cat.label}: ${names.join(', ')}`;
+  }).filter(Boolean);
+
+  const noteLine = userNote.trim()
+    ? `\nWhat I noticed / want to identify: "${userNote.trim()}"\n`
+    : '';
+
+  const textSection = [
+    'Analyze the attached image/screenshot and identify the 3 to 6 most prominent visual, UI, layout, typography, lighting, motion, or shader techniques shown.',
+    noteLine ? noteLine.trim() : null,
+    'Map each technique to the closest exact term from this Visual Lexicon list:',
+    byCategory.join('\n'),
+    '',
+    'For each matched term, reply with:',
+    '1. Exact Lexicon Term Name',
+    '2. Where it appears in the image (short, specific spot)',
+    '3. Why it works / how to prompt an AI to recreate it (1 line)',
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
+
+  if (!includeAnnotatedImage) return textSection;
+
+  const imageGenSection = [
+    '',
+    '---',
+    'ANNOTATED REFERENCE IMAGE (if your platform supports image generation):',
+    'Generate an annotated copy of my attached image in the style of a Visual Reference Library diagram:',
+    '- Keep the original image intact and clearly visible (do not replace or heavily restyle it).',
+    '- Draw crisp, thin callout leader lines with small dot anchors pointing directly to each identified visual element or region.',
+    '- Place clean, high-contrast rectangular label tags (rounded corners, subtle border, legible sans-serif text) containing ONLY the exact Lexicon term name (and an optional 2–3 word descriptor underneath).',
+    '- Arrange labels around the margins or open space so they never cover key focal details or overlap each other.',
+    '- Match every label in the image to the list you wrote above.',
+  ].join('\n');
+
+  return `${textSection}\n${imageGenSection}`;
+}
+
 export default function ReverseLookupPanel({
   terms,
   selectedTermIds,
@@ -43,38 +84,18 @@ export default function ReverseLookupPanel({
   const [looksLike, setLooksLike] = useState([]);
   const [contexts, setContexts] = useState([]);
 
-  // Tier 2: Optional Screenshot Paste + API Key
+  // Zero-API Prompt Builder for Screenshot Reverse Lookup
   const [showScreenshotPanel, setShowScreenshotPanel] = useState(false);
-  const [apiKey, setApiKey] = useState(() => {
-    try {
-      return localStorage.getItem(API_KEY_STORAGE) || '';
-    } catch {
-      return '';
-    }
-  });
-  const [pastedImage, setPastedImage] = useState(null); // { dataUrl, mimeType, base64 }
-  const [analyzing, setAnalyzing] = useState(false);
-  const [apiError, setApiError] = useState('');
-  const [aiMatchedIds, setAiMatchedIds] = useState([]);
-
-  useEffect(() => {
-    try {
-      if (apiKey.trim()) localStorage.setItem(API_KEY_STORAGE, apiKey.trim());
-      else localStorage.removeItem(API_KEY_STORAGE);
-    } catch {
-      // ignore storage errors
-    }
-  }, [apiKey]);
+  const [pastedImage, setPastedImage] = useState(null); // { dataUrl }
+  const [includeAnnotatedImage, setIncludeAnnotatedImage] = useState(true);
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
 
   const readImageFile = useCallback((file) => {
     if (!file || !file.type.startsWith('image/')) return;
-    setApiError('');
-    setAiMatchedIds([]);
     const reader = new FileReader();
     reader.onload = () => {
       const dataUrl = String(reader.result || '');
-      const base64 = dataUrl.split(',')[1] || '';
-      setPastedImage({ dataUrl, mimeType: file.type, base64 });
+      setPastedImage({ dataUrl });
     };
     reader.readAsDataURL(file);
   }, []);
@@ -99,83 +120,35 @@ export default function ReverseLookupPanel({
     return () => window.removeEventListener('paste', handlePaste);
   }, [showScreenshotPanel, readImageFile]);
 
-  const tier1Matches = useMemo(
+  const displayedTerms = useMemo(
     () => reverseLookupTerms(terms, query, { affects, looksLike, contexts }, 5),
     [terms, query, affects, looksLike, contexts]
   );
 
-  const displayedTerms = useMemo(() => {
-    if (aiMatchedIds.length > 0) {
-      return aiMatchedIds
-        .map((id) => terms.find((t) => t.id === id))
-        .filter(Boolean);
-    }
-    return tier1Matches;
-  }, [aiMatchedIds, terms, tier1Matches]);
+  const generatedPrompt = useMemo(
+    () =>
+      buildReverseLookupPrompt(terms, {
+        includeAnnotatedImage,
+        userNote: query,
+      }),
+    [terms, includeAnnotatedImage, query]
+  );
 
-  const handleAnalyzeScreenshot = async () => {
-    if (!pastedImage) return;
-    if (!apiKey.trim()) {
-      setApiError('Paste a Gemini Vision API key first (stored only in your browser localStorage).');
-      return;
-    }
-    setAnalyzing(true);
-    setApiError('');
-    setAiMatchedIds([]);
-
-    const validIds = terms.map((t) => `${t.id} (${t.title})`).join(', ');
-    const prompt = `Analyze this screenshot and identify the 3 to 5 most prominent visual, UI, lighting, typography, shader, or composition techniques shown. Return ONLY a JSON array of valid term IDs from this exact list (no prose, no markdown fences):\n${validIds}`;
-
+  const handleCopyPrompt = async () => {
     try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(
-          apiKey.trim()
-        )}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [
-              {
-                parts: [
-                  { text: prompt },
-                  {
-                    inline_data: {
-                      mime_type: pastedImage.mimeType,
-                      data: pastedImage.base64,
-                    },
-                  },
-                ],
-              },
-            ],
-          }),
-        }
-      );
-
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData?.error?.message || `API request failed (${res.status})`);
-      }
-
-      const data = await res.json();
-      const rawText =
-        data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '[]';
-      const cleaned = rawText.replace(/```json|```/g, '').trim();
-      const parsed = JSON.parse(cleaned);
-      const validIdSet = new Set(terms.map((t) => t.id));
-      const validMatches = Array.isArray(parsed)
-        ? parsed.filter((id) => typeof id === 'string' && validIdSet.has(id)).slice(0, 5)
-        : [];
-
-      if (validMatches.length === 0) {
-        setApiError('No valid Lexicon term IDs returned. Try a clearer screenshot or describe it above.');
-      } else {
-        setAiMatchedIds(validMatches);
-      }
-    } catch (err) {
-      setApiError(err?.message || 'Could not analyze screenshot.');
-    } finally {
-      setAnalyzing(false);
+      await navigator.clipboard.writeText(generatedPrompt);
+      setCopiedPrompt(true);
+      setTimeout(() => setCopiedPrompt(false), 2000);
+    } catch {
+      // Fallback for restricted clipboard contexts
+      const ta = document.createElement('textarea');
+      ta.value = generatedPrompt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      setCopiedPrompt(true);
+      setTimeout(() => setCopiedPrompt(false), 2000);
     }
   };
 
@@ -186,7 +159,7 @@ export default function ReverseLookupPanel({
     <div className="space-y-5">
       {/* Tier 1 Input */}
       <div className="space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <label htmlFor="reverse-lookup-input" className="text-xs font-semibold text-[#322F2B]">
             Describe what you see (Zero API, instant)
           </label>
@@ -200,7 +173,7 @@ export default function ReverseLookupPanel({
             }`}
           >
             <ImageIcon className="h-3.5 w-3.5" />
-            Paste Screenshot (Add API Key)
+            Screenshot Prompt (No API Key)
           </button>
         </div>
 
@@ -210,10 +183,7 @@ export default function ReverseLookupPanel({
             id="reverse-lookup-input"
             type="text"
             value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setAiMatchedIds([]);
-            }}
+            onChange={(e) => setQuery(e.target.value)}
             placeholder='e.g. "blurry circles in background", "game freezes on hit"...'
             className="w-full rounded-lg border border-[#141311]/18 bg-[#FAF8F4] py-3 pl-10 pr-8 text-sm text-[#141311] placeholder-[#7C766C] outline-none transition-colors focus:border-[#D94826]"
           />
@@ -221,6 +191,7 @@ export default function ReverseLookupPanel({
             <button
               type="button"
               onClick={() => setQuery('')}
+              aria-label="Clear description"
               className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6E685E] hover:text-[#141311]"
             >
               <X className="h-4 w-4" />
@@ -233,10 +204,7 @@ export default function ReverseLookupPanel({
             <button
               key={ex}
               type="button"
-              onClick={() => {
-                setQuery(ex);
-                setAiMatchedIds([]);
-              }}
+              onClick={() => setQuery(ex)}
               className="rounded-full border border-[#141311]/15 bg-[#FAF8F4] px-2.5 py-1 text-[10.5px] text-[#5C5850] transition-colors hover:border-[#141311] hover:text-[#141311]"
             >
               &ldquo;{ex}&rdquo;
@@ -245,68 +213,66 @@ export default function ReverseLookupPanel({
         </div>
       </div>
 
-      {/* Tier 2 Optional Screenshot Paste Box */}
+      {/* Zero-API Screenshot Prompt Builder */}
       {showScreenshotPanel && (
-        <div className="rounded-xl border border-sky-400/25 bg-[#131720] p-4 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-white">
-              <KeyRound className="h-3.5 w-3.5 text-sky-400" />
-              Optional Vision API Key (localStorage only)
+        <div className="space-y-3 rounded-xl border border-[#141311]/18 bg-[#FAF8F4] p-4 shadow-sm">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#141311]">
+                <Sparkles className="h-3.5 w-3.5 text-[#D94826]" />
+                Use your own AI platform — no API key needed
+              </div>
+              <p className="mt-0.5 text-[11px] text-[#5C5850]">
+                Copy this prompt and paste it with your screenshot into ChatGPT, Gemini, Claude, etc.
+              </p>
             </div>
             <button
               type="button"
               onClick={() => setShowScreenshotPanel(false)}
-              className="text-slate-500 hover:text-white"
+              aria-label="Close screenshot prompt builder"
+              className="rounded p-0.5 text-[#6E685E] hover:bg-[#ECE7DC] hover:text-[#141311]"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
 
-          <input
-            id="vision-api-key-input"
-            aria-label="Optional Gemini Vision API key"
-            type="password"
-            value={apiKey}
-            onChange={(e) => setApiKey(e.target.value)}
-            placeholder="Paste Gemini API key (never leaves your browser except to call Google API)"
-            className="w-full rounded-lg border border-white/10 bg-[#0B0D11] px-3 py-2 font-mono text-[11px] text-slate-200 placeholder-slate-500 outline-none focus:border-sky-400/50"
-          />
-
+          {/* Optional local screenshot preview */}
           <div
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               e.preventDefault();
               readImageFile(e.dataTransfer?.files?.[0]);
             }}
-            className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-white/15 bg-[#0B0D11]/80 p-4 text-center"
+            className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#141311]/20 bg-[#F5F2EB] p-3 text-center"
           >
             {pastedImage ? (
               <div className="relative w-full">
                 <img
                   src={pastedImage.dataUrl}
-                  alt="Pasted screenshot preview"
-                  className="max-h-40 w-full rounded-lg object-contain bg-black/40"
+                  alt="Local screenshot preview"
+                  className="max-h-40 w-full rounded-md bg-[#ECE7DC] object-contain"
                 />
                 <button
                   type="button"
-                  onClick={() => {
-                    setPastedImage(null);
-                    setAiMatchedIds([]);
-                    setApiError('');
-                  }}
-                  className="absolute top-2 right-2 rounded-full bg-black/75 p-1 text-slate-300 hover:text-white"
+                  onClick={() => setPastedImage(null)}
+                  aria-label="Remove screenshot preview"
+                  className="absolute right-2 top-2 rounded-full bg-[#141311]/80 p-1 text-white hover:bg-[#141311]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
             ) : (
-              <>
-                <ImageIcon className="h-5 w-5 text-slate-500" />
-                <p className="text-xs text-slate-300">
-                  Press <kbd className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px]">Ctrl+V</kbd> to paste or drop an image here
-                </p>
-                <label className="cursor-pointer rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 hover:bg-white/10">
-                  Choose Image File
+              <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-[#5C5850]">
+                <ImageIcon className="h-4 w-4 text-[#6E685E]" />
+                <span>
+                  Optional preview: press{' '}
+                  <kbd className="rounded border border-[#141311]/15 bg-[#FAF8F4] px-1.5 py-0.5 font-mono text-[10px] text-[#141311]">
+                    Ctrl+V
+                  </kbd>{' '}
+                  or drop an image (stays local)
+                </span>
+                <label className="cursor-pointer rounded-md border border-[#141311]/15 bg-[#FAF8F4] px-2 py-0.5 font-medium text-[#141311] hover:border-[#141311]">
+                  Browse
                   <input
                     type="file"
                     accept="image/*"
@@ -314,30 +280,75 @@ export default function ReverseLookupPanel({
                     onChange={(e) => readImageFile(e.target.files?.[0])}
                   />
                 </label>
-              </>
+              </div>
             )}
           </div>
 
-          {apiError && (
-            <div className="flex items-start gap-2 rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
-              <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
-              <span>{apiError}</span>
+          {/* Toggle for annotated image generation */}
+          <button
+            type="button"
+            role="switch"
+            aria-checked={includeAnnotatedImage}
+            onClick={() => setIncludeAnnotatedImage((v) => !v)}
+            className={`flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors ${
+              includeAnnotatedImage
+                ? 'border-[#D94826]/40 bg-[#D94826]/[0.06]'
+                : 'border-[#141311]/15 bg-[#F5F2EB] hover:border-[#141311]/30'
+            }`}
+          >
+            <div>
+              <div className="text-[11.5px] font-semibold text-[#141311]">
+                Include annotated image generation prompt
+              </div>
+              <div className="text-[10.5px] text-[#5C5850]">
+                For AIs with image gen — labels parts of your picture with Lexicon callouts like the Visual Reference Library.
+              </div>
             </div>
-          )}
+            <span
+              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                includeAnnotatedImage ? 'bg-[#D94826]' : 'bg-[#141311]/20'
+              }`}
+            >
+              <span
+                className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${
+                  includeAnnotatedImage ? 'translate-x-[18px]' : 'translate-x-[3px]'
+                }`}
+              />
+            </span>
+          </button>
+
+          {/* Prompt preview */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[10.5px] font-semibold uppercase tracking-wide text-[#5C5850]">
+                Ready-to-paste prompt
+              </span>
+              <span className="text-[10px] text-[#6E685E]">
+                Includes {terms.length} Lexicon terms
+              </span>
+            </div>
+            <pre className="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-lg border border-[#141311]/12 bg-[#F5F2EB] p-3 font-mono text-[10.5px] leading-relaxed text-[#322F2B]">
+              {generatedPrompt}
+            </pre>
+          </div>
 
           <button
             type="button"
-            disabled={!pastedImage || analyzing}
-            onClick={handleAnalyzeScreenshot}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-sky-400 py-2 text-xs font-bold text-[#0B0D11] transition hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-40"
+            onClick={handleCopyPrompt}
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D94826] py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#B9381B]"
           >
-            {analyzing ? (
+            {copiedPrompt ? (
               <>
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                Identifying Lexicon Terms...
+                <Check className="h-3.5 w-3.5" />
+                Copied! Paste into your AI with your screenshot
               </>
             ) : (
-              'Identify Techniques in Screenshot'
+              <>
+                <Copy className="h-3.5 w-3.5" />
+                {includeAnnotatedImage
+                  ? 'Copy Analysis + Annotated Image Prompt'
+                  : 'Copy Analysis Prompt'}
+              </>
             )}
           </button>
         </div>
@@ -355,10 +366,7 @@ export default function ReverseLookupPanel({
               <button
                 key={chip}
                 type="button"
-                onClick={() => {
-                  setAffects((prev) => toggleInList(prev, chip));
-                  setAiMatchedIds([]);
-                }}
+                onClick={() => setAffects((prev) => toggleInList(prev, chip))}
                 className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
                   active
                     ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
@@ -381,10 +389,7 @@ export default function ReverseLookupPanel({
               <button
                 key={chip}
                 type="button"
-                onClick={() => {
-                  setLooksLike((prev) => toggleInList(prev, chip));
-                  setAiMatchedIds([]);
-                }}
+                onClick={() => setLooksLike((prev) => toggleInList(prev, chip))}
                 className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
                   active
                     ? 'border-[#D94826] bg-[#D94826] text-white'
@@ -407,10 +412,7 @@ export default function ReverseLookupPanel({
               <button
                 key={chip}
                 type="button"
-                onClick={() => {
-                  setContexts((prev) => toggleInList(prev, chip));
-                  setAiMatchedIds([]);
-                }}
+                onClick={() => setContexts((prev) => toggleInList(prev, chip))}
                 className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
                   active
                     ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
@@ -426,21 +428,8 @@ export default function ReverseLookupPanel({
 
       {/* Results (Top 3-5 Cards with live Before/After Sliders) */}
       <div className="space-y-4">
-        {aiMatchedIds.length > 0 && (
-          <div className="flex items-center justify-between text-[11px] text-sky-300">
-            <span>Screenshot matches ({displayedTerms.length})</span>
-            <button
-              type="button"
-              onClick={() => setAiMatchedIds([])}
-              className="text-slate-400 hover:text-white"
-            >
-              Back to text search
-            </button>
-          </div>
-        )}
-
         {displayedTerms.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-white/10 bg-[#131720]/40 p-6 text-center text-xs text-slate-400">
+          <div className="rounded-xl border border-dashed border-[#141311]/20 bg-[#FAF8F4] p-6 text-center text-xs font-medium text-[#5C5850]">
             {hasAnyFilter
               ? 'No matching terms found. Try broadening your description or toggling fewer chips.'
               : 'Describe a visual effect or tap any quick filter chip above to find the exact term.'}
