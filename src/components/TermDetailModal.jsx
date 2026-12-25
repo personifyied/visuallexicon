@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Copy, Check, Plus, Link2 } from 'lucide-react';
 import { CATEGORY_MAP } from '../data/categories';
-import BeforeAfterSlider from './BeforeAfterSlider';
+import BeforeAfterSlider, { MOTION_DEMO_IDS } from './BeforeAfterSlider';
 import TermVisualDemo from './TermVisualDemo';
 
 const SNIPPET_TABS = [
@@ -20,6 +20,7 @@ export default function TermDetailModal({
 }) {
   const [activeTab, setActiveTab] = useState('imageGen');
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState('');
 
   useEffect(() => {
     setCopied(false);
@@ -40,25 +41,34 @@ export default function TermDetailModal({
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(snippet);
+      setCopyError('');
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback ignored
+      setCopyError('Clipboard unavailable — select and copy manually.');
+      setTimeout(() => setCopyError(''), 3000);
     }
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
       {/* Blurred Glass Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/75 backdrop-blur-md"
+      <button
+        type="button"
+        aria-label="Close modal backdrop"
+        className="absolute inset-0 bg-black/75 backdrop-blur-md cursor-default"
         onClick={onClose}
       />
 
       {/* Modal Container */}
-      <div className="animate-modal-in relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#131720] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.9)]">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="term-detail-modal-title"
+        className="animate-modal-in relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[#141311]/20 bg-[#FAF8F4] text-[#141311] shadow-[0_32px_80px_-20px_rgba(20,19,17,0.55)]"
+      >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#141311]/12 px-6 py-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-1.5">
               {term.categories.map((catId) => {
@@ -66,7 +76,7 @@ export default function TermDetailModal({
                 return (
                   <span
                     key={catId}
-                    className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
+                    className="rounded px-2 py-0.5 text-[10px] font-semibold"
                     style={{
                       backgroundColor: cat?.bg,
                       color: cat?.color,
@@ -78,22 +88,22 @@ export default function TermDetailModal({
                 );
               })}
               {term.categories.length > 1 && (
-                <span className="rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-slate-300">
+                <span className="rounded border border-[#141311]/15 bg-[#ECE7DC] px-2 py-0.5 text-[10px] font-medium text-[#5C5850]">
                   Cross-domain overlap
                 </span>
               )}
             </div>
-            <h2 className="text-xl font-bold tracking-tight text-white">{term.title}</h2>
+            <h2 id="term-detail-modal-title" className="font-serif text-3xl font-normal tracking-tight text-[#141311]">{term.title}</h2>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => onToggleTray(term)}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                 isSelected
-                  ? 'border-sky-300/60 bg-sky-400 text-[#0B0D11]'
-                  : 'border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white'
+                  ? 'border-[#141311] bg-[#141311] text-[#FAF8F4]'
+                  : 'border-[#141311]/20 bg-[#FAF8F4] text-[#141311] hover:border-[#D94826] hover:bg-[#D94826] hover:text-white'
               }`}
             >
               {isSelected ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
@@ -103,7 +113,7 @@ export default function TermDetailModal({
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-400 transition hover:bg-white/10 hover:text-white"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#141311]/15 bg-[#ECE7DC] text-[#5C5850] transition-colors hover:bg-[#141311] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -111,28 +121,25 @@ export default function TermDetailModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
-          {/* Interactive Before / After Comparison Slider */}
+        <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
           <BeforeAfterSlider
+            demoKey={term.id}
+            isMotion={MOTION_DEMO_IDS.has(term.id)}
             beforeContent={<TermVisualDemo term={term} variant="before" />}
             afterContent={<TermVisualDemo term={term} variant="after" />}
           />
 
-          {/* Plain-English Explanation + Replaces Badge */}
           <div className="space-y-2.5">
-            <p className="text-sm leading-relaxed text-slate-200">{term.summary}</p>
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-amber-400/25 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200">
-              <span className="font-semibold uppercase tracking-wider text-[10px] text-amber-300/90">
-                Replaces:
-              </span>
+            <p className="text-sm leading-relaxed text-[#322F2B]">{term.summary}</p>
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-md border border-[#D94826]/30 bg-[#D94826]/8 px-3 py-1.5 text-xs text-[#8C2812]">
+              <span className="font-semibold">Replaces:</span>
               <span>&ldquo;{term.replaces}&rdquo;</span>
             </div>
           </div>
 
-          {/* Tabbed Copyable Prompt Snippets */}
-          <div className="space-y-2.5 rounded-xl border border-white/[0.08] bg-[#0B0D11] p-4">
+          <div className="space-y-2.5 rounded-lg border border-[#141311]/12 bg-[#ECE7DC]/70 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex rounded-lg border border-white/10 bg-[#131720] p-0.5">
+              <div className="inline-flex rounded-md border border-[#141311]/12 bg-[#FAF8F4] p-0.5">
                 {SNIPPET_TABS.map((tab) => (
                   <button
                     key={tab.id}
@@ -141,10 +148,10 @@ export default function TermDetailModal({
                       setActiveTab(tab.id);
                       setCopied(false);
                     }}
-                    className={`rounded-md px-3 py-1 text-xs font-semibold transition ${
+                    className={`rounded px-3 py-1 text-xs font-semibold transition-colors ${
                       activeTab === tab.id
-                        ? 'bg-sky-400 text-[#0B0D11]'
-                        : 'text-slate-400 hover:text-white'
+                        ? 'bg-[#141311] text-[#FAF8F4]'
+                        : 'text-[#5C5850] hover:text-[#141311]'
                     }`}
                   >
                     {tab.label}
@@ -154,23 +161,25 @@ export default function TermDetailModal({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-500/15 hover:text-sky-200"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#141311]/20 bg-[#FAF8F4] px-3 py-1.5 text-xs font-semibold text-[#141311] transition-colors hover:border-[#141311] hover:bg-[#141311] hover:text-white"
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? 'Copied!' : 'Copy Snippet'}
               </button>
             </div>
-            <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-xs leading-relaxed text-slate-200">
+            <pre className="overflow-x-auto whitespace-pre-wrap rounded-md bg-[#141311] p-3.5 font-mono text-xs leading-relaxed text-[#F5F2EB]">
               {snippet}
             </pre>
+            {copyError && (
+              <p role="alert" className="text-[11px] text-[#B9381B]">{copyError}</p>
+            )}
           </div>
 
-          {/* Related Terms */}
           {related.length > 0 && (
             <div className="space-y-2">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#5C5850]">
                 <Link2 className="h-3.5 w-3.5" />
-                Connected Graph Nodes
+                Connected terms
               </div>
               <div className="flex flex-wrap gap-2">
                 {related.map((rel) => {
@@ -180,12 +189,9 @@ export default function TermDetailModal({
                       key={rel.id}
                       type="button"
                       onClick={() => onOpenTerm(rel)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-500/10 hover:text-white"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#141311]/15 bg-[#FAF8F4] px-3 py-1 text-xs font-medium text-[#141311] transition-colors hover:border-[#141311] hover:bg-[#ECE7DC]"
                     >
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: cat?.color }}
-                      />
+                      <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: cat?.color }} />
                       {rel.title}
                     </button>
                   );

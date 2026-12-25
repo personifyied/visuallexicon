@@ -8,8 +8,9 @@ export default function DomainIntentMatrix({
   selectedTermIds,
   onOpenTerm,
   onToggleTray,
+  hasTray = false,
 }) {
-  const [selectedCell, setSelectedCell] = useState(null); // { intentId, catId }
+  const [selectedCell, setSelectedCell] = useState(null);
 
   const matrix = useMemo(() => {
     const map = new Map();
@@ -30,30 +31,43 @@ export default function DomainIntentMatrix({
     return matrix.get(`${selectedCell.intentId}::${selectedCell.catId}`) || [];
   }, [selectedCell, matrix]);
 
+  const handleSelectCell = (intentId, catId) => {
+    const isSame = selectedCell?.intentId === intentId && selectedCell?.catId === catId;
+    if (isSame) {
+      setSelectedCell(null);
+      return;
+    }
+    setSelectedCell({ intentId, catId });
+    setTimeout(() => {
+      document.getElementById('matrix-results-section')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }, 60);
+  };
+
   const activeIntent = selectedCell ? INTENT_HUBS.find((h) => h.id === selectedCell.intentId) : null;
   const activeCat = selectedCell ? CATEGORIES.find((c) => c.id === selectedCell.catId) : null;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 pb-32 sm:px-6 lg:px-8">
-      <div className="space-y-1">
-        <h2 className="text-lg font-bold text-white">Domain × Intent Matrix</h2>
-        <p className="text-xs text-slate-400">
-          Zero overlapping lines — click any cell to inspect the exact visual fixes for that combination, sorted by popularity.
+    <div className={`mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8 ${hasTray ? 'pb-36' : 'pb-16'}`}>
+      <div className="space-y-1 border-b border-[#141311]/12 pb-4">
+        <h2 className="font-serif text-3xl text-[#141311]">Domain × Intent Matrix</h2>
+        <p className="text-xs text-[#5C5850]">
+          Click any cell to jump straight to the exact visual fixes for that combination.
         </p>
       </div>
 
-      {/* Fixed Predictable Table */}
-      <div className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#131720]/70">
+      <div className="overflow-x-auto rounded-xl border border-[#141311]/15 bg-[#FAF8F4]">
         <table className="w-full min-w-[760px] border-collapse text-left">
           <thead>
-            <tr className="border-b border-white/[0.08]">
-              <th className="p-3.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                Vague Intent \ Domain
+            <tr className="border-b border-[#141311]/12 bg-[#ECE7DC]/70">
+              <th className="p-3.5 text-xs font-semibold text-[#5C5850]">
+                Intent \ Domain
               </th>
               {CATEGORIES.map((cat) => (
                 <th key={cat.id} className="p-3.5">
-                  <div className="flex items-center gap-1.5 text-xs font-bold" style={{ color: cat.color }}>
-                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: cat.color }} />
+                  <div className="text-xs font-bold" style={{ color: cat.color }}>
                     {cat.shortLabel}
                   </div>
                 </th>
@@ -62,10 +76,10 @@ export default function DomainIntentMatrix({
           </thead>
           <tbody>
             {INTENT_HUBS.map((intent) => (
-              <tr key={intent.id} className="border-b border-white/[0.05] last:border-b-0">
+              <tr key={intent.id} className="border-b border-[#141311]/10 last:border-b-0">
                 <td className="p-3.5 align-top">
-                  <div className="text-xs font-bold text-white">{intent.shortLabel}</div>
-                  <div className="mt-0.5 max-w-[180px] text-[10.5px] leading-snug text-slate-500">
+                  <div className="text-xs font-bold text-[#141311]">{intent.shortLabel}</div>
+                  <div className="mt-0.5 max-w-[180px] text-[10.5px] leading-snug text-[#6E685E]">
                     {intent.description}
                   </div>
                 </td>
@@ -78,30 +92,26 @@ export default function DomainIntentMatrix({
                       <button
                         type="button"
                         disabled={items.length === 0}
-                        onClick={() =>
-                          setSelectedCell(isActive ? null : { intentId: intent.id, catId: cat.id })
-                        }
-                        className={`flex h-full min-h-[78px] w-full flex-col items-start justify-between rounded-xl border p-2.5 text-left transition ${
+                        onClick={() => handleSelectCell(intent.id, cat.id)}
+                        className={`flex h-full min-h-[78px] w-full flex-col items-start justify-between rounded-lg border p-2.5 text-left transition-colors ${
                           items.length === 0
-                            ? 'cursor-default border-transparent bg-white/[0.01] opacity-30'
+                            ? 'cursor-default border-transparent bg-[#ECE7DC]/35 opacity-40'
                             : isActive
-                            ? 'border-sky-400 bg-sky-500/15 shadow-[0_0_20px_-8px_rgba(56,189,248,0.8)]'
-                            : 'border-white/[0.06] bg-[#0B0D11]/70 hover:border-white/25 hover:bg-[#181f2d]'
+                            ? 'border-[#D94826] bg-[#D94826]/10'
+                            : 'border-[#141311]/12 bg-[#F5F2EB] hover:border-[#141311]/45 hover:bg-[#ECE7DC]'
                         }`}
                       >
-                        <div className="flex w-full items-center justify-between">
-                          <span
-                            className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold"
-                            style={{
-                              backgroundColor: items.length > 0 ? cat.bg : 'transparent',
-                              color: items.length > 0 ? cat.color : '#64748b',
-                            }}
-                          >
-                            {items.length}
-                          </span>
-                        </div>
+                        <span
+                          className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold"
+                          style={{
+                            backgroundColor: items.length > 0 ? cat.bg : 'transparent',
+                            color: items.length > 0 ? cat.color : '#6E685E',
+                          }}
+                        >
+                          {items.length}
+                        </span>
                         {items.length > 0 && (
-                          <div className="mt-1.5 line-clamp-2 text-[10.5px] leading-snug text-slate-300">
+                          <div className="mt-1.5 line-clamp-2 text-[10.5px] leading-snug text-[#322F2B]">
                             {items
                               .slice(0, 2)
                               .map((i) => i.title.split(' (')[0])
@@ -119,22 +129,21 @@ export default function DomainIntentMatrix({
         </table>
       </div>
 
-      {/* Selected Cell Results */}
       {selectedCell && activeItems.length > 0 && (
-        <div className="space-y-4 pt-2">
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-2">
-            <h3 className="text-sm font-bold text-white">
+        <div id="matrix-results-section" className="scroll-mt-24 space-y-4 pt-2">
+          <div className="flex items-center justify-between border-b border-[#141311]/12 pb-2">
+            <h3 className="text-sm font-bold text-[#141311]">
               <span style={{ color: activeCat?.color }}>{activeCat?.label}</span>
-              <span className="mx-2 text-slate-500">×</span>
+              <span className="mx-2 text-[#6E685E]">×</span>
               <span style={{ color: activeIntent?.color }}>{activeIntent?.shortLabel}</span>
-              <span className="ml-2 text-xs font-normal text-slate-400">
-                ({activeItems.length} fixes, ranked by popularity)
+              <span className="ml-2 text-xs font-normal text-[#5C5850]">
+                ({activeItems.length} fixes)
               </span>
             </h3>
             <button
               type="button"
               onClick={() => setSelectedCell(null)}
-              className="text-xs text-slate-400 hover:text-white"
+              className="text-xs font-medium text-[#5C5850] hover:text-[#141311]"
             >
               Clear selection
             </button>

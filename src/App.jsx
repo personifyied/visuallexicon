@@ -1,46 +1,138 @@
-import React, { useEffect, useMemo, useState, useCallback } from 'react';
+import React, { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import {
   PanelLeft,
   Grid3x3,
   Network,
-  LayoutGrid,
   AlignLeft,
   Search,
   Wand2,
   X,
   ScanSearch,
+  BookImage,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import termsData from './data/terms.json';
-import { CATEGORIES } from './data/categories';
+import archetypesData from './data/archetypes.json';
 import SplitPaneExplorer from './components/SplitPaneExplorer';
 import DomainIntentMatrix from './components/DomainIntentMatrix';
 import KnowledgeGraph from './components/KnowledgeGraph';
-import IntentGridView from './components/IntentGridView';
 import AZIndexView from './components/AZIndexView';
+import ReferencesView from './components/ReferencesView';
 import TermDetailModal from './components/TermDetailModal';
 import SlopConverterDrawer from './components/SlopConverterDrawer';
 import FloatingPromptTray from './components/FloatingPromptTray';
 
 const STORAGE_KEY = 'lexicon-prompt-tray-v1';
 const USAGE_KEY = 'lexicon-term-usage-v1';
+const THEME_KEY = 'lexicon-theme';
 
 const VIEW_MODES = [
   { id: 'explorer', label: 'Explorer', icon: PanelLeft },
   { id: 'matrix', label: 'Matrix', icon: Grid3x3 },
-  { id: 'intent', label: 'Intent Grid', icon: LayoutGrid },
-  { id: 'az', label: 'A–Z', icon: AlignLeft },
+  { id: 'az', label: 'Index', icon: AlignLeft },
+  { id: 'references', label: 'References', icon: BookImage },
   { id: 'graph', label: 'Graph', icon: Network },
 ];
 
 export default function App() {
-  const [viewMode, setViewMode] = useState('explorer');
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [sortMode, setSortMode] = useState('popular');
+  const readInitialParams = () => {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      const validViews = new Set(VIEW_MODES.map((m) => m.id));
+      const v = p.get('view');
+      const cat = p.get('cat');
+      const sort = p.get('sort');
+      const termId = p.get('term');
+      return {
+        view: v && validViews.has(v) ? v : 'explorer',
+        cat: cat || 'all',
+        sort: sort || 'popular',
+        term: termId ? termsData.find((t) => t.id === termId) || null : null,
+      };
+    } catch {
+      return { view: 'explorer', cat: 'all', sort: 'popular', term: null };
+    }
+  };
+
+  const initial = useMemo(() => readInitialParams(), []);
+  const [viewMode, setViewMode] = useState(initial.view);
+  const [activeCategory, setActiveCategory] = useState(initial.cat);
+  const [sortMode, setSortMode] = useState(initial.sort);
+  const searchInputRef = useRef(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeTerm, setActiveTerm] = useState(null);
+
+  // Global Cmd+K / Ctrl+K shortcut to focus search (inspired by Linear Dark SaaS archetype)
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        searchInputRef.current?.select();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+  const [activeTerm, setActiveTerm] = useState(initial.term);
   const [slopOpen, setSlopOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState('slop');
   const [slopInitialPhrase, setSlopInitialPhrase] = useState('looks flat');
+  const [graphSpotlight, setGraphSpotlight] = useState(null);
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      return localStorage.getItem(THEME_KEY) === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) root.classList.add('dark');
+    else root.classList.remove('dark');
+    try {
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    } catch {
+      // ignore
+    }
+  }, [isDark]);
+
+  // Scroll back to top whenever switching views (so Index never hides its letter bar)
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [viewMode]);
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      params.set('view', viewMode);
+      if (activeCategory !== 'all') params.set('cat', activeCategory);
+      else params.delete('cat');
+      if (sortMode !== 'popular') params.set('sort', sortMode);
+      else params.delete('sort');
+      if (activeTerm?.id) params.set('term', activeTerm.id);
+      else params.delete('term');
+      const next = `${window.location.pathname}?${params.toString()}`;
+      if (next !== `${window.location.pathname}${window.location.search}`) {
+        window.history.replaceState(null, '', next);
+      }
+    } catch {
+      // ignore
+    }
+  }, [viewMode, activeCategory, sortMode, activeTerm]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = readInitialParams();
+      setViewMode(next.view);
+      setActiveCategory(next.cat);
+      setSortMode(next.sort);
+      setActiveTerm(next.term);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const [selectedTermIds, setSelectedTermIds] = useState(() => {
     try {
@@ -95,7 +187,7 @@ export default function App() {
     const q = searchQuery.trim().toLowerCase();
     const list = termsData.filter((term) => {
       const catMatch =
-        activeCategory === 'all' || term.categories.includes(activeCategory);
+        viewMode === 'matrix' || activeCategory === 'all' || term.categories.includes(activeCategory);
       if (!catMatch) return false;
       if (!q) return true;
       return (
@@ -117,7 +209,7 @@ export default function App() {
       list.sort((a, b) => a.title.localeCompare(b.title));
     }
     return list;
-  }, [activeCategory, searchQuery, sortMode, usageCounts]);
+  }, [viewMode, activeCategory, searchQuery, sortMode, usageCounts]);
 
   const selectedTerms = useMemo(
     () =>
@@ -154,39 +246,51 @@ export default function App() {
     setSlopOpen(true);
   }, []);
 
+  const handleLoadArchetypeIntoTray = useCallback((terms) => {
+    setSelectedTermIds((prev) => {
+      const next = new Set(prev);
+      terms.forEach((t) => {
+        if (t?.id) next.add(t.id);
+      });
+      return Array.from(next);
+    });
+  }, []);
+
+  const handleViewArchetypeOnGraph = useCallback((arch) => {
+    setActiveCategory('all');
+    setGraphSpotlight({ title: arch.title, termIds: arch.termIds || [] });
+    setViewMode('graph');
+  }, []);
+
   const isFullHeightView = viewMode === 'graph' || viewMode === 'explorer';
+  const hasTray = selectedTerms.length > 0;
 
   return (
     <div
-      className={`flex flex-col bg-[#0B0D11] text-slate-100 ${
+      className={`drafting-paper flex flex-col text-[#141311] ${
         isFullHeightView ? 'h-screen overflow-hidden' : 'min-h-screen'
       }`}
     >
-      {/* Sticky Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#0B0D11]/90 backdrop-blur-xl">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      {/* Single Compact Sticky Top Bar (redundant 2nd filter strip removed!) */}
+      <header className="sticky top-0 z-30 border-b border-[#141311]/12 bg-[#FAF8F4]/95 backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-2 sm:px-6">
           {/* Brand */}
-          <div className="flex shrink-0 items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-sky-400/35 bg-gradient-to-br from-sky-500/25 to-violet-500/20 shadow-[0_0_20px_rgba(56,189,248,0.22)]">
-              <span className="h-2.5 w-2.5 rounded-full bg-sky-300 shadow-[0_0_10px_#38BDF8]" />
+          <div className="flex shrink-0 items-center gap-2.5">
+            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#141311]">
+              <span className="h-2 w-2 rotate-45 bg-[#D94826]" />
             </div>
-            <div className="leading-tight">
-              <div className="flex items-center gap-2">
-                <h1 className="text-sm font-bold tracking-tight text-white">Lexicon</h1>
-                <span className="hidden rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-400 sm:inline">
-                  {termsData.length} terms
-                </span>
-              </div>
-              <p className="hidden text-[10px] text-slate-500 md:block">
-                Visual Prompting Dictionary &amp; Slop Converter
-              </p>
+            <div className="flex items-baseline gap-2">
+              <h1 className="font-serif text-xl font-normal tracking-tight text-[#141311]">Lexicon</h1>
+              <span className="hidden rounded border border-[#141311]/20 bg-[#ECE7DC] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#322F2B] sm:inline">
+                {termsData.length} terms
+              </span>
             </div>
           </div>
 
-          {/* View Mode Switcher */}
+          {/* 3 Primary Views + Graph */}
           <nav
             aria-label="View mode"
-            className="order-3 flex w-full items-center justify-center overflow-x-auto rounded-xl border border-white/[0.08] bg-[#131720] p-1 sm:order-2 sm:w-auto"
+            className="order-3 flex w-full items-center justify-center rounded-lg border border-[#141311]/12 bg-[#ECE7DC] p-0.5 sm:order-2 sm:w-auto"
           >
             {VIEW_MODES.map(({ id, label, icon: Icon }) => {
               const active = viewMode === id;
@@ -195,10 +299,10 @@ export default function App() {
                   key={id}
                   type="button"
                   onClick={() => setViewMode(id)}
-                  className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition sm:px-3 ${
+                  className={`inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors sm:flex-initial sm:px-3 ${
                     active
-                      ? 'bg-white text-[#0B0D11] shadow-sm'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#141311] text-[#FAF8F4]'
+                      : 'text-[#5C5850] hover:text-[#141311]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -209,21 +313,28 @@ export default function App() {
           </nav>
 
           {/* Search + Action Drawers */}
-          <div className="order-2 flex items-center gap-2 sm:order-3">
-            <div className="relative hidden xl:block">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+          <div className="order-2 flex items-center gap-1.5 sm:order-3 sm:gap-2">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6E685E]" />
               <input
-                type="text"
+                ref={searchInputRef}
+                type="search"
+                aria-label="Search visual terms or vague phrases"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search term or vague phrase..."
-                className="w-52 rounded-xl border border-white/[0.08] bg-[#131720] py-1.5 pl-8 pr-7 text-xs text-slate-200 placeholder-slate-500 outline-none transition focus:border-sky-400/50 focus:ring-2 focus:ring-sky-500/15"
+                placeholder="Search..."
+                className="w-28 rounded-lg border border-[#141311]/15 bg-[#FAF8F4] py-1.5 pl-8 pr-6 text-xs text-[#141311] placeholder-[#6E685E] outline-none transition-colors focus:border-[#D94826] sm:w-44 lg:pr-12"
               />
+              {!searchQuery && (
+                <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-[#141311]/15 bg-[#ECE7DC] px-1 py-0.5 font-mono text-[9px] font-medium text-[#5C5850] lg:inline">
+                  Ctrl K
+                </kbd>
+              )}
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[#6E685E] hover:text-[#141311]"
                   aria-label="Clear search"
                 >
                   <X className="h-3.5 w-3.5" />
@@ -233,14 +344,25 @@ export default function App() {
 
             <button
               type="button"
+              onClick={() => setIsDark((d) => !d)}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#141311]/20 bg-[#FAF8F4] text-[#141311] transition-colors hover:border-[#141311] hover:bg-[#ECE7DC]"
+            >
+              {isDark ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-[#322F2B]" />}
+            </button>
+
+            <button
+              type="button"
               onClick={() => {
                 setDrawerTab('reverse');
                 setSlopOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-200 transition hover:border-sky-400/60 hover:bg-sky-500/20"
+              aria-label="Open Reverse Lookup"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#141311]/20 bg-[#FAF8F4] px-2.5 py-1.5 text-xs font-semibold text-[#141311] transition-colors hover:border-[#141311] hover:bg-[#ECE7DC]"
             >
-              <ScanSearch className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Reverse Lookup</span>
+              <ScanSearch className="h-3.5 w-3.5 text-[#D94826]" />
+              <span className="hidden md:inline">Reverse</span>
             </button>
 
             <button
@@ -250,57 +372,13 @@ export default function App() {
                 setDrawerTab('slop');
                 setSlopOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-violet-400/45 bg-gradient-to-r from-violet-600/80 to-fuchsia-600/80 px-3 py-1.5 text-xs font-bold text-white shadow-[0_0_24px_-6px_rgba(167,139,250,0.85)] transition hover:from-violet-500 hover:to-fuchsia-500"
+              aria-label="Open Slop Converter"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#D94826] px-2.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#B9381B] sm:px-3"
             >
               <Wand2 className="h-3.5 w-3.5" />
-              <span>Slop Converter</span>
+              <span className="hidden sm:inline">Slop Converter</span>
             </button>
           </div>
-        </div>
-
-        {/* Category Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto border-t border-white/[0.06] px-4 py-2 sm:px-6">
-          <button
-            type="button"
-            onClick={() => setActiveCategory('all')}
-            className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-semibold transition ${
-              activeCategory === 'all'
-                ? 'border-white/30 bg-white text-[#0B0D11]'
-                : 'border-white/[0.08] bg-[#131720] text-slate-400 hover:border-white/20 hover:text-white'
-            }`}
-          >
-            All ({termsData.length})
-          </button>
-          {CATEGORIES.map((cat) => {
-            const count = termsData.filter((t) => t.categories.includes(cat.id)).length;
-            const active = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setActiveCategory(active ? 'all' : cat.id)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition"
-                style={
-                  active
-                    ? {
-                        backgroundColor: cat.bg,
-                        borderColor: cat.color,
-                        color: cat.color,
-                        boxShadow: `0 0 16px -6px ${cat.color}`,
-                      }
-                    : {
-                        backgroundColor: '#131720',
-                        borderColor: 'rgba(255,255,255,0.08)',
-                        color: '#94a3b8',
-                      }
-                }
-              >
-                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: cat.color }} />
-                <span>{cat.shortLabel}</span>
-                <span className="font-mono text-[10px] opacity-65">{count}</span>
-              </button>
-            );
-          })}
         </div>
       </header>
 
@@ -314,8 +392,11 @@ export default function App() {
             onToggleTray={toggleTrayTerm}
             sortMode={sortMode}
             onChangeSortMode={setSortMode}
+            activeCategory={activeCategory}
+            onSelectCategory={setActiveCategory}
             usageCounts={usageCounts}
             onTrackUsage={trackUsage}
+            hasTray={hasTray}
           />
         )}
 
@@ -325,16 +406,7 @@ export default function App() {
             selectedTermIds={selectedTermIds}
             onOpenTerm={handleOpenTerm}
             onToggleTray={toggleTrayTerm}
-          />
-        )}
-
-        {viewMode === 'intent' && (
-          <IntentGridView
-            terms={filteredTerms}
-            selectedTermIds={selectedTermIds}
-            onOpenTerm={handleOpenTerm}
-            onToggleTray={toggleTrayTerm}
-            onOpenSlopWithPhrase={handleOpenSlopWithPhrase}
+            hasTray={hasTray}
           />
         )}
 
@@ -344,6 +416,18 @@ export default function App() {
             selectedTermIds={selectedTermIds}
             onOpenTerm={handleOpenTerm}
             onToggleTray={toggleTrayTerm}
+          />
+        )}
+
+        {viewMode === 'references' && (
+          <ReferencesView
+            archetypes={archetypesData.archetypes || []}
+            terms={termsData}
+            searchQuery={searchQuery}
+            onOpenTerm={handleOpenTerm}
+            onLoadIntoTray={handleLoadArchetypeIntoTray}
+            onViewOnGraph={handleViewArchetypeOnGraph}
+            hasTray={hasTray}
           />
         )}
 
@@ -357,6 +441,9 @@ export default function App() {
             selectedTermIds={selectedTermIds}
             onToggleTrayTerm={toggleTrayTerm}
             searchQuery={searchQuery}
+            spotlightTermIds={graphSpotlight?.termIds || null}
+            spotlightTitle={graphSpotlight?.title || ''}
+            onClearSpotlight={() => setGraphSpotlight(null)}
           />
         )}
       </main>

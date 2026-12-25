@@ -1153,34 +1153,24 @@ export default function TermVisualDemo({ term, variant = 'after' }) {
       );
 
     default:
+      // Honest typographic specimen tile instead of a fake dark card repeating title + summary
       return (
-        <BaseCanvas className="p-6">
+        <div className="pointer-events-none select-none flex h-full w-full flex-col items-center justify-center bg-[#EFEAE0] px-6 text-center">
+          <span
+            className="mb-2 h-1.5 w-8 rounded-full"
+            style={{ backgroundColor: isAfter ? accent : '#B8B1A4' }}
+          />
           <div
-            className="relative flex h-40 w-64 flex-col justify-between overflow-hidden rounded-2xl border p-4"
-            style={
-              isAfter
-                ? {
-                    borderColor: accent,
-                    background: `radial-gradient(circle at 85% 15%, ${accent}38, #131720 68%)`,
-                    boxShadow: `0 16px 36px -12px ${accent}77`,
-                  }
-                : { borderColor: 'rgba(100,116,139,0.35)', background: '#17191f' }
-            }
+            className={`font-serif text-2xl leading-tight tracking-tight sm:text-3xl ${
+              isAfter ? 'text-[#141311]' : 'italic text-[#7C766C]'
+            }`}
           >
-            <div className="flex items-center justify-between">
-              <span className="inline-block h-2.5 w-14 rounded-full" style={{ backgroundColor: isAfter ? accent : '#475569' }} />
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider" style={{ color: isAfter ? accent : '#64748b' }}>
-                {isAfter ? 'APPLIED' : 'PLAIN'}
-              </span>
-            </div>
-            <div>
-              <div className={`text-sm font-bold ${isAfter ? 'text-white' : 'text-slate-400'}`}>{term.title}</div>
-              <div className="mt-1 line-clamp-2 text-[10.5px] leading-relaxed text-slate-400">
-                {isAfter ? term.summary : `Without this: "${term.replaces}"`}
-              </div>
-            </div>
+            {isAfter ? term.title : `“${term.replaces}”`}
           </div>
-        </BaseCanvas>
+          <div className="mt-2 font-mono text-[10px] text-[#6E685E]">
+            {isAfter ? primaryCat.shortLabel : 'Baseline prompt'}
+          </div>
+        </div>
       );
   }
 }

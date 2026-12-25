@@ -1,33 +1,66 @@
+/**
+ * Compiles selected Lexicon terms into a natural, cohesive prompt grouped by role
+ * (structure/layout, motion/feel, lighting/color/finish) rather than a raw comma mashup.
+ */
 export function compilePrompt(terms, mode = 'imageGen', originalVague = '') {
   if (!terms || terms.length === 0) return '';
 
   const cleanTerms = terms.filter(Boolean);
+  const vague = originalVague.trim();
 
   if (mode === 'imageGen') {
-    const snippets = cleanTerms.map((t) => t.prompts?.imageGen || t.title).join(', ');
-    return cleanTerms.length === 1
-      ? `${snippets}.`
-      : `${snippets}, cohesive art direction, high visual clarity.`;
+    const layout = cleanTerms.filter((t) =>
+      t.categories.some((c) => c === 'web-design' || c === 'app-design' || c === 'graphics')
+    );
+    const lighting = cleanTerms.filter(
+      (t) => !layout.includes(t) && t.categories.includes('visuals')
+    );
+    const motionOrGame = cleanTerms.filter(
+      (t) => !layout.includes(t) && !lighting.includes(t)
+    );
+
+    const sentences = [];
+    if (layout.length > 0) {
+      sentences.push(
+        `Compose the scene using ${layout.map((t) => t.title).join(' and ')}: ${layout
+          .map((t) => t.prompts?.imageGen || t.summary)
+          .join('; ')}.`
+      );
+    }
+    if (lighting.length > 0) {
+      sentences.push(
+        `Light it with ${lighting.map((t) => t.title).join(' and ')} — ${lighting
+          .map((t) => t.prompts?.imageGen || t.summary)
+          .join('; ')}.`
+      );
+    }
+    if (motionOrGame.length > 0) {
+      sentences.push(
+        `Capture ${motionOrGame.map((t) => t.title).join(' and ')} (${motionOrGame
+          .map((t) => t.prompts?.imageGen || t.summary)
+          .join('; ')}).`
+      );
+    }
+    return sentences.join(' ');
   }
 
   if (mode === 'webCss') {
-    const intro = originalVague.trim()
-      ? `Upgrade this interface (replacing "${originalVague.trim()}") using these concrete techniques:\n`
-      : `Apply the following concrete UI/CSS techniques:\n`;
-    const bullets = cleanTerms
-      .map((t) => `- **${t.title}**: ${t.prompts?.webCss || t.summary}`)
-      .join('\n');
-    return `${intro}${bullets}`;
+    const intro = vague
+      ? `Instead of "${vague}", upgrade the interface with these specific changes:\n`
+      : `Apply these specific UI/CSS upgrades:\n`;
+    const lines = cleanTerms.map(
+      (t) => `• ${t.title}: ${t.prompts?.webCss || t.summary}`
+    );
+    return `${intro}${lines.join('\n')}`;
   }
 
-  // godot
-  const intro = originalVague.trim()
-    ? `Implement these Godot 4 upgrades (instead of "${originalVague.trim()}"):\n`
-    : `Implement the following techniques in Godot 4:\n`;
-  const bullets = cleanTerms
-    .map((t) => `- **${t.title}**: ${t.prompts?.godot || t.summary}`)
-    .join('\n');
-  return `${intro}${bullets}`;
+  const intro = vague
+    ? `Instead of "${vague}", implement these Godot 4 improvements:\n`
+    : `Implement these Godot 4 techniques:\n`;
+  const lines = cleanTerms.map(
+    (t) => `• ${t.title}: ${t.prompts?.godot || t.summary}`
+  );
+  return `${intro}${lines.join('\n')}`;
 }
 
 export function getModeLabel(mode) {
@@ -37,7 +70,7 @@ export function getModeLabel(mode) {
     case 'webCss':
       return 'Web / CSS';
     case 'godot':
-      return 'Game Dev (Godot 4)';
+      return 'Godot 4';
     default:
       return mode;
   }

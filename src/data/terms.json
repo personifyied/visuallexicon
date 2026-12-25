@@ -50,7 +50,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 97
+    "popularity": 97,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "asymmetrical-layout",
@@ -100,7 +101,8 @@
     "contexts": [
       "Website"
     ],
-    "popularity": 78
+    "popularity": 78,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "hero-section",
@@ -147,7 +149,8 @@
     "contexts": [
       "Website"
     ],
-    "popularity": 95
+    "popularity": 95,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "whitespace",
@@ -205,7 +208,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 91
+    "popularity": 91,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "z-pattern-f-pattern",
@@ -253,7 +257,8 @@
     "contexts": [
       "Website"
     ],
-    "popularity": 75
+    "popularity": 75,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "sticky-header",
@@ -300,7 +305,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 81
+    "popularity": 81,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "glassmorphism",
@@ -360,7 +366,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 98
+    "popularity": 98,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "neubrutalism",
@@ -425,7 +432,8 @@
     "contexts": [
       "Website"
     ],
-    "popularity": 90
+    "popularity": 90,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "swiss-grid",
@@ -480,7 +488,8 @@
     "contexts": [
       "Website"
     ],
-    "popularity": 84
+    "popularity": 84,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "split-screen-layout",
@@ -525,7 +534,8 @@
     "contexts": [
       "Website"
     ],
-    "popularity": 79
+    "popularity": 79,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "mega-menu",
@@ -574,7 +584,8 @@
     "contexts": [
       "Website"
     ],
-    "popularity": 72
+    "popularity": 72,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "dark-mode-elevation",
@@ -630,7 +641,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 94
+    "popularity": 94,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "editorial-layout",
@@ -679,7 +691,8 @@
     "contexts": [
       "Website"
     ],
-    "popularity": 82
+    "popularity": 82,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "skeleton-screen",
@@ -730,7 +743,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 86
+    "popularity": 86,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "bottom-sheet",
@@ -779,7 +793,8 @@
     "contexts": [
       "Mobile App"
     ],
-    "popularity": 85
+    "popularity": 85,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "fab",
@@ -826,7 +841,8 @@
     "contexts": [
       "Mobile App"
     ],
-    "popularity": 84
+    "popularity": 84,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "safe-area-insets",
@@ -872,7 +888,8 @@
     "contexts": [
       "Mobile App"
     ],
-    "popularity": 79
+    "popularity": 79,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "thumb-zone",
@@ -919,7 +936,8 @@
     "contexts": [
       "Mobile App"
     ],
-    "popularity": 80
+    "popularity": 80,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "segmented-control",
@@ -968,7 +986,8 @@
       "Mobile App",
       "Website"
     ],
-    "popularity": 82
+    "popularity": 82,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "snackbar-toast",
@@ -1017,7 +1036,8 @@
       "Mobile App",
       "Website"
     ],
-    "popularity": 80
+    "popularity": 80,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "progressive-disclosure",
@@ -1067,7 +1087,8 @@
       "Mobile App",
       "Website"
     ],
-    "popularity": 81
+    "popularity": 81,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "empty-state",
@@ -1115,7 +1136,8 @@
       "Mobile App",
       "Website"
     ],
-    "popularity": 79
+    "popularity": 79,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "pill-badges",
@@ -1164,7 +1186,8 @@
       "Mobile App",
       "Website"
     ],
-    "popularity": 82
+    "popularity": 82,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "pull-to-refresh",
@@ -1211,7 +1234,8 @@
     "contexts": [
       "Mobile App"
     ],
-    "popularity": 78
+    "popularity": 78,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "bottom-tab-bar",
@@ -1256,7 +1280,8 @@
     "contexts": [
       "Mobile App"
     ],
-    "popularity": 83
+    "popularity": 83,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "stepper-onboarding",
@@ -1300,7 +1325,8 @@
     "contexts": [
       "Mobile App"
     ],
-    "popularity": 74
+    "popularity": 74,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "haptic-affordance",
@@ -1349,7 +1375,8 @@
       "Mobile App",
       "Game"
     ],
-    "popularity": 76
+    "popularity": 76,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "spring-physics",
@@ -1402,7 +1429,8 @@
       "Website",
       "Game"
     ],
-    "popularity": 92
+    "popularity": 92,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "cubic-bezier-easing",
@@ -1451,7 +1479,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 86
+    "popularity": 86,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "stagger-animation",
@@ -1500,7 +1529,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 84
+    "popularity": 84,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "micro-interaction",
@@ -1551,7 +1581,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 89
+    "popularity": 89,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "shared-element-transition",
@@ -1599,7 +1630,8 @@
       "Mobile App",
       "Website"
     ],
-    "popularity": 80
+    "popularity": 80,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "parallax-scrolling",
@@ -1649,7 +1681,8 @@
       "Website",
       "Game"
     ],
-    "popularity": 92
+    "popularity": 92,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "scroll-linked-scrubbing",
@@ -1695,7 +1728,8 @@
     "contexts": [
       "Website"
     ],
-    "popularity": 83
+    "popularity": 83,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "morphing",
@@ -1744,7 +1778,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 76
+    "popularity": 76,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "magnetic-cursor",
@@ -1793,7 +1828,8 @@
     "contexts": [
       "Website"
     ],
-    "popularity": 82
+    "popularity": 82,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "kinetic-typography",
@@ -1842,7 +1878,8 @@
     "contexts": [
       "Website"
     ],
-    "popularity": 85
+    "popularity": 85,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "backdrop-blur-reveal",
@@ -1892,7 +1929,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 77
+    "popularity": 77,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "shimmer-effect",
@@ -1941,7 +1979,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 78
+    "popularity": 78,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "hitstop",
@@ -1991,7 +2030,8 @@
     "contexts": [
       "Game"
     ],
-    "popularity": 93
+    "popularity": 93,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "squash-and-stretch",
@@ -2041,7 +2081,8 @@
       "Game",
       "Mobile App"
     ],
-    "popularity": 90
+    "popularity": 90,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "screen-shake",
@@ -2088,7 +2129,8 @@
     "contexts": [
       "Game"
     ],
-    "popularity": 94
+    "popularity": 94,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "anticipation-frame",
@@ -2136,7 +2178,8 @@
     "contexts": [
       "Game"
     ],
-    "popularity": 82
+    "popularity": 82,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "coyote-time",
@@ -2182,7 +2225,8 @@
     "contexts": [
       "Game"
     ],
-    "popularity": 88
+    "popularity": 88,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "input-buffering",
@@ -2228,7 +2272,8 @@
     "contexts": [
       "Game"
     ],
-    "popularity": 86
+    "popularity": 86,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "follow-through",
@@ -2276,7 +2321,8 @@
     "contexts": [
       "Game"
     ],
-    "popularity": 81
+    "popularity": 81,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "particle-burst-telegraphing",
@@ -2327,7 +2373,8 @@
     "contexts": [
       "Game"
     ],
-    "popularity": 84
+    "popularity": 84,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "cel-shading",
@@ -2387,7 +2434,8 @@
       "Game",
       "Photo / Render"
     ],
-    "popularity": 95
+    "popularity": 95,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "dithering-ordered-bayer",
@@ -2441,7 +2489,8 @@
     "contexts": [
       "Game"
     ],
-    "popularity": 79
+    "popularity": 79,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "low-poly-faceted",
@@ -2494,7 +2543,8 @@
       "Game",
       "Photo / Render"
     ],
-    "popularity": 83
+    "popularity": 83,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "isometric-projection",
@@ -2541,7 +2591,8 @@
     "contexts": [
       "Game"
     ],
-    "popularity": 87
+    "popularity": 87,
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "fresnel-rim-shader",
@@ -2591,7 +2642,8 @@
       "Game",
       "Photo / Render"
     ],
-    "popularity": 85
+    "popularity": 85,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "chromatic-aberration",
@@ -2643,7 +2695,8 @@
       "Game",
       "Photo / Render"
     ],
-    "popularity": 86
+    "popularity": 86,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "parallax-background-layers",
@@ -2692,7 +2745,8 @@
       "Game",
       "Website"
     ],
-    "popularity": 80
+    "popularity": 80,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "scanlines-crt-bloom",
@@ -2747,7 +2801,8 @@
     "contexts": [
       "Game"
     ],
-    "popularity": 84
+    "popularity": 84,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "visual-hierarchy",
@@ -2797,7 +2852,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 91
+    "popularity": 91,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "kerning-tracking",
@@ -2845,7 +2901,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 78
+    "popularity": 78,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "leading",
@@ -2892,7 +2949,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 76
+    "popularity": 76,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "duotone",
@@ -2950,7 +3008,8 @@
       "Photo / Render",
       "Website"
     ],
-    "popularity": 83
+    "popularity": 83,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "halftone-pattern",
@@ -2999,7 +3058,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 81
+    "popularity": 81,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "grain-risograph",
@@ -3047,7 +3107,8 @@
       "Photo / Render",
       "Website"
     ],
-    "popularity": 82
+    "popularity": 82,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "rule-of-thirds",
@@ -3094,7 +3155,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 89
+    "popularity": 89,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "color-palette-restraint",
@@ -3145,7 +3207,8 @@
       "Website",
       "Mobile App"
     ],
-    "popularity": 86
+    "popularity": 86,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "flat-vs-skeuomorphism",
@@ -3201,7 +3264,8 @@
       "Mobile App",
       "Website"
     ],
-    "popularity": 79
+    "popularity": 79,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "global-illumination",
@@ -3258,7 +3322,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 90
+    "popularity": 90,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "ambient-occlusion",
@@ -3308,7 +3373,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 92
+    "popularity": 92,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "subsurface-scattering",
@@ -3364,7 +3430,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 87
+    "popularity": 87,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "volumetric-lighting",
@@ -3416,7 +3483,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 94
+    "popularity": 94,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "depth-of-field",
@@ -3469,7 +3537,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 96
+    "popularity": 96,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "rim-lighting",
@@ -3520,7 +3589,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 96
+    "popularity": 96,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "pbr-roughness",
@@ -3575,7 +3645,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 88
+    "popularity": 88,
+    "intent": "intent-make-it-better"
   },
   {
     "id": "anamorphic-lens-flare",
@@ -3625,7 +3696,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 85
+    "popularity": 85,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "color-grading",
@@ -3681,7 +3753,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 91
+    "popularity": 91,
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "film-grain",
@@ -3735,7 +3808,8 @@
     "contexts": [
       "Photo / Render"
     ],
-    "popularity": 89
+    "popularity": 89,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "golden-hour",
@@ -3791,7 +3865,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 95
+    "popularity": 95,
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "vignette",
@@ -3841,7 +3916,8 @@
       "Photo / Render",
       "Game"
     ],
-    "popularity": 80
+    "popularity": 80,
+    "intent": "intent-looks-flat"
   },
   {
     "id": "claymorphism",
@@ -3897,7 +3973,8 @@
       "imageGen": "claymorphic 3D UI icon cards, soft matte pastel clay finish, inflated rounded edges, warm diffused inner shadows",
       "webCss": "Claymorphism card using border-radius: 28px, soft outer shadow, and dual inset box-shadows (light top-left highlight, darker bottom-right cushion).",
       "godot": "Layer a rounded StyleBoxFlat with soft outer shadow and a radial gradient inner-highlight TextureRect simulating matte clay depth."
-    }
+    },
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "command-palette",
@@ -3947,7 +4024,8 @@
       "imageGen": "minimalist dark-mode Cmd+K command palette floating centered over blurred dashboard, glowing active row highlight and keyboard shortcut badges",
       "webCss": "Centered modal command palette (max-width: 560px) triggered by Cmd/Ctrl+K with live fuzzy filtering, arrow-key active row highlight, and backdrop blur.",
       "godot": "Bind a shortcut action to toggle a centered LineEdit + ItemList PanelContainer filtering callable commands in real time."
-    }
+    },
+    "intent": "intent-make-it-better"
   },
   {
     "id": "scroll-snap",
@@ -3995,7 +4073,8 @@
       "imageGen": "horizontal showcase carousel demonstrating crisp center-locked slide snapping with subtle edge peek cards",
       "webCss": "Apply scroll-snap-type: x mandatory on the track container and scroll-snap-align: center on each child slide.",
       "godot": "On ScrollContainer drag release, compute the nearest child index and tween scroll_horizontal smoothly to its exact center offset."
-    }
+    },
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "mesh-gradient",
@@ -4046,7 +4125,8 @@
       "imageGen": "lush dark obsidian aurora mesh gradient background, smoothly diffused cyan violet and amber light blobs with subtle fine film grain",
       "webCss": "Layer 3–4 overlapping radial-gradient() color stops on a deep base (#0B0D11) paired with a subtle 3% SVG noise grain overlay to stop banding.",
       "godot": "Write a CanvasItem shader blending 4 drifting vec2 color points via inverse-distance weighting with subtle dithering to eliminate banding."
-    }
+    },
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "swipe-actions",
@@ -4092,7 +4172,8 @@
       "imageGen": "dark mobile inbox list row mid horizontal swipe revealing glowing emerald Archive and crimson Delete action panels underneath",
       "webCss": "Position action buttons behind an opaque sliding row surface translating translateX() on horizontal pointer drag with threshold snap.",
       "godot": "Track InputEventScreenDrag on a row Panel, translate the foreground Control along X, and trigger action past a 30% width threshold."
-    }
+    },
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "biometric-feedback",
@@ -4139,7 +4220,8 @@
       "imageGen": "clean dark-mode signup form with crisp emerald checkmark on valid email input and soft rose helper text below invalid field",
       "webCss": "Toggle border-rose-400/60 and inline aria-live helper message directly below the input on blur rather than blocking with an alert popup.",
       "godot": "Update a subtle tinted StyleBoxFlat border on LineEdit.focus_exited and show a concise colored helper Label immediately below."
-    }
+    },
+    "intent": "intent-make-it-better"
   },
   {
     "id": "optimistic-ui",
@@ -4186,7 +4268,8 @@
       "imageGen": "sleek UI interaction flow showing instant heart toggle activation ahead of subtle background sync dot",
       "webCss": "Immediately flip active state + micro-pop animation on click, fire async fetch behind the scenes, and roll back with a toast only on failure.",
       "godot": "Apply local visual state change immediately on input while syncing state over RPC, reconciling smoothly if server rejects."
-    }
+    },
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "tab-badge-dot",
@@ -4234,7 +4317,8 @@
       "imageGen": "minimalist dark app icon toolbar featuring crisp single glowing coral notification dot ringed by subtle background cutout border",
       "webCss": "Position an 8px circular dot (-top-0.5 -right-0.5) with a 2px ring matching the parent surface background for crisp separation.",
       "godot": "Child a small circular Panel (StyleBoxFlat corner_radius_all = 99) at top-right of the TextureButton with an outer border matching the bar color."
-    }
+    },
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "layout-flip",
@@ -4281,7 +4365,8 @@
       "imageGen": "grid cards gliding smoothly along curved motion vectors into newly sorted positions without hard cuts",
       "webCss": "Measure bounding rects before/after state change (First/Last), apply inverse transform (Invert), then transition transform to 0 (Play).",
       "godot": "Cache each child global_position before reordering, call queue_sort(), then tween each child from its delta offset back to Vector2.ZERO."
-    }
+    },
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "view-transition-crossfade",
@@ -4326,7 +4411,8 @@
       "imageGen": "minimalist UI motion study depicting two glass panels crossfading along a soft horizontal glide path",
       "webCss": "Pair opacity 0 -> 1 with a subtle translateX(16px) -> 0 over 260ms cubic-bezier(0.16, 1, 0.3, 1) on route/tab switch.",
       "godot": "Simultaneously tween outgoing Control modulate:a to 0 + position.x -= 24 and incoming Control modulate:a to 1 + position.x from +24 to 0."
-    }
+    },
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "spotlight-cursor-glow",
@@ -4373,7 +4459,8 @@
       "imageGen": "dark bento UI grid illuminated by subtle radial electric-cyan spotlight glow tracing across crisp 1px card borders",
       "webCss": "Update CSS variables --mx/--my on pointermove and render background: radial-gradient(300px circle at var(--mx) var(--my), rgba(56,189,248,0.14), transparent 60%).",
       "godot": "Pass local mouse UV to a CanvasItem shader overlaying a soft radial falloff glow along PanelContainer edges."
-    }
+    },
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "number-counter-roll",
@@ -4420,7 +4507,8 @@
       "imageGen": "sleek fintech KPI card displaying crisp tabular monospace digits rolling smoothly upward with subtle motion blur",
       "webCss": "Use font-variant-numeric: tabular-nums so layout width never jitters while interpolating displayed digits with ease-out curve.",
       "godot": "Tween a numeric float with TRANS_CUBIC and EASE_OUT and format Label.text = str(roundi(val)) in the step callback."
-    }
+    },
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "smear-frames",
@@ -4468,7 +4556,8 @@
       "imageGen": "action game character executing blazing katana slash with bold painted crescent smear frame arc trailing motion path",
       "webCss": "Render a fading SVG arc path stroke-dashoffset reveal synced with fast attack rotation keyframes.",
       "godot": "Spawn a short-lived crescent MeshInstance3D or Line2D ribbon trail fading alpha from 1.0 to 0.0 over 0.14s."
-    }
+    },
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "hit-flash",
@@ -4516,7 +4605,8 @@
       "imageGen": "retro-modern action game enemy sprite flashing stark pure white impact silhouette amidst crisp orange damage sparks",
       "webCss": "Toggle filter: brightness(0) invert(1) for 60ms on click/hit before smoothly returning to normal color.",
       "godot": "Set a CanvasItem shader uniform flash_amount = 1.0 mixing albedo toward vec3(1.0), tweening back to 0.0 over 0.09s."
-    }
+    },
+    "intent": "intent-make-it-pop"
   },
   {
     "id": "diegetic-ui",
@@ -4562,7 +4652,8 @@
       "imageGen": "sci-fi third-person video game character featuring glowing cyan health spine indicator built directly into armor suit (diegetic UI)",
       "webCss": "Embed crisp minimal glowing status meters directly inside 3D/card hardware mockups instead of detached floating corner overlays.",
       "godot": "Project a SubViewport texture onto a weapon MeshInstance3D or drive an emissive shader bar parameter on the character suit."
-    }
+    },
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "knockback-recoil",
@@ -4605,7 +4696,8 @@
       "imageGen": "dynamic action combat impact showing opposing recoil shockwave pushing enemy backward across dusty floor",
       "webCss": "Translate element sharply along hit vector (translateX(14px)) before easing back smoothly with damped spring physics.",
       "godot": "Add (target.global_position - source_pos).normalized() * force to knockback_velocity and decay with move_toward(..., 0, friction * delta)."
-    }
+    },
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "variable-fonts",
@@ -4653,7 +4745,8 @@
       "imageGen": "modern typography specimen showing seamless smooth transition from hairline thin to ultra-black geometric sans-serif weight",
       "webCss": "Animate font-variation-settings: \"wght\" 300 -> \"wght\" 800 smoothly on hover or scroll while keeping zero layout jump.",
       "godot": "Create FontVariation resources referencing a variable TTF and smoothly adjust variation_opentype axes if supported."
-    }
+    },
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "tabular-nums",
@@ -4701,7 +4794,8 @@
       "imageGen": "ultra-clean financial table interface with razor-aligned decimal points and equal-width tabular numerals",
       "webCss": "Apply font-variant-numeric: tabular-nums; to timers, KPI counters, pricing cards, and data table columns.",
       "godot": "Enable OpenType feature \"tnum\": 1 inside FontVariation.opentype_features for aligned HUD timers and score counters."
-    }
+    },
+    "intent": "intent-make-it-better"
   },
   {
     "id": "negative-space-framing",
@@ -4749,7 +4843,8 @@
       "imageGen": "dramatic architectural composition utilizing strong converging perspective leading lines guiding viewer eye straight to illuminated silhouette",
       "webCss": "Use subtle diagonal accent dividers or perspective grid backgrounds directing gaze smoothly toward the primary headline CTA.",
       "godot": "Align corridor trims, floor grates, and light strips toward the level exit landmark to silently guide players forward."
-    }
+    },
+    "intent": "intent-make-it-better"
   },
   {
     "id": "drop-cap",
@@ -4794,7 +4889,8 @@
       "imageGen": "refined luxury magazine article spread featuring bold oversized serif drop cap letter and balanced offset pull quote",
       "webCss": "Style p:first-of-type::first-letter with float: left; font-size: 3.6rem; line-height: 0.85; padding-right: 0.6rem;.",
       "godot": "Combine an oversized display FontVariation initial Label beside a RichTextLabel wrapping narrative lore text."
-    }
+    },
+    "intent": "intent-make-it-modern"
   },
   {
     "id": "chiaroscuro",
@@ -4843,7 +4939,8 @@
       "imageGen": "dramatic chiaroscuro studio portrait lighting, deep velvety obsidian shadows carving bright warm key light across half the subject",
       "webCss": "Use a stark directional dark overlay leaving only a tight radial highlight pool behind the hero centerpiece.",
       "godot": "Drop Environment ambient_light_energy near 0.05 and sculpt subjects with one focused SpotLight3D casting crisp shadows."
-    }
+    },
+    "intent": "intent-looks-flat"
   },
   {
     "id": "caustics",
@@ -4891,7 +4988,8 @@
       "imageGen": "sunlit turquoise underwater scene projecting intricate shimmering bright caustic light webs across smooth white sandy floor",
       "webCss": "Layer animated intersecting translucent radial gradients with mix-blend-mode: screen for soft drifting caustic ripples.",
       "godot": "Project an animated Voronoi caustic texture via Decal or Light3D projector onto submerged floor geometry."
-    }
+    },
+    "intent": "intent-looks-flat"
   },
   {
     "id": "motion-blur-shutter",
@@ -4939,7 +5037,8 @@
       "imageGen": "nighttime cyberpunk highway long-exposure photography, silky glowing neon red and cyan light streaks sweeping around curve",
       "webCss": "Stretch fast-moving indicator ribbons horizontally with linear-gradient fades suggesting directional speed.",
       "godot": "Use directional velocity shader trails or lightweight screen-space radial speed lines fading cleanly during dashes."
-    }
+    },
+    "intent": "intent-feels-stiff"
   },
   {
     "id": "atmospheric-perspective",
@@ -4988,6 +5087,7 @@
       "imageGen": "sweeping misty mountain range showcasing rich atmospheric aerial perspective, crisp dark foreground pines fading into pale blue horizon haze",
       "webCss": "Apply progressive opacity and hue-tint overlays across background layers so distant silhouettes soften toward the horizon.",
       "godot": "Enable fog_enabled = true on WorldEnvironment with fog_aerial_perspective = 0.75 tuned to match sky horizon color."
-    }
+    },
+    "intent": "intent-looks-flat"
   }
 ]

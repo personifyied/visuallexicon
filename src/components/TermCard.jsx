@@ -4,71 +4,61 @@ import { CATEGORY_MAP } from '../data/categories';
 import TermVisualDemo from './TermVisualDemo';
 
 export default function TermCard({ term, isSelected, onOpenTerm, onToggleTray }) {
+  const primaryCat = CATEGORY_MAP[term.categories[0]];
+
   return (
-    <div
-      onClick={() => onOpenTerm(term)}
-      className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#131720] transition-all duration-300 ease-fluid hover:-translate-y-0.5 hover:border-white/20 hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.85)]"
+    <article
+      className="group relative flex flex-col overflow-hidden rounded-lg border border-[#141311]/12 bg-[#FAF8F4] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#141311]/35 hover:shadow-[0_12px_28px_-16px_rgba(20,19,17,0.3)]"
+      style={{ borderTop: `2.5px solid ${primaryCat?.color || '#141311'}` }}
     >
-      {/* Mini Live Preview */}
-      <div className="relative h-32 w-full overflow-hidden border-b border-white/[0.06] bg-[#0B0D11]">
-        <div className="pointer-events-none h-full w-full scale-[0.88] transition-transform duration-500 ease-fluid group-hover:scale-[0.94]">
-          <TermVisualDemo term={term} variant="after" />
+      <button
+        type="button"
+        onClick={() => onOpenTerm(term)}
+        aria-label={`Open details for ${term.title}`}
+        className="flex flex-1 flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D94826]"
+      >
+        {/* Specimen Preview */}
+        <div className="relative h-32 w-full overflow-hidden border-b border-[#141311]/10 bg-[#0E1118]">
+          <div className="pointer-events-none h-full w-full">
+            <TermVisualDemo term={term} variant="after" />
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleTray(term);
-          }}
-          title={isSelected ? 'Remove from Prompt Tray' : 'Add to Prompt Tray'}
-          className={`absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border backdrop-blur-md transition ${
-            isSelected
-              ? 'border-sky-300/60 bg-sky-400 text-[#0B0D11] shadow-[0_0_16px_rgba(56,189,248,0.5)]'
-              : 'border-white/15 bg-black/60 text-slate-200 hover:border-white/40 hover:bg-white/15'
-          }`}
-        >
-          {isSelected ? <Check className="h-3.5 w-3.5 stroke-[2.5]" /> : <Plus className="h-3.5 w-3.5" />}
-        </button>
-      </div>
 
-      {/* Body */}
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {term.categories.map((catId) => {
-            const cat = CATEGORY_MAP[catId];
-            return (
+        {/* Hero = Replaces quote → Term title (only 2 clean layers!) */}
+        <div className="flex w-full flex-1 flex-col p-4">
+          <div className="font-serif text-lg italic leading-snug text-[#5C5850]">
+            &ldquo;{term.replaces.replace(/\.$/, '')}&rdquo;
+          </div>
+          <div className="mt-1.5 flex items-center justify-between gap-2">
+            <h3 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#141311] transition-colors group-hover:text-[#D94826]">
               <span
-                key={catId}
-                className="rounded-full px-2 py-0.5 text-[10px] font-medium"
-                style={{
-                  backgroundColor: cat?.bg,
-                  color: cat?.color,
-                  border: `1px solid ${cat?.border}`,
-                }}
-              >
-                {cat?.shortLabel}
-              </span>
-            );
-          })}
+                className="h-2 w-2 shrink-0 rounded-full"
+                style={{ backgroundColor: primaryCat?.color }}
+              />
+              {term.title}
+            </h3>
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#6E685E] opacity-0 transition-opacity group-hover:text-[#D94826] group-hover:opacity-100" />
+          </div>
+          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#5C5850]">
+            {term.summary}
+          </p>
         </div>
+      </button>
 
-        <div className="mt-2.5 flex items-start justify-between gap-2">
-          <h3 className="text-sm font-semibold text-white group-hover:text-sky-200 transition-colors">
-            {term.title}
-          </h3>
-          <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition group-hover:opacity-100 group-hover:text-sky-300" />
-        </div>
-
-        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-400">
-          {term.summary}
-        </p>
-
-        <div className="mt-auto pt-3">
-          <span className="inline-block max-w-full truncate rounded-md border border-white/[0.06] bg-white/[0.03] px-2 py-1 text-[10px] text-slate-400">
-            Replaces: <span className="text-slate-300">&ldquo;{term.replaces}&rdquo;</span>
-          </span>
-        </div>
-      </div>
-    </div>
+      <button
+        type="button"
+        onClick={() => onToggleTray(term)}
+        aria-pressed={isSelected}
+        aria-label={isSelected ? `Remove ${term.title} from Prompt Tray` : `Add ${term.title} to Prompt Tray`}
+        title={isSelected ? 'Remove from Prompt Tray' : 'Add to Prompt Tray'}
+        className={`absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-md border transition-colors ${
+          isSelected
+            ? 'border-[#D94826] bg-[#D94826] text-white'
+            : 'border-white/25 bg-[#141311]/80 text-[#FAF8F4] hover:border-white hover:bg-[#141311]'
+        }`}
+      >
+        {isSelected ? <Check className="h-3.5 w-3.5 stroke-[2.5]" /> : <Plus className="h-3.5 w-3.5" />}
+      </button>
+    </article>
   );
 }

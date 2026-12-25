@@ -1,0 +1,1217 @@
+{
+  "archetypes": [
+    {
+      "id": "apple-product-page",
+      "category": "web-design",
+      "title": "Apple Product Page",
+      "vibe": "Ultra-clean, dramatic pacing, hardware-focused, high negative space",
+      "termIds": [
+        "hero-section",
+        "whitespace",
+        "scroll-linked-scrubbing",
+        "bento-grid",
+        "glassmorphism",
+        "cubic-bezier-easing"
+      ],
+      "palette": [
+        "#000000",
+        "#1D1D1F",
+        "#F5F5F7",
+        "#0071E3"
+      ],
+      "antiSlop": [
+        "No heavy drop shadows",
+        "No cluttered text blocks",
+        "No neon glow outlines",
+        "No generic SaaS gradients"
+      ],
+      "prompts": {
+        "imageGen": "Apple-style hardware product showcase landing page, flagship product centered, massive tight-tracked typography, vast negative space, dark glass UI accents, dramatic studio rim lighting",
+        "webCss": "Design an Apple-style marketing landing page: 48px frosted sticky nav bar, full-viewport obsidian hero (#000000) with oversized tight-tracked display typography (-0.04em), generous whitespace (120px+ padding), scroll-linked scrubbing reveals alternating #000000 and #F5F5F7 bands, and modular Bento spec cards (#161617) with 24px radius and 1px border-white/8. No heavy drop shadows.",
+        "godot": "Apple-style presentation pacing: full-bleed centered camera, clean oversized Label headings, smooth cubic-bezier Tween transitions, modular PanelContainers with corner_radius_all = 24."
+      },
+      "imagePath": "/references/apple-product-page.webp"
+    },
+    {
+      "id": "linear-dark-saas",
+      "category": "web-design",
+      "title": "Linear Dark SaaS",
+      "vibe": "Deep obsidian, hairline borders, high data precision, ultra-sleek developer tool",
+      "termIds": [
+        "dark-mode-elevation",
+        "bento-grid",
+        "kerning-tracking",
+        "micro-interaction",
+        "pill-badges",
+        "skeleton-screen"
+      ],
+      "palette": [
+        "#0B0D11",
+        "#131720",
+        "#1E293B",
+        "#5E6AD2"
+      ],
+      "antiSlop": [
+        "No pure pitch black #000000",
+        "No thick borders",
+        "No saturated neon backgrounds",
+        "No generic stock cards"
+      ],
+      "prompts": {
+        "imageGen": "Linear-style dark developer tool SaaS dashboard, obsidian palette (#0B0D11), razor-thin 1px borders, subtle luminous gradient accents, tight typography, compact status badges, keyboard shortcut indicators",
+        "webCss": "Create a Linear-style dark SaaS interface: deep slate background (#0B0D11), multi-level elevated containers (#131720, #1E293B), 1px translucent borders (rgba(255,255,255,0.08)), hover lift micro-interactions, tight tracking (-0.03em), compact pill badges, and Cmd+K shortcut tags.",
+        "godot": "Dark developer utility UI: PanelContainers using #131720, StyleBoxFlat with 1px border rgba(255,255,255,0.08), corner_radius_all = 12, compact crisp typography."
+      },
+      "imagePath": "/references/linear-dark-saas.webp"
+    },
+    {
+      "id": "editorial-magazine-web",
+      "category": "web-design",
+      "title": "Editorial / Magazine Web",
+      "vibe": "High-contrast serif display typography, asymmetrical pacing, cultural prestige",
+      "termIds": [
+        "asymmetrical-layout",
+        "whitespace",
+        "editorial-layout",
+        "kerning-tracking",
+        "leading",
+        "rule-of-thirds"
+      ],
+      "palette": [
+        "#FBFBF9",
+        "#111111",
+        "#4A4A4A",
+        "#8F2D18"
+      ],
+      "antiSlop": [
+        "No tech cards",
+        "No rounded pill buttons",
+        "No modern dashboard components",
+        "No heavy tech icons"
+      ],
+      "prompts": {
+        "imageGen": "High-end editorial culture and magazine webpage layout, oversized serif display typography, asymmetrical multi-column pacing, vast cream whitespace, full-bleed documentary photography, pull quotes",
+        "webCss": "Design an editorial magazine-style layout: warm cream canvas (#FBFBF9), oversized serif display headings, asymmetrical 40/60 column split, generous whitespace, pull quotes with crisp left border, line-height 1.55, and full-bleed imagery.",
+        "godot": "Editorial style UI: warm off-white canvas, large serif text labels, asymmetrical layout containers, minimal thin dividers."
+      },
+      "imagePath": "/references/editorial-magazine-web.jpeg"
+    },
+    {
+      "id": "neubrutalist-studio",
+      "category": "web-design",
+      "title": "Neubrutalist Studio",
+      "vibe": "Thick solid borders, hard offset shadows, flat vivid color blocks, raw attitude",
+      "termIds": [
+        "neubrutalism",
+        "asymmetrical-layout",
+        "kinetic-typography",
+        "spring-physics",
+        "flat-vs-skeuomorphism"
+      ],
+      "palette": [
+        "#FFDE4D",
+        "#FF6B6B",
+        "#4D96FF",
+        "#000000"
+      ],
+      "antiSlop": [
+        "No gradients",
+        "No blurred drop shadows",
+        "No background blur",
+        "No subtle opacity"
+      ],
+      "prompts": {
+        "imageGen": "Neubrutalist creative studio website, flat high-contrast saturated pastel color blocks, thick 3px solid black borders, hard unblurred black offset drop shadows, oversized bold kinetic typography",
+        "webCss": "Create a Neubrutalist design layout: bold flat canvas (#FFDE4D), crisp white cards with 3px solid #000000 borders, hard offset shadows (6px 6px 0px #000000), bold sans-serif display type, and snappy click translations.",
+        "godot": "Neubrutalist UI: StyleBoxFlat with bg_color=#ffffff, border_width_all=3, border_color=#000000, hard shadow offset panel, bold black labels."
+      },
+      "imagePath": "/references/neubrutalist-studio.jpeg"
+    },
+    {
+      "id": "glassmorphism-spatial",
+      "category": "web-design",
+      "title": "Glassmorphism 2.0 / Spatial",
+      "vibe": "Multi-layered frosted panels, ambient mesh gradients, physical depth",
+      "termIds": [
+        "glassmorphism",
+        "dark-mode-elevation",
+        "parallax-scrolling",
+        "depth-of-field",
+        "rim-lighting"
+      ],
+      "palette": [
+        "#090A0F",
+        "#141829",
+        "#FF6B8B",
+        "#4D96FF"
+      ],
+      "antiSlop": [
+        "No opaque solid cards",
+        "No harsh flat borders",
+        "No flat pitch black",
+        "No pixelated noise"
+      ],
+      "prompts": {
+        "imageGen": "Spatial glassmorphic webpage, translucent frosted glass panels floating with depth blur, glowing ambient mesh background, soft inner rim lighting, smooth depth of field",
+        "webCss": "Design a glassmorphic spatial interface: dark mesh background with soft blurred orbs, floating panels with backdrop-filter: blur(24px) saturate(160%), background rgba(255,255,255,0.04), and 1px solid rgba(255,255,255,0.12) border.",
+        "godot": "Spatial UI with translucent PanelContainers, StyleBoxFlat semi-transparent fill, subtle inner rim border, and smooth hover parallax."
+      },
+      "imagePath": "/references/glassmorphism-spatial.jpeg"
+    },
+    {
+      "id": "stripe-technical-precision",
+      "category": "web-design",
+      "title": "Stripe Technical Precision",
+      "vibe": "Asymmetrical grids, rich mesh gradients, angled dividers, crisp Swiss hierarchy",
+      "termIds": [
+        "swiss-grid",
+        "asymmetrical-layout",
+        "visual-hierarchy",
+        "micro-interaction",
+        "hero-section"
+      ],
+      "palette": [
+        "#FFFFFF",
+        "#0A2540",
+        "#635BFF",
+        "#00D4FF"
+      ],
+      "antiSlop": [
+        "No clunky boxed borders",
+        "No flat uninspired hero",
+        "No overly dense paragraphs"
+      ],
+      "prompts": {
+        "imageGen": "Stripe-style fintech marketing page, vibrant angled mesh gradient hero, crisp white cards floating at slight depth, Swiss typography hierarchy, interactive code snippet preview",
+        "webCss": "Design a Stripe-inspired page: vibrant angled mesh gradient hero, deep navy (#0A2540) typography on crisp white canvas, Swiss grid alignment, subtle layered elevation shadows, and smooth hover arrow micro-interactions.",
+        "godot": "Clean technical UI: navy text on crisp white surfaces, vibrant purple (#635BFF) accent buttons, structured grid alignment."
+      },
+      "imagePath": "/references/stripe-technical-precision.jpeg"
+    },
+    {
+      "id": "xxl-typography-poster-hero",
+      "category": "web-design",
+      "title": "XXL Typography / Poster Hero",
+      "vibe": "Oversized bold headlines acting as the primary visual anchor, ultra-concise copy",
+      "termIds": [
+        "hero-section",
+        "kinetic-typography",
+        "kerning-tracking",
+        "whitespace",
+        "visual-hierarchy"
+      ],
+      "palette": [
+        "#0A0A0A",
+        "#F4F4F0",
+        "#FF3B30",
+        "#737373"
+      ],
+      "antiSlop": [
+        "No busy background patterns",
+        "No small crowded hero text",
+        "No competing CTA buttons"
+      ],
+      "prompts": {
+        "imageGen": "Poster-style minimalist website hero, gigantic oversized bold grotesque typography filling the viewport, tight tracking, crisp negative space, stark monochrome with single red accent",
+        "webCss": "Build an XXL Typography hero: clamp(4rem, 12vw, 10rem) bold display headline, tight -0.05em tracking, 0.9 line-height, minimal muted metadata corners, and generous negative space.",
+        "godot": "Poster-style title screen: massive 128px+ title Label filling upper viewport, stark contrast, ultra-clean single Start pill button."
+      },
+      "imagePath": "/references/xxl-typography-poster-hero.jpeg"
+    },
+    {
+      "id": "light-skeuomorphism-tactile",
+      "category": "web-design",
+      "title": "Light Skeuomorphism (Modern Tactile)",
+      "vibe": "Gently raised buttons, soft recessed cards, subtle physical depth without clutter",
+      "termIds": [
+        "flat-vs-skeuomorphism",
+        "ambient-occlusion",
+        "micro-interaction",
+        "color-palette-restraint"
+      ],
+      "palette": [
+        "#EEF1F5",
+        "#FFFFFF",
+        "#D1D9E6",
+        "#3B82F6"
+      ],
+      "antiSlop": [
+        "No dark harsh neon",
+        "No flat lifeless rectangles",
+        "No muddy brown leather textures"
+      ],
+      "prompts": {
+        "imageGen": "Modern light skeuomorphic web UI, soft off-white matte surface, gently raised tactile buttons with crisp highlight top edges and soft recessed wells, clean minimalist precision",
+        "webCss": "Apply modern light skeuomorphism: soft cool off-white canvas (#EEF1F5), raised buttons with subtle top inner white highlight and soft ambient shadow, recessed input wells, crisp blue accent.",
+        "godot": "Tactile raised PanelContainers with subtle light top bevel and soft bottom shadow StyleBoxFlat, press-down scale/offset feedback."
+      },
+      "imagePath": "/references/light-skeuomorphism-tactile.jpeg"
+    },
+    {
+      "id": "y2k-dial-up-nostalgia",
+      "category": "web-design",
+      "title": "Y2K / Dial-Up Nostalgia",
+      "vibe": "Candy gradients, chrome metallic accents, stacked collage, gritty grain textures",
+      "termIds": [
+        "film-grain",
+        "duotone",
+        "halftone-pattern",
+        "kinetic-typography",
+        "chromatic-aberration"
+      ],
+      "palette": [
+        "#E0E7FF",
+        "#C0C0C0",
+        "#FF00A8",
+        "#00E5FF"
+      ],
+      "antiSlop": [
+        "No sterile corporate minimalism",
+        "No soft beige palettes",
+        "No flat modern SaaS grids"
+      ],
+      "prompts": {
+        "imageGen": "Y2K cyber-nostalgia web design, liquid chrome metallic wordmarks, candy pink and cyan gradients, halftone dot textures, retro browser frames, subtle film grain",
+        "webCss": "Build a Y2K aesthetic page: brushed silver gradients, beveled retro window borders, vibrant magenta/cyan accents, bold condensed display fonts, subtle halftone background overlay.",
+        "godot": "Retro Y2K UI: beveled chrome StyleBoxFlat frames, bold outlined arcade fonts, bright candy gradients."
+      },
+      "imagePath": "/references/y2k-dial-up-nostalgia.jpeg"
+    },
+    {
+      "id": "warm-minimalist-snug-simple",
+      "category": "web-design",
+      "title": "Warm Minimalist / Snug Simple",
+      "vibe": "Soft warm neutral tones, generous rounded edges, friendly humanist typography",
+      "termIds": [
+        "whitespace",
+        "editorial-layout",
+        "color-palette-restraint",
+        "leading",
+        "pill-badges"
+      ],
+      "palette": [
+        "#FAF7F2",
+        "#EAE3D8",
+        "#2E2A25",
+        "#C46D4E"
+      ],
+      "antiSlop": [
+        "No cold sterile grey/blue",
+        "No sharp harsh corners",
+        "No neon tech glows"
+      ],
+      "prompts": {
+        "imageGen": "Warm minimalist lifestyle website, cream and oatmeal neutral canvas, soft terracotta accent, friendly rounded cards, humanist typography, calm daylight photography",
+        "webCss": "Design a warm minimalist layout: cream canvas (#FAF7F2), sand-toned cards (#EAE3D8), espresso dark text (#2E2A25), muted terracotta accent (#C46D4E), generous 20px-28px border radius, and airy line-height 1.6.",
+        "godot": "Warm cozy UI: cream backgrounds, rounded StyleBoxFlat cards, espresso text, terracotta primary buttons."
+      },
+      "imagePath": "/references/warm-minimalist-snug-simple.jpeg"
+    },
+    {
+      "id": "apple-ios-liquid-glass",
+      "category": "phone-apps",
+      "title": "Apple iOS / Liquid Glass",
+      "vibe": "Concentric squircle math, heavy vibrancy blur, spring physics, tactile OS",
+      "termIds": [
+        "bottom-sheet",
+        "safe-area-insets",
+        "segmented-control",
+        "haptic-affordance",
+        "bottom-tab-bar",
+        "glassmorphism"
+      ],
+      "palette": [
+        "#1C1C1E",
+        "#2C2C2E",
+        "#0A84FF",
+        "#FFFFFF"
+      ],
+      "antiSlop": [
+        "No full-bleed desktop layouts",
+        "No harsh black drop shadows",
+        "No marketing pitch copy",
+        "No non-standard icons"
+      ],
+      "prompts": {
+        "imageGen": "Apple iOS mobile app screen, translucent frosted glass bars, concentric rounded squircle cards, inset grouped settings list, segmented control pill switch, bottom tab bar",
+        "webCss": "Design an iOS-style mobile app: env(safe-area-inset-*) padding, concentric squircle corners (24px outer, 14px inner), inset grouped list with 0.5px dividers, spring-animated segmented control, and frosted bottom tab bar.",
+        "godot": "iOS mobile layout: safe-area margins, squircle PanelContainers, sliding SegmentedControl tween, persistent bottom tab bar."
+      },
+      "imagePath": "/references/apple-ios-liquid-glass.webp"
+    },
+    {
+      "id": "material-3-expressive",
+      "category": "phone-apps",
+      "title": "Material 3 Expressive",
+      "vibe": "Tonal color matching, pill-shaped navigation, oversized friendly curves",
+      "termIds": [
+        "fab",
+        "segmented-control",
+        "pill-badges",
+        "haptic-affordance",
+        "bottom-tab-bar"
+      ],
+      "palette": [
+        "#6750A4",
+        "#E8DEF8",
+        "#1D1B20",
+        "#F3EDF7"
+      ],
+      "antiSlop": [
+        "No glassmorphism",
+        "No sharp corners",
+        "No dark obsidian SaaS styling",
+        "No serif typography"
+      ],
+      "prompts": {
+        "imageGen": "Material 3 Android mobile app interface, dynamic tonal color scheme, pill-shaped bottom navigation, prominent Floating Action Button, oversized friendly rounded containers",
+        "webCss": "Design an Android Material 3 mobile interface: tonal lavender/purple palette, 28px rounded corner cards, pill-shaped FAB bottom right, pill active indicators in bottom nav, tactile ripples.",
+        "godot": "Material 3 mobile UI: corner_radius_all = 28, prominent circular/pill FAB, soft tonal surface colors, snappy scale press feedback."
+      },
+      "imagePath": "/references/material-3-expressive.jpeg"
+    },
+    {
+      "id": "bottom-anchored-one-thumb",
+      "category": "phone-apps",
+      "title": "Bottom-Anchored / One-Thumb Utility",
+      "vibe": "Primary actions locked in the bottom 35% thumb zone, oversized touch targets",
+      "termIds": [
+        "thumb-zone",
+        "bottom-sheet",
+        "safe-area-insets",
+        "haptic-affordance",
+        "fab"
+      ],
+      "palette": [
+        "#111318",
+        "#1C2028",
+        "#38BDF8",
+        "#F8FAFC"
+      ],
+      "antiSlop": [
+        "No top-corner primary buttons",
+        "No tiny sub-44px tap targets",
+        "No cluttered desktop menus"
+      ],
+      "prompts": {
+        "imageGen": "One-thumb mobile utility app mockup, all controls and primary CTA buttons ergonomically anchored at the bottom third of the screen, draggable bottom sheet, clean open upper display",
+        "webCss": "Build a one-thumb mobile layout: keep readouts in the top 60%, anchor search and primary CTA buttons in the bottom 35% thumb zone, minimum 48px button height, safe-area bottom padding.",
+        "godot": "One-thumb portrait game/app UI: HUD readouts pinned top with safe margin, all interactive buttons anchored bottom third, large 42-52px button text."
+      },
+      "imagePath": "/references/bottom-anchored-one-thumb.jpeg"
+    },
+    {
+      "id": "oled-dark-first-app",
+      "category": "phone-apps",
+      "title": "OLED Dark-First App",
+      "vibe": "True pitch-black surfaces tuned for OLED contrast, crisp accent pills, tabular numbers",
+      "termIds": [
+        "dark-mode-elevation",
+        "pill-badges",
+        "visual-hierarchy",
+        "color-palette-restraint"
+      ],
+      "palette": [
+        "#000000",
+        "#121214",
+        "#27272A",
+        "#22C55E"
+      ],
+      "antiSlop": [
+        "No washed-out gray backgrounds",
+        "No heavy shadows",
+        "No glaring white body text"
+      ],
+      "prompts": {
+        "imageGen": "OLED true-black mobile app UI, crisp dark charcoal card outlines, vibrant emerald accent pill, high-contrast tabular numerals, ultra-clean modern aesthetic",
+        "webCss": "Design an OLED dark-first app: #000000 base canvas, #121214 cards with crisp 1px #27272A borders, soft off-white text (#F4F4F5), tabular-nums for all metrics, single bright accent.",
+        "godot": "True-black OLED theme: #000000 background, #121214 PanelContainers with 1px muted borders, crisp readable metrics."
+      },
+      "imagePath": "/references/oled-dark-first-app.jpeg"
+    },
+    {
+      "id": "playful-gamified-app",
+      "category": "phone-apps",
+      "title": "Playful Gamified App",
+      "vibe": "Bouncy springs, thick tactile 3D-feel press buttons, streaks, chunky sans-serif",
+      "termIds": [
+        "spring-physics",
+        "squash-and-stretch",
+        "particle-burst-telegraphing",
+        "haptic-affordance",
+        "micro-interaction"
+      ],
+      "palette": [
+        "#FFFFFF",
+        "#58CC02",
+        "#1CB0F6",
+        "#FFC800"
+      ],
+      "antiSlop": [
+        "No cold corporate minimalism",
+        "No flat lifeless grey buttons",
+        "No tiny thin fonts"
+      ],
+      "prompts": {
+        "imageGen": "Playful gamified learning mobile app UI, chunky rounded 3D press buttons with darker bottom bevel, bright cheerful green and blue palette, streak flame badges, bouncy friendly icons",
+        "webCss": "Create a gamified mobile UI: chunky rounded buttons with 4px solid darker bottom border that depresses on :active, vibrant emerald/sky/gold accents, spring-animated streak pills, bold rounded typography.",
+        "godot": "Tactile gamified buttons: thick bottom bevel StyleBoxFlat shifting downward on press, burst particles on completion, chunky rounded fonts."
+      },
+      "imagePath": "/references/playful-gamified-app.jpeg"
+    },
+    {
+      "id": "widget-first-glanceable",
+      "category": "phone-apps",
+      "title": "Widget-First / Glanceable Surface",
+      "vibe": "Modular lock/home-screen inspired cards, progress rings, single-stat readouts",
+      "termIds": [
+        "bento-grid",
+        "visual-hierarchy",
+        "pill-badges",
+        "dark-mode-elevation"
+      ],
+      "palette": [
+        "#0F1115",
+        "#1A1D24",
+        "#FF9500",
+        "#FFFFFF"
+      ],
+      "antiSlop": [
+        "No dense text paragraphs",
+        "No nested scroll tables",
+        "No cluttered navigation"
+      ],
+      "prompts": {
+        "imageGen": "Widget-first mobile app dashboard, modular rounded square and wide rectangle cards, circular progress rings, massive single-stat numbers, instant glanceability",
+        "webCss": "Build a widget-first mobile layout: 2-column modular card grid with uniform 12px gaps, 24px rounded corners, each card displaying ONE oversized tabular stat or progress ring with a tiny muted label.",
+        "godot": "Glanceable HUD cards: GridContainer of rounded square cards, oversized numeric Labels, TextureProgressBar circular rings."
+      },
+      "imagePath": "/references/widget-first-glanceable.jpeg"
+    },
+    {
+      "id": "social-feed-card-stack",
+      "category": "phone-apps",
+      "title": "Social Feed / Card-Stack Discovery",
+      "vibe": "Full-bleed vertical media cards, swipe gestures, floating action overlays",
+      "termIds": [
+        "bottom-tab-bar",
+        "micro-interaction",
+        "shared-element-transition",
+        "safe-area-insets"
+      ],
+      "palette": [
+        "#000000",
+        "#FFFFFF",
+        "#FF2D55",
+        "#1C1C1E"
+      ],
+      "antiSlop": [
+        "No heavy boxed sidebars",
+        "No cramped text headers",
+        "No slow linear transitions"
+      ],
+      "prompts": {
+        "imageGen": "Full-bleed vertical mobile discovery feed UI, immersive edge-to-edge photography, subtle bottom gradient scrim, floating translucent like/save buttons on the right, clean bottom tab bar",
+        "webCss": "Design a vertical media card feed: full-bleed rounded media cards, soft bottom linear-gradient scrim for legible overlay text, floating glass action rail on the right, smooth shared-element detail open.",
+        "godot": "Vertical swipe card feed: full-width media panels, floating overlay icon buttons, smooth lerp card snap scrolling."
+      },
+      "imagePath": "/references/social-feed-card-stack.jpeg"
+    },
+    {
+      "id": "fintech-high-trust-clean",
+      "category": "phone-apps",
+      "title": "Fintech / High-Trust Clean",
+      "vibe": "Stark contrast, tabular lining figures, restrained 60-30-10 palette, clean sparklines",
+      "termIds": [
+        "visual-hierarchy",
+        "color-palette-restraint",
+        "whitespace",
+        "progressive-disclosure"
+      ],
+      "palette": [
+        "#FFFFFF",
+        "#F4F6F8",
+        "#0B192C",
+        "#0066FF"
+      ],
+      "antiSlop": [
+        "No playful cartoon mascots",
+        "No neon cyberpunk glows",
+        "No chaotic color tags"
+      ],
+      "prompts": {
+        "imageGen": "High-trust modern fintech mobile banking app, ultra-clean white canvas, bold black tabular balance figure, subtle blue sparkline chart, simple pill action buttons (Send, Receive, Swap)",
+        "webCss": "Create a fintech mobile UI: crisp white surface, high-contrast tabular-nums balance readout, minimalist sparkline SVG, clean rounded-full action pills, subtle grey section dividers.",
+        "godot": "Clean numeric tracker UI: stark contrast tabular readouts, calm restrained palette, simple pill buttons."
+      },
+      "imagePath": "/references/fintech-high-trust-clean.jpeg"
+    },
+    {
+      "id": "ambient-ai-inline-assistant",
+      "category": "phone-apps",
+      "title": "Ambient AI / Inline Assistant",
+      "vibe": "Quiet embedded smart chips, contextual summary cards, subtle shimmer states",
+      "termIds": [
+        "shimmer-effect",
+        "skeleton-screen",
+        "pill-badges",
+        "progressive-disclosure"
+      ],
+      "palette": [
+        "#0F1117",
+        "#181B24",
+        "#8B5CF6",
+        "#38BDF8"
+      ],
+      "antiSlop": [
+        "No loud robotic chat bubbles",
+        "No obnoxious full-screen popups",
+        "No fake matrix code"
+      ],
+      "prompts": {
+        "imageGen": "Modern mobile app with subtle inline AI assistant cards, quiet shimmering contextual suggestion chips, clean summary banner at top of list, refined minimal aesthetic",
+        "webCss": "Design an ambient AI mobile UI: quiet elevated summary card with delicate shimmer highlight sweep, compact rounded suggestion chips above the bottom input, smooth fade-in progressive disclosure.",
+        "godot": "Subtle smart suggestion bar: soft shimmer shader on active pill, compact expandable summary panel."
+      },
+      "imagePath": "/references/ambient-ai-inline-assistant.jpeg"
+    },
+    {
+      "id": "editorial-wellness-calm",
+      "category": "phone-apps",
+      "title": "Editorial / Wellness Calm",
+      "vibe": "Muted sage & off-white surfaces, generous leading, soft breathing animations",
+      "termIds": [
+        "whitespace",
+        "leading",
+        "editorial-layout",
+        "cubic-bezier-easing",
+        "color-palette-restraint"
+      ],
+      "palette": [
+        "#F4F6F1",
+        "#DDE5D7",
+        "#233024",
+        "#5F7A61"
+      ],
+      "antiSlop": [
+        "No harsh red alert badges",
+        "No dense metrics tables",
+        "No sharp boxy borders"
+      ],
+      "prompts": {
+        "imageGen": "Calm minimalist wellness mobile app, muted sage green and warm cream palette, generous whitespace, soft serif greeting, gentle breathing circle visual, serene aesthetic",
+        "webCss": "Design a calm wellness app: warm sage-tinted off-white (#F4F6F1), soft botanical accents (#5F7A61), generous rounded-3xl cards, line-height 1.6, slow gentle ease-in-out breathing pulse.",
+        "godot": "Serene wellness UI: soft sage palette, slow sine-wave breathing pulse tween, spacious margins, rounded calm typography."
+      },
+      "imagePath": "/references/editorial-wellness-calm.jpeg"
+    },
+    {
+      "id": "macos-native-utility",
+      "category": "pc-apps",
+      "title": "macOS Native Utility",
+      "vibe": "Floating translucent window chrome, traffic-light dots, vibrancy sidebar, unified toolbar",
+      "termIds": [
+        "glassmorphism",
+        "segmented-control",
+        "safe-area-insets",
+        "spring-physics",
+        "dark-mode-elevation"
+      ],
+      "palette": [
+        "#1E1E1E",
+        "#28282A",
+        "#0A84FF",
+        "#FF5F56"
+      ],
+      "antiSlop": [
+        "No marketing hero banners",
+        "No heavy web shadows",
+        "No mismatched icon weights"
+      ],
+      "prompts": {
+        "imageGen": "Native macOS desktop utility app window, floating translucent vibrancy sidebar, traffic light window controls, unified top toolbar with segmented control, clean concentric rounded panels",
+        "webCss": "Design a macOS native desktop app shell: rounded-2xl floating window with subtle 1px inner specular highlight, traffic-light dots top-left, translucent blurred sidebar, unified toolbar with segmented control.",
+        "godot": "Desktop utility window shell: left translucent sidebar PanelContainer, top unified toolbar HBoxContainer, crisp concentric corners."
+      },
+      "imagePath": "/references/macos-native-utility.jpeg"
+    },
+    {
+      "id": "developer-ide-command-center",
+      "category": "pc-apps",
+      "title": "Developer IDE / Command Center",
+      "vibe": "High-density dark workspace, dockable split panes, Cmd+K palette, monospace readouts",
+      "termIds": [
+        "dark-mode-elevation",
+        "split-screen-layout",
+        "visual-hierarchy",
+        "kerning-tracking",
+        "pill-badges"
+      ],
+      "palette": [
+        "#0D1117",
+        "#161B22",
+        "#30363D",
+        "#58A6FF"
+      ],
+      "antiSlop": [
+        "No oversized fluffy padding",
+        "No low-contrast pastel text",
+        "No hidden core controls"
+      ],
+      "prompts": {
+        "imageGen": "Sleek dark developer IDE desktop app, dockable split panes, file tree left sidebar, monospace code canvas, floating Cmd+K command palette overlay, crisp 1px borders",
+        "webCss": "Build a high-density IDE layout: #0D1117 canvas, #161B22 sidebars separated by crisp 1px #30363D hairlines, monospace tabular readouts, compact tab bar, keyboard focus rings.",
+        "godot": "Pro tool layout: HSplitContainer dockable panels, crisp 1px borders, monospaced status footer, compact tool buttons."
+      },
+      "imagePath": "/references/developer-ide-command-center.webp"
+    },
+    {
+      "id": "modern-dashboard-analytics",
+      "category": "pc-apps",
+      "title": "Modern Dashboard / Analytics Suite",
+      "vibe": "High-density data, Bento KPI cards, tabular numbers, clear 60-30-10 palette",
+      "termIds": [
+        "bento-grid",
+        "visual-hierarchy",
+        "kerning-tracking",
+        "pill-badges",
+        "skeleton-screen",
+        "dark-mode-elevation"
+      ],
+      "palette": [
+        "#0B0F19",
+        "#151C2C",
+        "#1E293B",
+        "#10B981"
+      ],
+      "antiSlop": [
+        "No decorative illustrations",
+        "No massive empty space",
+        "No heavy drop shadows",
+        "No saturated gradients"
+      ],
+      "prompts": {
+        "imageGen": "Modern SaaS data analytics dashboard interface, high-density Bento KPI cards, tabular numbers, clean charts and line graphs, collapsible side navigation, subtle status pills",
+        "webCss": "Create a high-density analytics dashboard: Bento grid of KPI metrics, tabular-nums monospaced figures, compact table with 1px row dividers, collapsible sidebar, status pills, 60-30-10 slate/emerald palette.",
+        "godot": "Dashboard UI: GridContainer with varied KPI card sizes, tabular monospaced Labels, crisp status badges."
+      },
+      "imagePath": "/references/modern-dashboard-analytics.webp"
+    },
+    {
+      "id": "windows-fluent-acrylic",
+      "category": "pc-apps",
+      "title": "Windows Fluent / Acrylic",
+      "vibe": "Soft translucent acrylic sidebars, subtle reveal hover borders, calm slate elevation",
+      "termIds": [
+        "glassmorphism",
+        "dark-mode-elevation",
+        "micro-interaction",
+        "visual-hierarchy"
+      ],
+      "palette": [
+        "#202020",
+        "#2C2C2C",
+        "#60CDFF",
+        "#FFFFFF"
+      ],
+      "antiSlop": [
+        "No chaotic neon glows",
+        "No thick retro borders",
+        "No heavy rounded mobile pills"
+      ],
+      "prompts": {
+        "imageGen": "Modern Windows 11 Fluent Design desktop app, soft translucent Mica/Acrylic sidebar, crisp 8px rounded panels, subtle reveal highlight border, clean Segoe-style typography",
+        "webCss": "Apply Windows Fluent styling: neutral charcoal canvas (#202020), acrylic translucent nav pane, 8px border radius on cards, subtle bright hover border reveal, soft cyan accent (#60CDFF).",
+        "godot": "Fluent desktop UI: 8px corner radius PanelContainers, soft translucent sidebar, clean cyan focus/active border."
+      },
+      "imagePath": "/references/windows-fluent-acrylic.webp"
+    },
+    {
+      "id": "minimalist-canvas-productivity",
+      "category": "pc-apps",
+      "title": "Minimalist Canvas / Productivity",
+      "vibe": "Ultra-low-chrome workspace, warm off-white or muted dark surface, calm typography",
+      "termIds": [
+        "whitespace",
+        "progressive-disclosure",
+        "leading",
+        "editorial-layout"
+      ],
+      "palette": [
+        "#191919",
+        "#202020",
+        "#E3E3E3",
+        "#888888"
+      ],
+      "antiSlop": [
+        "No cluttered ribbon toolbars",
+        "No screaming notification banners",
+        "No dense sidebar widgets"
+      ],
+      "prompts": {
+        "imageGen": "Minimalist distraction-free writing and notes desktop app, ultra-low chrome, clean centered single column, soft dark charcoal background, subtle hover slash-command menu",
+        "webCss": "Design a distraction-free canvas app: narrow centered content column (max-w-2xl), collapsible quiet sidebar, progressive disclosure hover actions, comfortable 1.65 line-height.",
+        "godot": "Minimalist workspace UI: generous margins, single centered column, hidden-until-hover utility controls."
+      },
+      "imagePath": "/references/minimalist-canvas-productivity.webp"
+    },
+    {
+      "id": "node-based-creative-tool",
+      "category": "pc-apps",
+      "title": "Node-Based Creative Tool",
+      "vibe": "Infinite pan/zoom dot-grid canvas, rounded draggable nodes, curved bezier connectors",
+      "termIds": [
+        "dark-mode-elevation",
+        "glassmorphism",
+        "micro-interaction",
+        "visual-hierarchy"
+      ],
+      "palette": [
+        "#0D0F14",
+        "#181C26",
+        "#38BDF8",
+        "#A78BFA"
+      ],
+      "antiSlop": [
+        "No rigid spreadsheet grids",
+        "No jagged right-angle wire spaghetti",
+        "No opaque full-screen modals"
+      ],
+      "prompts": {
+        "imageGen": "Node-based visual scripting desktop app, infinite dark dot-grid canvas, rounded draggable nodes with glowing colored port dots, smooth curved bezier connector wires, floating glass inspector panel",
+        "webCss": "Build a node-graph canvas: #0D0F14 background with radial dot-grid pattern, draggable rounded-xl node cards with 1px borders, smooth SVG cubic-bezier edges with color-coded hubs, floating glass inspector.",
+        "godot": "GraphEdit / custom Control canvas: dot-grid shader background, draggable rounded node panels, smooth curve connection lines."
+      },
+      "imagePath": "/references/node-based-creative-tool.webp"
+    },
+    {
+      "id": "terminal-cyber-cli",
+      "category": "pc-apps",
+      "title": "Terminal / Cyber-CLI Aesthetic",
+      "vibe": "Pure dark backdrop, crisp monospace typography, box-drawing borders, high-contrast accents",
+      "termIds": [
+        "dark-mode-elevation",
+        "visual-hierarchy",
+        "color-palette-restraint",
+        "scanlines-crt-bloom"
+      ],
+      "palette": [
+        "#0A0E0C",
+        "#111A14",
+        "#00FF88",
+        "#FFB800"
+      ],
+      "antiSlop": [
+        "No rounded bubbly cards",
+        "No cheesy green matrix rain",
+        "No soft pastel gradients"
+      ],
+      "prompts": {
+        "imageGen": "Sleek modern terminal CLI desktop tool, pure dark obsidian screen, crisp monospace typography, clean ASCII box-drawing dividers, emerald green and amber syntax highlights, blinking block cursor",
+        "webCss": "Design a refined CLI aesthetic: pure dark backdrop, 0px–2px sharp corners, monospace font, crisp 1px borders, bright emerald/amber status prefixes, clean tabular log rows.",
+        "godot": "Terminal UI: sharp 0px StyleBoxFlat borders, monospace font, high-contrast emerald/amber BBCode RichTextLabel output."
+      },
+      "imagePath": "/references/terminal-cyber-cli.webp"
+    },
+    {
+      "id": "bento-control-panel-media-hub",
+      "category": "pc-apps",
+      "title": "Bento Control Panel / Media Hub",
+      "vibe": "Oversized rounded media tiles, horizontal rails, artwork-driven background blur",
+      "termIds": [
+        "bento-grid",
+        "glassmorphism",
+        "depth-of-field",
+        "shared-element-transition"
+      ],
+      "palette": [
+        "#0F1014",
+        "#1C1E26",
+        "#FF375F",
+        "#FFFFFF"
+      ],
+      "antiSlop": [
+        "No tiny unreadable thumbnails",
+        "No sterile white admin tables",
+        "No flat lifeless background"
+      ],
+      "prompts": {
+        "imageGen": "Modern desktop media hub app, large rounded artwork tiles arranged in clean bento rows, heavily blurred ambient album-art background, floating glass playback bar at bottom",
+        "webCss": "Build a media hub layout: heavily blurred artwork-tinted background, oversized rounded-2xl media tiles with hover zoom, horizontal scroll rails, floating frosted playback dock.",
+        "godot": "Media hub UI: blurred TextureRect background, large rounded artwork cards with hover scale, smooth horizontal ScrollContainer rails."
+      },
+      "imagePath": "/references/bento-control-panel-media-hub.webp"
+    },
+    {
+      "id": "swiss-data-table-enterprise",
+      "category": "pc-apps",
+      "title": "Swiss Data Table / Enterprise Grid",
+      "vibe": "Strict column alignment, sticky headers, hairline rows, compact status badges",
+      "termIds": [
+        "swiss-grid",
+        "sticky-header",
+        "visual-hierarchy",
+        "pill-badges"
+      ],
+      "palette": [
+        "#FFFFFF",
+        "#F8FAFC",
+        "#0F172A",
+        "#2563EB"
+      ],
+      "antiSlop": [
+        "No bulky padding wasting screen space",
+        "No jarring zebra stripes",
+        "No rounded bubbly shadows"
+      ],
+      "prompts": {
+        "imageGen": "Enterprise Swiss-grid data table desktop application, razor-sharp column alignment, sticky compact header row, crisp 1px hairline row dividers, tiny color-coded status dots, inline filter bar",
+        "webCss": "Create a Swiss enterprise grid: sticky header row, crisp 1px border-slate-200 dividers, tabular-nums right-aligned numeric columns, compact 36px row height, subtle hover tint, inline filter chips.",
+        "godot": "Clean data table: aligned header and row HBoxContainers, thin hairline HSeparators, right-aligned numeric Labels."
+      },
+      "imagePath": "/references/swiss-data-table-enterprise.webp"
+    },
+    {
+      "id": "retro-modern-studio-ableton",
+      "category": "pc-apps",
+      "title": "Retro-Modern Studio (Hardware UI)",
+      "vibe": "Flat matte dark panels, tactile knobs/sliders, color-coded signal meters, dense readouts",
+      "termIds": [
+        "flat-vs-skeuomorphism",
+        "dark-mode-elevation",
+        "color-palette-restraint",
+        "visual-hierarchy"
+      ],
+      "palette": [
+        "#1E1E1E",
+        "#2A2A2A",
+        "#FF9500",
+        "#00E5FF"
+      ],
+      "antiSlop": [
+        "No airy marketing whitespace",
+        "No heavy blur glassmorphism",
+        "No decorative rounded pills"
+      ],
+      "prompts": {
+        "imageGen": "Modern audio production DAW desktop interface, flat matte dark panels, tactile rotary knobs and vertical faders, bright orange and cyan active meters, dense crisp numeric readouts",
+        "webCss": "Build a studio hardware UI: flat matte #1E1E1E modules, crisp 1px #3A3A3A module frames, tactile linear sliders and rotary knob SVGs, bright orange/cyan active LEDs, tabular monospace readouts.",
+        "godot": "Hardware-style audio/tool UI: matte dark PanelContainers, custom rotary dial Controls, crisp orange/cyan level meters."
+      },
+      "imagePath": "/references/retro-modern-studio-ableton.webp"
+    },
+    {
+      "id": "cozy-indie-cel-shaded",
+      "category": "games",
+      "title": "Cozy Indie / Cel-Shaded",
+      "vibe": "Warm golden-hour toon shading, squash & stretch, rich environmental juice",
+      "termIds": [
+        "cel-shading",
+        "rim-lighting",
+        "squash-and-stretch",
+        "follow-through",
+        "coyote-time",
+        "particle-burst-telegraphing",
+        "parallax-background-layers",
+        "volumetric-lighting"
+      ],
+      "palette": [
+        "#E88A35",
+        "#3A6073",
+        "#73C8A9",
+        "#FFF0C2"
+      ],
+      "antiSlop": [
+        "No dark horror realism",
+        "No low-poly flat faceted styles",
+        "No realistic PBR surfaces",
+        "No desaturated colors"
+      ],
+      "prompts": {
+        "imageGen": "Cozy indie stylized adventure game, 3D cel-shaded toon rendering with ink outlines, warm golden hour volumetric lighting, jumping character with squash and stretch, particle sparks, parallax mountains",
+        "webCss": "Cozy game UI: warm illustrative palette, cartoon rounded dialogue panels with crisp dark outlines, playful bouncy hover states.",
+        "godot": "Cel-shader with 2 discrete light bands and inverted hull outline, dynamic squash_and_stretch sprite scaling, ParticleProcessMaterial dust puffs, and ParallaxBackground."
+      },
+      "imagePath": "/references/cozy-indie-cel-shaded.webp"
+    },
+    {
+      "id": "ps1-lofi-retro-horror",
+      "category": "games",
+      "title": "PS1 / Lo-Fi Retro Horror",
+      "vibe": "Chunky low-poly geometry, ordered dithering, harsh light pools, thick fog",
+      "termIds": [
+        "low-poly-faceted",
+        "dithering-ordered-bayer",
+        "vignette",
+        "volumetric-lighting",
+        "film-grain"
+      ],
+      "palette": [
+        "#0B0C0E",
+        "#2C2E33",
+        "#6B5E51",
+        "#8B2626"
+      ],
+      "antiSlop": [
+        "No crisp modern anti-aliasing",
+        "No cheerful neon lighting",
+        "No smooth glossy PBR"
+      ],
+      "prompts": {
+        "imageGen": "PS1 era lo-fi retro horror game screenshot, chunky low-poly 3D geometry, pixelated affine textures, ordered Bayer dithering, thick grey distance fog, stark flashlight cone",
+        "webCss": "Lo-fi retro UI: stark pixelated monospace font, gritty dark background, subtle vignette and noise overlay.",
+        "godot": "Retro PS1 viewport: low internal render resolution (320x240), nearest-neighbor texture filtering, Bayer dithering canvas shader, thick Environment fog."
+      },
+      "imagePath": "/references/ps1-lofi-retro-horror.webp"
+    },
+    {
+      "id": "high-craft-pixel-art",
+      "category": "games",
+      "title": "High-Craft Pixel Art",
+      "vibe": "Deliberate pixel clusters, strict limited palettes, 2D rim lighting, crisp hitstop",
+      "termIds": [
+        "dithering-ordered-bayer",
+        "rim-lighting",
+        "hitstop",
+        "screen-shake",
+        "particle-burst-telegraphing",
+        "parallax-background-layers"
+      ],
+      "palette": [
+        "#141026",
+        "#2E2559",
+        "#FF5C8A",
+        "#FFD166"
+      ],
+      "antiSlop": [
+        "No blurry bilinear scaling",
+        "No mixed pixel resolutions (mixels)",
+        "No muddy uncurated colors"
+      ],
+      "prompts": {
+        "imageGen": "High-craft 16-bit indie pixel art platformer screenshot, crisp intentional pixel clusters, rich sunset palette, glowing 2D rim lighting, impact particle sparks, multi-layer parallax background",
+        "webCss": "Pixel art web UI: image-rendering: pixelated, crisp pixel border frames, bold limited-palette buttons.",
+        "godot": "Pixel-perfect 2D setup: texture_filter = Nearest, integer viewport scaling, 4-frame hitstop on melee contact, directional screen shake."
+      },
+      "imagePath": "/references/high-craft-pixel-art.webp"
+    },
+    {
+      "id": "cyberpunk-neon-arcade-crt",
+      "category": "games",
+      "title": "Cyberpunk / Neon Arcade CRT",
+      "vibe": "Scanlines, phosphor bloom, wet reflective streets, high-contrast neon",
+      "termIds": [
+        "scanlines-crt-bloom",
+        "chromatic-aberration",
+        "fresnel-rim-shader",
+        "pbr-roughness",
+        "volumetric-lighting",
+        "hitstop",
+        "screen-shake",
+        "particle-burst-telegraphing"
+      ],
+      "palette": [
+        "#080415",
+        "#FF007F",
+        "#00F0FF",
+        "#FFB800"
+      ],
+      "antiSlop": [
+        "No clean vector illustration",
+        "No calm pastels",
+        "No daylight natural lighting",
+        "No flat unlit geometry"
+      ],
+      "prompts": {
+        "imageGen": "Cyberpunk 2.5D arcade game screen, wet neon-lit rain-slicked city streets, scanlines and CRT phosphor bloom, chromatic aberration, glowing neon sword hitstop impact frame, volumetric fog",
+        "webCss": "Cyberpunk arcade UI: dark canvas with CRT scanline CSS overlay, neon text-shadow glows, glitch chromatic shift animations.",
+        "godot": "Post-processing CRT shader with barrel distortion, scanlines, and phosphor bloom; radial chromatic aberration hit flash and trauma-based ScreenShake."
+      },
+      "imagePath": "/references/cyberpunk-neon-arcade-crt.webp"
+    },
+    {
+      "id": "aaa-photorealistic-cinematic",
+      "category": "games",
+      "title": "AAA Photorealistic / Cinematic",
+      "vibe": "Global illumination, PBR micro-roughness, subsurface scattering, bokeh, 35mm grain",
+      "termIds": [
+        "global-illumination",
+        "ambient-occlusion",
+        "pbr-roughness",
+        "subsurface-scattering",
+        "depth-of-field",
+        "color-grading",
+        "film-grain"
+      ],
+      "palette": [
+        "#0D131A",
+        "#2C3A47",
+        "#D49B63",
+        "#F0E5D8"
+      ],
+      "antiSlop": [
+        "No plastic uniform shininess",
+        "No flat ambient light",
+        "No sharp unblended edges"
+      ],
+      "prompts": {
+        "imageGen": "AAA photorealistic next-gen game screenshot, physically based global illumination, detailed PBR micro-surface roughness, subsurface scattering on skin, shallow f/1.4 bokeh, teal-and-orange film color grade, 35mm grain",
+        "webCss": "Cinematic minimal game HUD: ultra-thin translucent edges, subtle vignette, refined high-contrast typography.",
+        "godot": "Forward+ renderer setup: SDFGI global illumination, SSAO, VolumetricFog, CameraAttributesPractical depth of field, ACES tonemapping."
+      },
+      "imagePath": "/references/aaa-photorealistic-cinematic.webp"
+    },
+    {
+      "id": "isometric-diorama-tactics",
+      "category": "games",
+      "title": "Isometric Diorama / Tactics",
+      "vibe": "Locked orthographic angled camera, clean tile readability, miniature ambient occlusion",
+      "termIds": [
+        "isometric-projection",
+        "ambient-occlusion",
+        "global-illumination",
+        "golden-hour",
+        "visual-hierarchy"
+      ],
+      "palette": [
+        "#2E4057",
+        "#66A182",
+        "#EDAE49",
+        "#F4F1DE"
+      ],
+      "antiSlop": [
+        "No distorted wide-angle perspective",
+        "No cluttered unreadable floor textures",
+        "No muddy silhouette overlap"
+      ],
+      "prompts": {
+        "imageGen": "Charming isometric diorama tactics game screenshot, locked orthographic 30-degree angle, crisp grid tiles, soft baked ambient occlusion, warm sunlight, tactile miniature tabletop feel",
+        "webCss": "Isometric UI card styling: angled floating badges, clean grid tile previews, warm tactical palette.",
+        "godot": "Orthographic Camera3D with fixed 30-degree isometric pitch, crisp directional shadows, baked lightmaps / SSAO, clean floating World-to-Screen UI bars."
+      },
+      "imagePath": "/references/isometric-diorama-tactics.webp"
+    },
+    {
+      "id": "hand-drawn-risograph-paper",
+      "category": "games",
+      "title": "Hand-Drawn / Risograph Paper",
+      "vibe": "Textured matte paper grain, ink misregistration, wobbly linework, spot-color halftone",
+      "termIds": [
+        "grain-risograph",
+        "halftone-pattern",
+        "duotone",
+        "film-grain",
+        "anticipation-frame"
+      ],
+      "palette": [
+        "#F7F1E5",
+        "#1F2937",
+        "#E63946",
+        "#2A9D8F"
+      ],
+      "antiSlop": [
+        "No sterile vector perfection",
+        "No glossy 3D specular highlights",
+        "No neon digital gradients"
+      ],
+      "prompts": {
+        "imageGen": "Hand-drawn indie game rendered like a Risograph print, textured matte cream paper grain, subtle ink misregistration, wobbly expressive linework, limited spot-color teal and coral halftone shading",
+        "webCss": "Print-inspired game UI: matte paper background texture, rough hand-drawn SVG borders, spot-color duotone accents.",
+        "godot": "Canvas screen-space paper grain overlay shader (multiply blend), stepped 2-frame hand-drawn boiling line animation."
+      },
+      "imagePath": "/references/hand-drawn-risograph-paper.webp"
+    },
+    {
+      "id": "low-poly-faceted-minimalist",
+      "category": "games",
+      "title": "Low-Poly Faceted Minimalist",
+      "vibe": "Flat-shaded triangular meshes, crisp vertex gradients, bold atmospheric fog",
+      "termIds": [
+        "low-poly-faceted",
+        "volumetric-lighting",
+        "color-palette-restraint",
+        "golden-hour",
+        "ambient-occlusion"
+      ],
+      "palette": [
+        "#1E293B",
+        "#475569",
+        "#F59E0B",
+        "#E2E8F0"
+      ],
+      "antiSlop": [
+        "No noisy photo textures",
+        "No muddy black shadows",
+        "No over-detailed clutter"
+      ],
+      "prompts": {
+        "imageGen": "Minimalist low-poly faceted 3D indie game landscape, crisp flat triangular polygon faces, soft gradient vertex colors, dreamy atmospheric distance fog, serene golden light",
+        "webCss": "Geometric minimalist UI: clean triangular polygon accents, crisp flat color blocks, airy spacing.",
+        "godot": "Flat-shaded meshes (unshared vertices), vertex color shading, clean WorldEnvironment exponential fog matching sky horizon."
+      },
+      "imagePath": "/references/low-poly-faceted-minimalist.webp"
+    },
+    {
+      "id": "dark-fantasy-gothic-ink",
+      "category": "games",
+      "title": "Dark Fantasy / Gothic Ink",
+      "vibe": "Chiaroscuro lighting, heavy vignette, slate/crimson palette, sharp attack telegraphing",
+      "termIds": [
+        "vignette",
+        "rim-lighting",
+        "volumetric-lighting",
+        "particle-burst-telegraphing",
+        "hitstop",
+        "chromatic-aberration"
+      ],
+      "palette": [
+        "#0B0A0E",
+        "#1F1D2B",
+        "#9B1D20",
+        "#D1C7BD"
+      ],
+      "antiSlop": [
+        "No bright cheerful saturation",
+        "No flat even lighting",
+        "No readable-breaking fog soup"
+      ],
+      "prompts": {
+        "imageGen": "Dark fantasy gothic action game, high-contrast chiaroscuro ink lighting, heavy dark vignette, desaturated slate and deep crimson palette, swirling volumetric mist, glowing white enemy telegraph flash",
+        "webCss": "Gothic fantasy UI: ornate thin hairline borders, serif display type, deep obsidian and muted gold/crimson accents.",
+        "godot": "High-contrast Rim Shader for player/enemy readability, swirling fog particles, crisp pre-attack flash telegraph, 5-frame heavy hitstop."
+      },
+      "imagePath": "/references/dark-fantasy-gothic-ink.webp"
+    },
+    {
+      "id": "squishy-glossy-arcade-juice",
+      "category": "games",
+      "title": "Squishy / Glossy Arcade (Mobile Juice)",
+      "vibe": "Vibrant candy palettes, subsurface scattering jelly shaders, elastic squash & stretch",
+      "termIds": [
+        "subsurface-scattering",
+        "squash-and-stretch",
+        "particle-burst-telegraphing",
+        "spring-physics",
+        "hitstop",
+        "screen-shake"
+      ],
+      "palette": [
+        "#16132B",
+        "#FF4D8D",
+        "#00E5FF",
+        "#FFE600"
+      ],
+      "antiSlop": [
+        "No stiff rigid physics",
+        "No dull muddy grey colors",
+        "No tiny unreadable mobile HUD"
+      ],
+      "prompts": {
+        "imageGen": "Squishy glossy mobile merge puzzle game, translucent jelly slime balls with subsurface scattering internal glow, candy pink/cyan/yellow palette, juicy splash particle bursts, bold oversized rounded score counter",
+        "webCss": "Juicy arcade UI: glossy rounded pill buttons, vibrant candy gradients, elastic spring bounce animations, oversized tabular score.",
+        "godot": "Portrait one-thumb Godot 4 setup: glossy SSS slime shader, elastic squash & stretch Tween on merge, burst particles, 96-128px title & 48-64px HUD readouts."
+      },
+      "imagePath": "/references/squishy-glossy-arcade-juice.webp"
+    }
+  ]
+}
