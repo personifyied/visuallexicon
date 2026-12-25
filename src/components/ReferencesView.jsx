@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import {
   Copy,
   Check,
@@ -12,6 +12,11 @@ import {
   Search,
   X,
   ImageOff,
+  Maximize2,
+  ChevronLeft,
+  ChevronRight,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import { CATEGORY_MAP } from '../data/categories';
 import { generateArchetypeDesignMd, downloadMarkdownFile } from '../utils/designMdExporter';
@@ -37,10 +42,183 @@ const PROMPT_TABS = [
   { id: 'godot', label: 'Godot 4' },
 ];
 
+function ArchetypeLightbox({
+  arch,
+  onClose,
+  onPrev,
+  onNext,
+  currentIndex,
+  totalCount,
+  allTerms,
+  onLoadIntoTray,
+  termMap,
+}) {
+  const [zoomed, setZoomed] = useState(false);
+
+  useEffect(() => {
+    setZoomed(false);
+  }, [arch?.id]);
+
+  useEffect(() => {
+    if (!arch) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowLeft') onPrev();
+      else if (e.key === 'ArrowRight') onNext();
+      else if (e.key === '+' || e.key === '=' || e.key.toLowerCase() === 'z') {
+        setZoomed((z) => !z);
+      }
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [arch, onClose, onPrev, onNext]);
+
+  if (!arch) return null;
+
+  const linkedTerms = (arch.termIds || []).map((id) => termMap.get(id)).filter(Boolean);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${arch.title} full visual anatomy`}
+      className="fixed inset-0 z-50 flex flex-col bg-[#06080B]/95 text-[#F5F5F7] backdrop-blur-xl animate-modal-in"
+    >
+      {/* Top Bar */}
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0B0D11]/90 px-4 py-3 sm:px-6">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-300">
+            {ARCH_CATEGORY_LABELS[arch.category] || arch.category}
+          </span>
+          <h3 className="truncate font-serif text-xl font-normal text-white sm:text-2xl">
+            {arch.title}
+          </h3>
+          <span className="hidden shrink-0 font-mono text-[11px] text-slate-500 sm:inline">
+            {currentIndex + 1} / {totalCount}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setZoomed((z) => !z)}
+            title={zoomed ? 'Fit to screen (Z)' : 'Zoom in for details (Z)'}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 text-xs font-medium text-slate-200 transition-colors hover:bg-white/15 hover:text-white"
+          >
+            {zoomed ? <ZoomOut className="h-3.5 w-3.5" /> : <ZoomIn className="h-3.5 w-3.5" />}
+            <span className="hidden sm:inline">{zoomed ? 'Fit' : 'Zoom'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onLoadIntoTray(linkedTerms)}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#D94826] px-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#B9381B]"
+          >
+            <Layers className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Load Tray</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const md = generateArchetypeDesignMd(arch, allTerms);
+              downloadMarkdownFile(`${arch.id}-DESIGN.md`, md);
+            }}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-emerald-500/15 px-2.5 text-xs font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/25"
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span className="hidden md:inline">DESIGN.md</span>
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close image preview"
+            className="ml-1 flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-300 transition-colors hover:bg-white/20 hover:text-white"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Image Stage */}
+      <div
+        className={`relative flex flex-1 items-center justify-center overflow-auto p-4 sm:p-8 ${
+          zoomed ? 'cursor-zoom-out items-start' : 'cursor-zoom-in'
+        }`}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) onClose();
+        }}
+      >
+        {/* Left Prev Arrow */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onPrev();
+          }}
+          aria-label="Previous reference"
+          className="fixed left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0B0D11]/80 text-white shadow-xl backdrop-blur-md transition hover:scale-105 hover:border-white/35 hover:bg-[#131720] sm:left-5"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+
+        <img
+          src={arch.imagePath}
+          alt={`${arch.title} visual anatomy reference`}
+          onClick={(e) => {
+            e.stopPropagation();
+            setZoomed((z) => !z);
+          }}
+          className={`rounded-xl border border-white/10 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85)] transition-all duration-200 ${
+            zoomed
+              ? 'w-[1400px] max-w-none cursor-zoom-out sm:w-[1650px]'
+              : 'max-h-[78vh] w-auto max-w-full cursor-zoom-in object-contain'
+          }`}
+        />
+
+        {/* Right Next Arrow */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onNext();
+          }}
+          aria-label="Next reference"
+          className="fixed right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0B0D11]/80 text-white shadow-xl backdrop-blur-md transition hover:scale-105 hover:border-white/35 hover:bg-[#131720] sm:right-5"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+      </div>
+
+      {/* Bottom Caption Bar */}
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0B0D11]/90 px-4 py-2.5 text-xs text-slate-400 sm:px-6">
+        <p className="truncate text-slate-300">{arch.vibe}</p>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5">
+            {(arch.palette || []).map((hex, i) => (
+              <span key={`${hex}-${i}`} className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-400">
+                <span className="h-3 w-3 rounded-full border border-white/25" style={{ backgroundColor: hex }} />
+                <span className="hidden md:inline">{hex}</span>
+              </span>
+            ))}
+          </div>
+          <span className="hidden font-mono text-[10px] text-slate-500 lg:inline">
+            ← → navigate · Click/Z zoom · Esc close
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ArchetypeCard({
   arch,
   termMap,
   onOpenTerm,
+  onOpenLightbox,
   onLoadIntoTray,
   onViewOnGraph,
   allTerms,
@@ -98,17 +276,30 @@ function ArchetypeCard({
   const p3 = arch.palette?.[3] || '#818CF8';
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#131720] text-[#F5F5F7] shadow-[0_18px_40px_-20px_rgba(0,0,0,0.65)] transition-colors hover:border-white/20">
-      {/* Visual Anatomy Thumbnail */}
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#131720] text-[#F5F5F7] shadow-[0_18px_40px_-20px_rgba(0,0,0,0.65)] ring-1 ring-inset ring-white/[0.04] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.85)]">
+      {/* Visual Anatomy Thumbnail (Clickable to open full lightbox) */}
       <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0B0D11]">
         {!imgError ? (
-          <img
-            src={arch.imagePath}
-            alt={`${arch.title} visual anatomy reference`}
-            loading="lazy"
-            onError={() => setImgError(true)}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
+          <button
+            type="button"
+            onClick={() => onOpenLightbox(arch)}
+            aria-label={`Inspect ${arch.title} image in full size`}
+            className="group/img relative block h-full w-full cursor-zoom-in overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D94826]"
+          >
+            <img
+              src={arch.imagePath}
+              alt={`${arch.title} visual anatomy reference`}
+              loading="lazy"
+              onError={() => setImgError(true)}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover/img:scale-[1.03]"
+            />
+            <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover/img:bg-black/35">
+              <span className="inline-flex translate-y-1 items-center gap-1.5 rounded-full border border-white/25 bg-[#0B0D11]/85 px-3 py-1.5 text-[11px] font-semibold text-white opacity-0 shadow-xl backdrop-blur-md transition-all duration-200 group-hover/img:translate-y-0 group-hover/img:opacity-100">
+                <Maximize2 className="h-3.5 w-3.5 text-[#D94826]" />
+                Inspect full size
+              </span>
+            </span>
+          </button>
         ) : (
           <div
             className="relative flex h-full w-full flex-col justify-between p-4"
@@ -120,9 +311,6 @@ function ArchetypeCard({
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-0.5 font-mono text-[10px] text-slate-300 backdrop-blur-md">
                 <ImageOff className="h-3 w-3 text-slate-400" />
                 /references/{arch.id}.jpg
-              </span>
-              <span className="rounded-full border border-white/15 bg-black/40 px-2 py-0.5 text-[10px] font-semibold text-white/90 backdrop-blur-md">
-                {ARCH_CATEGORY_LABELS[arch.category] || arch.category}
               </span>
             </div>
             {/* Decorative mini palette strip preview */}
@@ -138,41 +326,39 @@ function ArchetypeCard({
             </div>
           </div>
         )}
-
-        {/* Category Badge overlay when image loads */}
-        {!imgError && (
-          <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md">
-            {ARCH_CATEGORY_LABELS[arch.category] || arch.category}
-          </span>
-        )}
       </div>
 
       {/* Card Content */}
       <div className="flex flex-1 flex-col gap-3.5 p-4">
-        {/* Title, Vibe & Palette Swatches */}
-        <div className="space-y-1.5">
-          <div className="flex items-start justify-between gap-3">
-            <h3 className="font-serif text-xl font-normal leading-snug text-white">
-              {arch.title}
-            </h3>
-            <div className="flex shrink-0 items-center gap-1 pt-1" title="Hover to view hex, click to copy">
-              {(arch.palette || []).map((hex, i) => (
-                <button
-                  key={`${hex}-${i}`}
-                  type="button"
-                  title={copiedHex === hex ? `Copied ${hex}` : hex}
-                  aria-label={`Copy color ${hex}`}
-                  onClick={() => handleCopyHex(hex)}
-                  className="group/swatch relative h-4 w-4 rounded-full border border-white/25 transition-transform hover:scale-125 focus:outline-none focus:ring-2 focus:ring-[#D94826]"
-                  style={{ backgroundColor: hex }}
-                >
-                  <span className="pointer-events-none absolute -top-7 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded bg-[#0B0D11] px-1.5 py-0.5 font-mono text-[9px] text-white opacity-0 shadow-lg ring-1 ring-white/15 transition-opacity group-hover/swatch:opacity-100">
-                    {copiedHex === hex ? 'Copied!' : hex}
-                  </span>
-                </button>
-              ))}
-            </div>
+        {/* Category Meta Row + Palette Swatches (never overlaps the image!) */}
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-slate-400">
+            {ARCH_CATEGORY_LABELS[arch.category] || arch.category}
+          </span>
+          <div className="flex shrink-0 items-center gap-1" title="Hover to view hex, click to copy">
+            {(arch.palette || []).map((hex, i) => (
+              <button
+                key={`${hex}-${i}`}
+                type="button"
+                title={copiedHex === hex ? `Copied ${hex}` : hex}
+                aria-label={`Copy color ${hex}`}
+                onClick={() => handleCopyHex(hex)}
+                className="group/swatch relative h-4 w-4 rounded-full border border-white/25 transition-transform hover:scale-125 focus:outline-none focus:ring-2 focus:ring-[#D94826]"
+                style={{ backgroundColor: hex }}
+              >
+                <span className="pointer-events-none absolute -top-7 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded bg-[#0B0D11] px-1.5 py-0.5 font-mono text-[9px] text-white opacity-0 shadow-lg ring-1 ring-white/15 transition-opacity group-hover/swatch:opacity-100">
+                  {copiedHex === hex ? 'Copied!' : hex}
+                </span>
+              </button>
+            ))}
           </div>
+        </div>
+
+        {/* Title & Vibe */}
+        <div className="space-y-1">
+          <h3 className="font-serif text-xl font-normal leading-snug tracking-tight text-white">
+            {arch.title}
+          </h3>
           <p className="text-xs leading-relaxed text-slate-400">{arch.vibe}</p>
         </div>
 
@@ -315,6 +501,7 @@ export default function ReferencesView({
 }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [localSearch, setLocalSearch] = useState('');
+  const [lightboxId, setLightboxId] = useState(null);
 
   const termMap = useMemo(() => new Map(terms.map((t) => [t.id, t])), [terms]);
 
@@ -340,6 +527,24 @@ export default function ReferencesView({
       return matchTitle || matchVibe || matchTerm;
     });
   }, [archetypes, selectedCategory, localSearch, searchQuery, termMap]);
+
+  const lightboxIndex = useMemo(
+    () => (lightboxId ? filtered.findIndex((a) => a.id === lightboxId) : -1),
+    [lightboxId, filtered]
+  );
+  const lightboxArch = lightboxIndex >= 0 ? filtered[lightboxIndex] : null;
+
+  const handlePrevLightbox = useCallback(() => {
+    if (filtered.length === 0 || lightboxIndex < 0) return;
+    const prevIdx = (lightboxIndex - 1 + filtered.length) % filtered.length;
+    setLightboxId(filtered[prevIdx].id);
+  }, [filtered, lightboxIndex]);
+
+  const handleNextLightbox = useCallback(() => {
+    if (filtered.length === 0 || lightboxIndex < 0) return;
+    const nextIdx = (lightboxIndex + 1) % filtered.length;
+    setLightboxId(filtered[nextIdx].id);
+  }, [filtered, lightboxIndex]);
 
   return (
     <div className={`mx-auto max-w-7xl px-4 py-6 sm:px-6 ${hasTray ? 'pb-28' : 'pb-16'}`}>
@@ -425,12 +630,26 @@ export default function ReferencesView({
               termMap={termMap}
               allTerms={terms}
               onOpenTerm={onOpenTerm}
+              onOpenLightbox={(a) => setLightboxId(a.id)}
               onLoadIntoTray={onLoadIntoTray}
               onViewOnGraph={onViewOnGraph}
             />
           ))}
         </div>
       )}
+
+      {/* Full-Size Image Lightbox */}
+      <ArchetypeLightbox
+        arch={lightboxArch}
+        currentIndex={lightboxIndex}
+        totalCount={filtered.length}
+        allTerms={terms}
+        termMap={termMap}
+        onClose={() => setLightboxId(null)}
+        onPrev={handlePrevLightbox}
+        onNext={handleNextLightbox}
+        onLoadIntoTray={onLoadIntoTray}
+      />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState, useCallback } from 'react';
+import React, { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import {
   PanelLeft,
   Grid3x3,
@@ -59,7 +59,21 @@ export default function App() {
   const [viewMode, setViewMode] = useState(initial.view);
   const [activeCategory, setActiveCategory] = useState(initial.cat);
   const [sortMode, setSortMode] = useState(initial.sort);
+  const searchInputRef = useRef(null);
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Global Cmd+K / Ctrl+K shortcut to focus search (inspired by Linear Dark SaaS archetype)
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        searchInputRef.current?.select();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
   const [activeTerm, setActiveTerm] = useState(initial.term);
   const [slopOpen, setSlopOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState('slop');
@@ -303,13 +317,19 @@ export default function App() {
             <div className="relative">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6E685E]" />
               <input
+                ref={searchInputRef}
                 type="search"
                 aria-label="Search visual terms or vague phrases"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search..."
-                className="w-28 rounded-lg border border-[#141311]/15 bg-[#FAF8F4] py-1.5 pl-8 pr-6 text-xs text-[#141311] placeholder-[#6E685E] outline-none transition-colors focus:border-[#D94826] sm:w-44"
+                className="w-28 rounded-lg border border-[#141311]/15 bg-[#FAF8F4] py-1.5 pl-8 pr-6 text-xs text-[#141311] placeholder-[#6E685E] outline-none transition-colors focus:border-[#D94826] sm:w-44 lg:pr-12"
               />
+              {!searchQuery && (
+                <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-[#141311]/15 bg-[#ECE7DC] px-1 py-0.5 font-mono text-[9px] font-medium text-[#5C5850] lg:inline">
+                  Ctrl K
+                </kbd>
+              )}
               {searchQuery && (
                 <button
                   type="button"
