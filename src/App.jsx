@@ -8,23 +8,30 @@ import {
   Wand2,
   X,
   ScanSearch,
+  BookImage,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import termsData from './data/terms.json';
+import archetypesData from './data/archetypes.json';
 import SplitPaneExplorer from './components/SplitPaneExplorer';
 import DomainIntentMatrix from './components/DomainIntentMatrix';
 import KnowledgeGraph from './components/KnowledgeGraph';
 import AZIndexView from './components/AZIndexView';
+import ReferencesView from './components/ReferencesView';
 import TermDetailModal from './components/TermDetailModal';
 import SlopConverterDrawer from './components/SlopConverterDrawer';
 import FloatingPromptTray from './components/FloatingPromptTray';
 
 const STORAGE_KEY = 'lexicon-prompt-tray-v1';
 const USAGE_KEY = 'lexicon-term-usage-v1';
+const THEME_KEY = 'lexicon-theme';
 
 const VIEW_MODES = [
   { id: 'explorer', label: 'Explorer', icon: PanelLeft },
   { id: 'matrix', label: 'Matrix', icon: Grid3x3 },
   { id: 'az', label: 'Index', icon: AlignLeft },
+  { id: 'references', label: 'References', icon: BookImage },
   { id: 'graph', label: 'Graph', icon: Network },
 ];
 
@@ -57,6 +64,25 @@ export default function App() {
   const [slopOpen, setSlopOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState('slop');
   const [slopInitialPhrase, setSlopInitialPhrase] = useState('looks flat');
+  const [graphSpotlight, setGraphSpotlight] = useState(null);
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      return localStorage.getItem(THEME_KEY) === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) root.classList.add('dark');
+    else root.classList.remove('dark');
+    try {
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    } catch {
+      // ignore
+    }
+  }, [isDark]);
 
   // Scroll back to top whenever switching views (so Index never hides its letter bar)
   useEffect(() => {
@@ -206,6 +232,22 @@ export default function App() {
     setSlopOpen(true);
   }, []);
 
+  const handleLoadArchetypeIntoTray = useCallback((terms) => {
+    setSelectedTermIds((prev) => {
+      const next = new Set(prev);
+      terms.forEach((t) => {
+        if (t?.id) next.add(t.id);
+      });
+      return Array.from(next);
+    });
+  }, []);
+
+  const handleViewArchetypeOnGraph = useCallback((arch) => {
+    setActiveCategory('all');
+    setGraphSpotlight({ title: arch.title, termIds: arch.termIds || [] });
+    setViewMode('graph');
+  }, []);
+
   const isFullHeightView = viewMode === 'graph' || viewMode === 'explorer';
   const hasTray = selectedTerms.length > 0;
 
@@ -282,6 +324,16 @@ export default function App() {
 
             <button
               type="button"
+              onClick={() => setIsDark((d) => !d)}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#141311]/20 bg-[#FAF8F4] text-[#141311] transition-colors hover:border-[#141311] hover:bg-[#ECE7DC]"
+            >
+              {isDark ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-[#322F2B]" />}
+            </button>
+
+            <button
+              type="button"
               onClick={() => {
                 setDrawerTab('reverse');
                 setSlopOpen(true);
@@ -347,6 +399,18 @@ export default function App() {
           />
         )}
 
+        {viewMode === 'references' && (
+          <ReferencesView
+            archetypes={archetypesData.archetypes || []}
+            terms={termsData}
+            searchQuery={searchQuery}
+            onOpenTerm={handleOpenTerm}
+            onLoadIntoTray={handleLoadArchetypeIntoTray}
+            onViewOnGraph={handleViewArchetypeOnGraph}
+            hasTray={hasTray}
+          />
+        )}
+
         {viewMode === 'graph' && (
           <KnowledgeGraph
             terms={termsData}
@@ -357,6 +421,9 @@ export default function App() {
             selectedTermIds={selectedTermIds}
             onToggleTrayTerm={toggleTrayTerm}
             searchQuery={searchQuery}
+            spotlightTermIds={graphSpotlight?.termIds || null}
+            spotlightTitle={graphSpotlight?.title || ''}
+            onClearSpotlight={() => setGraphSpotlight(null)}
           />
         )}
       </main>

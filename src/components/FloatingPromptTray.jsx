@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Copy, Check, Trash2, X, ChevronUp, ChevronDown, Layers } from 'lucide-react';
+import { Copy, Check, Trash2, X, ChevronUp, ChevronDown, Layers, Download } from 'lucide-react';
 import { CATEGORY_MAP } from '../data/categories';
 import { compilePrompt } from '../utils/promptCompiler';
+import { generateTrayDesignMd, downloadMarkdownFile } from '../utils/designMdExporter';
 
 const TRAY_MODES = [
   { id: 'imageGen', label: 'Image Gen' },
@@ -34,6 +35,11 @@ export default function FloatingPromptTray({
       setCopyError('Clipboard blocked — select text to copy.');
       setTimeout(() => setCopyError(''), 3000);
     }
+  };
+
+  const handleDownloadDesignMd = () => {
+    const md = generateTrayDesignMd(selectedTerms, 'Custom Lexicon Stack');
+    downloadMarkdownFile('DESIGN.md', md);
   };
 
   return (
@@ -114,6 +120,15 @@ export default function FloatingPromptTray({
               className="flex h-8 w-8 items-center justify-center rounded-md border border-white/15 bg-white/5 text-[#F5F2EB] transition-colors hover:bg-white/15"
             >
               {expanded ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadDesignMd}
+              title="Download DESIGN.md v2 with YAML frontmatter"
+              className="flex h-8 items-center gap-1 rounded-md border border-emerald-400/30 bg-emerald-500/15 px-2.5 text-xs font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/25"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">DESIGN.md</span>
             </button>
             <button
               type="button"

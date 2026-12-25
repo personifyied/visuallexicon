@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { forceSimulation, forceLink, forceManyBody, forceCollide, forceX, forceY } from 'd3-force';
-import { ZoomIn, ZoomOut, Maximize2, Plus, Check, Sparkles, GitFork, Minimize2 } from 'lucide-react';
+import { ZoomIn, ZoomOut, Maximize2, Plus, Check, Sparkles, GitFork, Minimize2, X } from 'lucide-react';
 import { CATEGORIES, CATEGORY_MAP, INTENT_HUBS } from '../data/categories';
 import { getIntentGroupForTerm } from '../utils/slopMatcher';
 
@@ -18,6 +18,9 @@ export default function KnowledgeGraph({
   selectedTermIds,
   onToggleTrayTerm,
   searchQuery = '',
+  spotlightTermIds = null,
+  spotlightTitle = '',
+  onClearSpotlight = null,
 }) {
   const containerRef = useRef(null);
   const [nodes, setNodes] = useState([]);
@@ -85,9 +88,16 @@ export default function KnowledgeGraph({
   }, [terms, overlapOnly, termIntentMap]);
 
   const queryLower = searchQuery.trim().toLowerCase();
+  const spotlightSet = useMemo(
+    () => (spotlightTermIds && spotlightTermIds.length > 0 ? new Set(spotlightTermIds) : null),
+    [spotlightTermIds]
+  );
 
   // Determine which Term Nodes should be bloomed right now
   const visibleTerms = useMemo(() => {
+    if (spotlightSet) {
+      return terms.filter((t) => spotlightSet.has(t.id));
+    }
     if (overlapOnly) {
       return terms.filter((t) => t.categories.length > 1);
     }
@@ -105,7 +115,7 @@ export default function KnowledgeGraph({
       const inIntent = expandedHubIds.has(termIntentMap.get(t.id));
       return inCat || inIntent;
     });
-  }, [terms, overlapOnly, queryLower, expandedHubIds, termIntentMap]);
+  }, [terms, spotlightSet, overlapOnly, queryLower, expandedHubIds, termIntentMap]);
 
   // Build visible graph topology
   const graphData = useMemo(() => {
@@ -339,6 +349,28 @@ export default function KnowledgeGraph({
     return map;
   }, [links]);
 
+  // Hubs linked to the spotlighted archetype cluster
+  const spotlightHubIds = useMemo(() => {
+    if (!spotlightSet) return null;
+    const hubs = new Set();
+    terms.forEach((t) => {
+      if (!spotlightSet.has(t.id)) return;
+      t.categories.forEach((c) => hubs.add(`hub-${c}`));
+      const intentId = termIntentMap.get(t.id);
+      if (intentId) hubs.add(intentId);
+    });
+    return hubs;
+  }, [spotlightSet, terms, termIntentMap]);
+
+  const isNodeInSpotlight = useCallback(
+    (node) => {
+      if (!spotlightSet) return true;
+      if (node.nodeType === 'term') return spotlightSet.has(node.id);
+      return spotlightHubIds?.has(node.id) ?? false;
+    },
+    [spotlightSet, spotlightHubIds]
+  );
+
   const isNodeVisibleByFilter = useCallback(
     (node) => {
       if (activeCategory === 'all') return true;
@@ -473,6 +505,28 @@ export default function KnowledgeGraph({
       onPointerCancel={handlePointerUp}
       className="graph-grid-bg relative h-full w-full overflow-hidden select-none cursor-grab active:cursor-grabbing"
     >
+      {/* Floating Spotlight Banner (Top Left) */}
+      {spotlightSet && (
+        <div className="pointer-events-auto absolute left-4 top-4 z-20 flex items-center gap-2 rounded-xl border border-[#D94826]/40 bg-[#131720]/95 px-3 py-2 text-xs text-white shadow-xl backdrop-blur-xl">
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D94826]" />
+          <span>
+            Spotlight: <strong>{spotlightTitle || `${spotlightSet.size} terms`}</strong>
+            <span className="ml-1.5 text-slate-400">({spotlightSet.size} linked)</span>
+          </span>
+          {onClearSpotlight && (
+            <button
+              type="button"
+              onClick={onClearSpotlight}
+              aria-label="Clear graph spotlight"
+              className="ml-1 inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/10 px-2 py-0.5 text-[10.5px] font-semibold text-white hover:bg-white/20"
+            >
+              <X className="h-3 w-3" />
+              Clear
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Floating Graph Toolbar (Top Right) */}
       <div className="pointer-events-auto absolute top-4 right-4 z-20 flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[#131720]/90 p-1.5 backdrop-blur-xl shadow-xl">
         <button
@@ -570,13 +624,18 @@ export default function KnowledgeGraph({
             }
 
             const bothInFilter = isNodeVisibleByFilter(s) && isNodeVisibleByFilter(t);
+            const bothInSpotlight = isNodeInSpotlight(s) && isNodeInSpotlight(t);
             const isConnectedToHover = hoveredId && (s.id === hoveredId || t.id === hoveredId);
 
             let opacity = link.linkType === 'category' ? 0.42 : link.linkType === 'intent' ? 0.3 : 0.2;
             let strokeWidth = link.linkType === 'category' ? 1.8 : 1.2;
 
             if (!bothInFilter) opacity = 0.04;
-            else if (hoveredId) {
+            else if (spotlightSet && !bothInSpotlight) opacity = 0.12;
+            else if (spotlightSet && bothInSpotlight) {
+              opacity = 0.85;
+              strokeWidth = link.linkType === 'category' ? 2.4 : 1.8;
+            } else if (hoveredId) {
               opacity = isConnectedToHover ? 0.96 : 0.06;
               if (isConnectedToHover) strokeWidth = link.linkType === 'category' ? 2.8 : 2;
             }
@@ -600,12 +659,14 @@ export default function KnowledgeGraph({
           {/* Nodes */}
           {nodes.map((node) => {
             const inFilter = isNodeVisibleByFilter(node);
+            const inSpotlight = isNodeInSpotlight(node);
             const isHovered = hoveredId === node.id;
             const isNeighbor = hoveredNeighbors?.has(node.id);
             const isSelected = node.nodeType === 'term' && selectedTermIds.includes(node.id);
 
             let opacity = 1;
             if (!inFilter) opacity = 0.14;
+            else if (spotlightSet && !inSpotlight) opacity = 0.15;
             else if (hoveredId && !isHovered && !isNeighbor) opacity = 0.16;
 
             if (node.nodeType === 'category') {

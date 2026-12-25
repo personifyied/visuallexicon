@@ -450,16 +450,27 @@ export default function SlopConverterDrawer({
               )}
             </div>
 
-            {/* Compact 1-line Before bar stacked cleanly above After output */}
-            <div className="overflow-hidden rounded-lg border border-[#141311]/15">
-              <div className="flex items-center gap-2 border-b border-[#141311]/10 bg-rose-50 px-3 py-1.5 text-[11px] text-rose-900">
-                <span className="shrink-0 font-bold text-rose-700">Before:</span>
-                <span className="truncate line-through decoration-rose-500/60">
+            {/* Side-by-Side Two-Way Prompt Diff */}
+            <div className="grid grid-cols-1 overflow-hidden rounded-lg border border-[#141311]/15 sm:grid-cols-2">
+              <div className="flex flex-col border-b border-[#141311]/10 bg-rose-50/90 p-3 sm:border-b-0 sm:border-r">
+                <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-rose-700">
+                  <span>Before / Slop</span>
+                  <span className="font-mono font-medium text-rose-600/80">vague</span>
+                </div>
+                <div className="max-h-24 overflow-y-auto text-xs leading-relaxed text-rose-950/80 line-through decoration-rose-500/50">
                   &ldquo;{phrase.trim() || 'make it better'}&rdquo;
-                </span>
+                </div>
               </div>
-              <div className="max-h-24 overflow-y-auto whitespace-pre-wrap bg-[#141311] p-3 font-mono text-[11px] leading-relaxed text-[#F5F2EB]">
-                {upgradedPrompt || 'Select 2–4 upgrade cards above to rewrite your prompt.'}
+              <div className="flex flex-col bg-[#141311] p-3">
+                <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                  <span>After / Upgraded</span>
+                  <span className="font-mono font-medium text-slate-400">
+                    {OUTPUT_MODES.find((m) => m.id === outputMode)?.label}
+                  </span>
+                </div>
+                <div className="max-h-24 overflow-y-auto whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-[#F5F2EB]">
+                  {upgradedPrompt || 'Select 2–4 upgrade cards above to rewrite your prompt.'}
+                </div>
               </div>
             </div>
 
